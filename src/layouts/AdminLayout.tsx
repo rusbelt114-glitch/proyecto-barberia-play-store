@@ -1,0 +1,198 @@
+import React, { useState } from 'react';
+import {
+  BarChart3,
+  Briefcase,
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  Crown,
+  LayoutDashboard,
+  MapPin,
+  Menu,
+  Settings,
+  UserCheck,
+  Users,
+  X,
+} from 'lucide-react';
+import { useBarberStore } from '../store/BarberStoreContext';
+import { daysBetweenISO, getTodayISO } from '../utils/dateUtils';
+
+export type AdminSectionId =
+  | 'dashboard'
+  | 'agenda'
+  | 'clientes'
+  | 'recuperacion'
+  | 'suscripciones'
+  | 'comercial'
+  | 'marketing'
+  | 'reportes'
+  | 'configuracion';
+
+interface AdminLayoutProps {
+  activeSection: AdminSectionId;
+  onSectionChange: (section: AdminSectionId) => void;
+  children: React.ReactNode;
+}
+
+export const AdminLayout: React.FC<AdminLayoutProps> = ({
+  activeSection,
+  onSectionChange,
+  children,
+}) => {
+  const { state } = useBarberStore();
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const today = getTodayISO();
+  const inactiveCount = state.clients.filter(
+    (c) => daysBetweenISO(c.lastVisitDate, today) >= state.config.inactivityThresholdDays
+  ).length;
+
+  const navItems: Array<{
+    id: AdminSectionId;
+    label: string;
+    icon: React.ReactNode;
+    badge?: number;
+  }> = [
+    { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-4 w-4" /> },
+    { id: 'agenda', label: 'Agenda', icon: <CalendarDays className="h-4 w-4" /> },
+    { id: 'clientes', label: 'Clientes', icon: <Users className="h-4 w-4" /> },
+    {
+      id: 'recuperacion',
+      label: 'Recuperación',
+      icon: <UserCheck className="h-4 w-4" />,
+      badge: inactiveCount,
+    },
+    { id: 'suscripciones', label: 'Suscripciones', icon: <Crown className="h-4 w-4" /> },
+    { id: 'comercial', label: 'Gestión comercial', icon: <Briefcase className="h-4 w-4" /> },
+    { id: 'marketing', label: 'Marketing', icon: <MapPin className="h-4 w-4" /> },
+    { id: 'reportes', label: 'Reportes', icon: <BarChart3 className="h-4 w-4" /> },
+    { id: 'configuracion', label: 'Configuración', icon: <Settings className="h-4 w-4" /> },
+  ];
+
+  const handleSelect = (id: AdminSectionId) => {
+    onSectionChange(id);
+    setMobileMenuOpen(false);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F5F6FA] flex flex-col lg:flex-row">
+      {/* Slim Desktop Sidebar */}
+      <aside
+        className={`hidden lg:flex flex-col border-r border-[#20232D]/8 bg-white transition-all duration-200 shrink-0 ${
+          collapsed ? 'w-[74px]' : 'w-60'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-2 px-3.5 py-4 border-b border-[#20232D]/6">
+          {!collapsed && (
+            <div className="flex items-center gap-2.5 min-w-0">
+              <img
+                src={state.config.logoUrl}
+                alt={state.config.name}
+                className="h-8 w-8 rounded-xl object-cover shrink-0"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-extrabold text-[#20232D] truncate">
+                  {state.config.name}
+                </p>
+                <p className="text-[10px] font-medium text-[#4655A5]">Panel SaaS</p>
+              </div>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => setCollapsed((v) => !v)}
+            className="rounded-xl p-1.5 text-[#20232D]/55 hover:bg-[#F5F6FA] hover:text-[#20232D] mx-auto lg:mx-0"
+            aria-label={collapsed ? 'Expandir barra lateral' : 'Colapsar barra lateral'}
+          >
+            {collapsed ? (
+              <ChevronRight className="h-4 w-4" />
+            ) : (
+              <ChevronLeft className="h-4 w-4" />
+            )}
+          </button>
+        </div>
+
+        <nav className="flex-1 p-2.5 space-y-1">
+          {navItems.map((item) => {
+            const active = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleSelect(item.id)}
+                title={collapsed ? item.label : undefined}
+                className={`w-full flex items-center justify-between gap-2.5 rounded-xl px-3.5 min-h-[44px] text-sm font-semibold transition-all ${
+                  active
+                    ? 'bg-[#4655A5] text-white shadow-xs'
+                    : 'text-[#20232D]/75 hover:bg-[#F5F6FA] hover:text-[#20232D]'
+                }`}
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="shrink-0">{item.icon}</span>
+                  {!collapsed && <span className="truncate">{item.label}</span>}
+                </span>
+                {!collapsed && item.badge && item.badge > 0 ? (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                      active ? 'bg-white/20 text-white' : 'bg-[#DC5252]/12 text-[#DC5252]'
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+        </nav>
+      </aside>
+
+      {/* Mobile / Tablet Top Subheader */}
+      <div className="lg:hidden bg-white border-b border-[#20232D]/8 px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="rounded-xl p-2.5 min-h-[42px] min-w-[42px] flex items-center justify-center bg-[#F5F6FA] text-[#20232D]"
+            aria-label="Abrir menú administrativo"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+          <span className="text-base font-extrabold text-[#20232D]">
+            {navItems.find((n) => n.id === activeSection)?.label}
+          </span>
+        </div>
+        <span className="rounded-full bg-[#E8EBFA] px-3 py-1 text-xs font-bold text-[#303D83]">
+          Administración
+        </span>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-white border-b border-[#20232D]/10 px-3 py-3 grid grid-cols-2 sm:grid-cols-3 gap-2 animate-fade-in">
+          {navItems.map((item) => {
+            const active = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleSelect(item.id)}
+                className={`flex items-center gap-2 rounded-xl px-3.5 min-h-[44px] text-xs sm:text-sm font-bold ${
+                  active ? 'bg-[#4655A5] text-white' : 'bg-[#F5F6FA] text-[#20232D]/80'
+                }`}
+              >
+                {item.icon}
+                <span className="truncate">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Main Workspace */}
+      <main className="flex-1 min-w-0 p-4 sm:p-6 max-w-7xl mx-auto w-full space-y-5">
+        {children}
+      </main>
+    </div>
+  );
+};
