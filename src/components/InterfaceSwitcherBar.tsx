@@ -57,7 +57,7 @@ export const InterfaceSwitcherBar: React.FC<InterfaceSwitcherBarProps> = ({
           <img
             src={state.config.logoUrl}
             alt={state.config.name}
-            className="h-9 w-9 rounded-xl object-cover shadow-xs"
+            className="h-11 w-11 object-contain drop-shadow-xs shrink-0"
           />
           <div>
             <p className="text-sm font-extrabold tracking-tight text-[#20232D] group-hover:text-[#4655A5] transition-colors">

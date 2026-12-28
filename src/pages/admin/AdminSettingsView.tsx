@@ -151,7 +151,11 @@ export const AdminSettingsView: React.FC = () => {
           </h2>
 
           <div className="flex items-center gap-4">
-            <img src={logoUrl} alt="Logo" className="h-14 w-14 rounded-2xl object-cover border" />
+            <img
+              src={logoUrl}
+              alt="Logo"
+              className="h-20 w-20 object-contain shrink-0 rounded-2xl bg-[#F5F6FA] p-1"
+            />
             <div className="flex flex-wrap gap-2">
               <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#E8EBFA] px-3 py-2 text-xs font-bold text-[#303D83] cursor-pointer">
                 <Upload className="h-3.5 w-3.5" />

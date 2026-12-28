@@ -1,4 +1,4 @@
-import barberAppLogo from '../assets/barber-app-logo.jpg';
+import barberAppLogo from '../assets/barber-app-logo.png';
 import barberShavingGif from '../assets/barber-shaving-loader.gif';
 
 function toSvgDataUri(svg: string): string {

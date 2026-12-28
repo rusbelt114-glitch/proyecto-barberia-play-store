@@ -89,17 +89,17 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="p-5 sm:p-8 lg:col-span-7 flex flex-col justify-between space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-center gap-4 min-w-0">
                   <img
                     src={state.config.logoUrl}
                     alt={state.config.name}
-                    className="h-14 w-14 rounded-2xl shadow-sm shrink-0"
+                    className="h-20 w-20 sm:h-24 sm:w-24 object-contain drop-shadow-sm shrink-0"
                   />
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-xs font-bold uppercase tracking-widest text-[#4655A5]">
                       SISTEMAS SIMPLES VE
                     </span>
-                    <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#20232D]">
+                    <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#20232D] leading-tight">
                       {state.config.name}
                     </h1>
                   </div>

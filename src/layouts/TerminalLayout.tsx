@@ -40,11 +40,13 @@ export const TerminalLayout: React.FC<TerminalLayoutProps> = ({
                 <ArrowLeft className="h-5 w-5" />
               </button>
             ) : (
-              <img
-                src={state.config.logoUrl}
-                alt={state.config.name}
-                className="h-11 w-11 rounded-2xl object-cover shadow-sm shrink-0 bg-white"
-              />
+              <div className="flex h-16 w-16 sm:h-[72px] sm:w-[72px] items-center justify-center rounded-full bg-white/95 p-1 shadow-md shrink-0">
+                <img
+                  src={state.config.logoUrl}
+                  alt={state.config.name}
+                  className="h-full w-full object-contain"
+                />
+              </div>
             )}
             <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#E8EBFA]">

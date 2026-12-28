@@ -137,7 +137,8 @@ function loadStateFromStorage(): BarberSystemState {
     if (
       parsed.config.vertical === 'barberia' &&
       typeof parsed.config.logoUrl === 'string' &&
-      parsed.config.logoUrl.startsWith('data:image/svg+xml')
+      (parsed.config.logoUrl.startsWith('data:image/svg+xml') ||
+        parsed.config.logoUrl.startsWith('data:image/jpeg'))
     ) {
       parsed.config.logoUrl = BRAND_LOGO_BARBER;
     }

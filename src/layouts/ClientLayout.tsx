@@ -30,20 +30,20 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#E8EBFA]/65 via-[#F5F6FA] to-[#F5F6FA] pb-28">
       <div className="mx-auto max-w-md sm:max-w-xl md:max-w-2xl">
-        {/* Clean App Header inspired by modern fintech/retail mobile apps */}
-        <header className="px-4 pt-4 pb-3 flex items-center justify-between gap-2">
+        {/* Clean App Header with prominent transparent emblem */}
+        <header className="px-4 pt-3 pb-2.5 flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <img
               src={state.config.logoUrl}
               alt={state.config.name}
-              className="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl object-cover shadow-sm shrink-0 bg-white"
+              className="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-xs shrink-0"
             />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <p className="text-sm sm:text-base font-extrabold tracking-tight text-[#20232D] truncate">
                   {state.config.name.split('·')[0].trim()}
                 </p>
-                <span className="hidden xs:inline-block sm:inline-block rounded-full border border-[#4655A5]/30 bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#303D83] shrink-0">
+                <span className="hidden sm:inline-block rounded-full border border-[#4655A5]/30 bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#303D83] shrink-0">
                   CLUB
                 </span>
               </div>
@@ -76,7 +76,7 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
                 id="client-demo-select"
                 value={activeClient.id}
                 onChange={(e) => setActiveClientId(e.target.value)}
-                className="h-10 sm:h-11 max-w-[106px] sm:max-w-[165px] rounded-full border border-[#20232D]/10 bg-white pl-3 pr-6 text-xs sm:text-sm font-bold text-[#303D83] shadow-xs focus:border-[#4655A5] focus:outline-none truncate"
+                className="h-10 sm:h-11 max-w-[98px] sm:max-w-[160px] rounded-full border border-[#20232D]/10 bg-white pl-2.5 pr-6 text-xs sm:text-sm font-bold text-[#303D83] shadow-xs focus:border-[#4655A5] focus:outline-none truncate"
                 title="Cambiar cliente simulado"
               >
                 {state.clients.map((c) => (

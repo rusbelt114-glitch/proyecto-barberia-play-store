@@ -83,19 +83,19 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           collapsed ? 'w-[74px]' : 'w-60'
         }`}
       >
-        <div className="flex items-center justify-between gap-2 px-3.5 py-4 border-b border-[#20232D]/6">
+        <div className="flex items-center justify-between gap-2 px-3.5 py-3.5 border-b border-[#20232D]/6">
           {!collapsed && (
             <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src={state.config.logoUrl}
                 alt={state.config.name}
-                className="h-8 w-8 rounded-xl object-cover shrink-0"
+                className="h-12 w-12 object-contain shrink-0"
               />
               <div className="min-w-0">
                 <p className="text-xs font-extrabold text-[#20232D] truncate">
                   {state.config.name}
                 </p>
-                <p className="text-[10px] font-medium text-[#4655A5]">Panel SaaS</p>
+                <p className="text-[11px] font-semibold text-[#4655A5]">Panel SaaS</p>
               </div>
             </div>
           )}
