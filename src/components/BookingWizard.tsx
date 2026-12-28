@@ -155,8 +155,8 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Readable Stepper */}
-      <div className="grid grid-cols-4 gap-1.5 rounded-2xl bg-[#F5F6FA] p-1.5 border border-[#20232D]/6">
+      {/* Stepper with Yellow active step */}
+      <div className="grid grid-cols-4 gap-1.5 rounded-2xl bg-[#F7F7F5] p-1.5 border border-[#111318]/8">
         {stepsMeta.map((item) => {
           const isCurrent = step === item.num;
           const isDone = step > item.num;
@@ -170,19 +170,19 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
               }}
               className={`flex items-center justify-center gap-1.5 rounded-xl px-2 min-h-[40px] text-xs sm:text-sm font-bold transition-all ${
                 isCurrent
-                  ? 'bg-[#4655A5] text-white shadow-sm'
+                  ? 'bg-[#FACC15] text-[#111318] shadow-xs'
                   : isDone
-                    ? 'bg-[#E8EBFA] text-[#303D83]'
-                    : 'text-[#20232D]/45'
+                    ? 'bg-[#111318] text-white'
+                    : 'text-[#111318]/45'
               }`}
             >
               <span
                 className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-extrabold ${
                   isCurrent
-                    ? 'bg-white/20 text-white'
+                    ? 'bg-[#111318] text-[#FACC15]'
                     : isDone
-                      ? 'bg-[#4655A5] text-white'
-                      : 'bg-[#20232D]/10 text-[#20232D]/60'
+                      ? 'bg-[#FACC15] text-[#111318]'
+                      : 'bg-[#111318]/10 text-[#111318]/60'
                 }`}
               >
                 {isDone ? <Check className="h-3 w-3" /> : item.num}
@@ -197,8 +197,8 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
       {step === 1 && (
         <div className="space-y-3 animate-fade-in">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-[#20232D]">1. Elige el servicio</h3>
-            <span className="text-xs font-semibold text-[#20232D]/60">
+            <h3 className="text-base font-extrabold text-[#111318]">1. Elige el servicio</h3>
+            <span className="text-xs font-semibold text-[#111318]/60">
               {activeServices.length} disponibles
             </span>
           </div>
@@ -218,8 +218,8 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     touchLarge ? 'min-h-[88px]' : ''
                   } ${
                     selected
-                      ? 'border-[#4655A5] bg-[#E8EBFA]/55 shadow-sm'
-                      : 'border-[#20232D]/10 bg-white hover:border-[#4655A5]/45'
+                      ? 'border-[#FACC15] bg-[#FEF9C3]/55 shadow-sm'
+                      : 'border-[#111318]/10 bg-white hover:border-[#FACC15]'
                   }`}
                 >
                   <img
@@ -229,26 +229,26 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm sm:text-base font-extrabold text-[#20232D] truncate">
+                      <p className="text-sm sm:text-base font-extrabold text-[#111318] truncate">
                         {srv.name}
                       </p>
-                      <span className="text-base font-extrabold text-[#303D83] shrink-0">
+                      <span className="rounded-xl bg-[#FACC15] px-2.5 py-0.5 text-sm font-extrabold text-[#111318] shrink-0">
                         {formatCurrency(srv.price, state.config.currencySymbol)}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs sm:text-sm text-[#20232D]/65 line-clamp-1">
+                    <p className="mt-1 text-xs sm:text-sm text-[#111318]/65 line-clamp-1">
                       {srv.description}
                     </p>
-                    <div className="mt-1.5 flex items-center gap-2 text-xs font-semibold text-[#20232D]/65">
+                    <div className="mt-1.5 flex items-center gap-2 text-xs font-semibold text-[#111318]/65">
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5 text-[#4655A5]" />
+                        <Clock className="h-3.5 w-3.5 text-[#CA8A04]" />
                         {srv.durationMinutes} min
                       </span>
                       <span>·</span>
                       <span>{srv.category}</span>
                     </div>
                   </div>
-                  <ChevronRight className="h-5 w-5 shrink-0 text-[#4655A5]" />
+                  <ChevronRight className="h-5 w-5 shrink-0 text-[#111318]" />
                 </button>
               );
             })}
@@ -260,11 +260,11 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
       {step === 2 && (
         <div className="space-y-3.5 animate-fade-in">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-[#20232D]">2. Selecciona tu profesional</h3>
+            <h3 className="text-base font-extrabold text-[#111318]">2. Selecciona tu profesional</h3>
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="text-xs sm:text-sm font-bold text-[#4655A5] hover:underline"
+              className="text-xs sm:text-sm font-bold text-[#111318] underline decoration-[#FACC15] decoration-2 underline-offset-4"
             >
               Cambiar servicio
             </button>
@@ -285,8 +285,8 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     touchLarge ? 'min-h-[88px]' : ''
                   } ${
                     selected
-                      ? 'border-[#4655A5] bg-[#E8EBFA]/55 shadow-sm'
-                      : 'border-[#20232D]/10 bg-white hover:border-[#4655A5]/45'
+                      ? 'border-[#FACC15] bg-[#FEF9C3]/55 shadow-sm'
+                      : 'border-[#111318]/10 bg-white hover:border-[#FACC15]'
                   }`}
                 >
                   <img
@@ -295,17 +295,17 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     className="h-16 w-16 rounded-2xl object-cover shrink-0 border border-white shadow-xs"
                   />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm sm:text-base font-extrabold text-[#20232D] truncate">
+                    <p className="text-sm sm:text-base font-extrabold text-[#111318] truncate">
                       {pro.name}
                     </p>
-                    <p className="text-xs sm:text-sm font-semibold text-[#4655A5] truncate">
+                    <p className="text-xs sm:text-sm font-bold text-[#A16207] truncate">
                       {pro.role}
                     </p>
-                    <p className="text-xs text-[#20232D]/60 truncate">{pro.specialty}</p>
-                    <div className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#20232D]">
-                      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                    <p className="text-xs text-[#111318]/60 truncate">{pro.specialty}</p>
+                    <div className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#111318]">
+                      <Star className="h-3.5 w-3.5 fill-[#FACC15] text-[#FACC15]" />
                       <span>{pro.rating.toFixed(1)}</span>
-                      <span className="text-[#20232D]/50 font-normal">({pro.reviewsCount})</span>
+                      <span className="text-[#111318]/50 font-normal">({pro.reviewsCount})</span>
                     </div>
                   </div>
                 </button>
@@ -315,30 +315,30 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
         </div>
       )}
 
-      {/* Step 3: Blue Calendar + Horizontal Day Selector + Readable Slot Grid */}
+      {/* Step 3: Sleek Black Calendar + Yellow Day Selector + Slot Grid */}
       {step === 3 && (
         <div className="space-y-4 animate-fade-in">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-[#20232D]">3. Elige fecha y hora</h3>
+            <h3 className="text-base font-extrabold text-[#111318]">3. Elige fecha y hora</h3>
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="text-xs sm:text-sm font-bold text-[#4655A5] hover:underline"
+              className="text-xs sm:text-sm font-bold text-[#111318] underline decoration-[#FACC15] decoration-2 underline-offset-4"
             >
               Cambiar profesional
             </button>
           </div>
 
-          <div className="rounded-[20px] bg-gradient-to-br from-[#303D83] to-[#4655A5] p-4 text-white shadow-md">
+          <div className="rounded-[20px] bg-gradient-to-br from-[#111318] to-[#232732] p-4 text-white shadow-md border border-[#FACC15]/25">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#E8EBFA]" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#E8EBFA]">
+                <Calendar className="h-4 w-4 text-[#FACC15]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#FACC15]">
                   Calendario de disponibilidad
                 </span>
               </div>
               {selectedPro && (
-                <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
+                <span className="rounded-full bg-white/12 px-3 py-1 text-xs font-bold text-white">
                   {selectedPro.name}
                 </span>
               )}
@@ -361,8 +361,8 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                       isClosed
                         ? 'opacity-35 cursor-not-allowed bg-white/5'
                         : isSelected
-                          ? 'bg-white text-[#303D83] shadow-md scale-[1.02]'
-                          : 'bg-white/14 text-white hover:bg-white/24'
+                          ? 'bg-[#FACC15] text-[#111318] shadow-md scale-[1.02]'
+                          : 'bg-white/12 text-white hover:bg-white/20'
                     }`}
                   >
                     <span className="text-[11px] font-bold uppercase opacity-85">
@@ -378,14 +378,14 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-[#20232D]/70">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-[#111318]/75">
             <div className="flex items-center gap-3.5">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-white border border-[#4655A5]/45" />
+                <span className="h-3 w-3 rounded-full bg-white border border-[#111318]/40" />
                 Disponible
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-[#4655A5]" />
+                <span className="h-3 w-3 rounded-full bg-[#FACC15] border border-[#111318]/25" />
                 Seleccionado
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -394,7 +394,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
               </span>
             </div>
             {selectedService && (
-              <span className="font-bold text-[#303D83]">
+              <span className="font-extrabold text-[#111318]">
                 {selectedService.durationMinutes} min
               </span>
             )}
@@ -421,8 +421,8 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                     !check.available
                       ? 'border-[#DC5252]/15 bg-[#DC5252]/6 text-[#DC5252]/55 line-through cursor-not-allowed'
                       : isSelected
-                        ? 'border-[#303D83] bg-[#4655A5] text-white shadow-sm ring-2 ring-[#4655A5]/25'
-                        : 'border-[#20232D]/12 bg-white text-[#20232D] hover:border-[#4655A5] hover:bg-[#E8EBFA]/50'
+                        ? 'border-[#111318] bg-[#FACC15] text-[#111318] shadow-sm ring-2 ring-[#FACC15]/45'
+                        : 'border-[#111318]/12 bg-white text-[#111318] hover:border-[#FACC15] hover:bg-[#FEF9C3]/55'
                   }`}
                 >
                   {slot}
@@ -436,7 +436,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
               type="button"
               disabled={!selectedTime}
               onClick={() => setStep(4)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#4655A5] px-6 min-h-[48px] text-sm sm:text-base font-bold text-white shadow-sm transition-all hover:bg-[#303D83] disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FACC15] px-6 min-h-[48px] text-sm sm:text-base font-extrabold text-[#111318] shadow-sm transition-all hover:bg-[#EAB308] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Continuar a confirmación
               <ChevronRight className="h-5 w-5" />
@@ -449,46 +449,46 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
       {step === 4 && selectedService && selectedPro && (
         <div className="space-y-4 animate-fade-in">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-[#20232D]">4. Confirmar reserva</h3>
+            <h3 className="text-base font-extrabold text-[#111318]">4. Confirmar reserva</h3>
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="text-xs sm:text-sm font-bold text-[#4655A5] hover:underline"
+              className="text-xs sm:text-sm font-bold text-[#111318] underline decoration-[#FACC15] decoration-2 underline-offset-4"
             >
               Cambiar horario
             </button>
           </div>
 
-          <div className="rounded-2xl bg-[#E8EBFA]/65 border border-[#4655A5]/20 p-4 space-y-3">
+          <div className="rounded-2xl bg-[#111318] text-white p-4 space-y-3 border border-[#FACC15]/30">
             <div className="flex items-center gap-3.5">
               <img
                 src={selectedPro.avatarUrl}
                 alt={selectedPro.name}
-                className="h-14 w-14 rounded-2xl object-cover"
+                className="h-14 w-14 rounded-2xl object-cover border border-[#FACC15]/40"
               />
               <div className="flex-1 min-w-0">
-                <p className="text-base font-extrabold text-[#20232D]">{selectedService.name}</p>
-                <p className="text-sm text-[#303D83] font-semibold">
+                <p className="text-base font-extrabold text-white">{selectedService.name}</p>
+                <p className="text-sm text-[#FACC15] font-semibold">
                   Con {selectedPro.name} · {selectedService.durationMinutes} min
                 </p>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#4655A5]/15 text-sm">
+            <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-white/15 text-sm">
               <div>
-                <span className="text-xs text-[#20232D]/60 block">Fecha</span>
-                <span className="font-extrabold text-[#20232D]">
+                <span className="text-xs text-white/65 block">Fecha</span>
+                <span className="font-extrabold text-white">
                   {formatReadableDate(selectedDate)} ({selectedDate})
                 </span>
               </div>
               <div>
-                <span className="text-xs text-[#20232D]/60 block">Hora</span>
-                <span className="font-extrabold text-[#20232D]">{selectedTime}</span>
+                <span className="text-xs text-white/65 block">Hora</span>
+                <span className="font-extrabold text-[#FACC15]">{selectedTime}</span>
               </div>
             </div>
           </div>
 
           <div className="space-y-2.5">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#20232D]/60">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#111318]/60">
               Método de cobertura
             </p>
 
@@ -498,22 +498,24 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                 onClick={() => setCoverageType('membresia')}
                 className={`w-full flex items-center justify-between rounded-2xl border p-4 text-left transition-all ${
                   coverageType === 'membresia'
-                    ? 'border-[#22A66F] bg-[#22A66F]/10'
-                    : 'border-[#20232D]/10 bg-white'
+                    ? 'border-[#111318] bg-[#FEF9C3]/70'
+                    : 'border-[#111318]/10 bg-white hover:border-[#FACC15]'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Sparkles className="h-5 w-5 text-[#22A66F]" />
+                  <Sparkles className="h-5 w-5 text-[#111318]" />
                   <div>
-                    <p className="text-sm font-extrabold text-[#20232D]">
+                    <p className="text-sm font-extrabold text-[#111318]">
                       Usar crédito de {client.subscription?.planName}
                     </p>
-                    <p className="text-xs text-[#20232D]/65">
+                    <p className="text-xs text-[#111318]/70">
                       Te quedan {membershipCreditsLeft} {state.config.unitLabelPlural} este mes
                     </p>
                   </div>
                 </div>
-                <span className="text-sm font-extrabold text-[#22A66F]">Incluido</span>
+                <span className="rounded-xl bg-[#22A66F]/15 px-2.5 py-1 text-xs font-extrabold text-[#15803D]">
+                  Incluido
+                </span>
               </button>
             )}
 
@@ -526,20 +528,20 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                 }}
                 className={`w-full flex items-center justify-between rounded-2xl border p-4 text-left transition-all ${
                   coverageType === 'bono'
-                    ? 'border-[#4655A5] bg-[#E8EBFA]/60'
-                    : 'border-[#20232D]/10 bg-white'
+                    ? 'border-[#111318] bg-[#FEF9C3]/70'
+                    : 'border-[#111318]/10 bg-white hover:border-[#FACC15]'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Ticket className="h-5 w-5 text-[#4655A5]" />
+                  <Ticket className="h-5 w-5 text-[#CA8A04]" />
                   <div>
-                    <p className="text-sm font-extrabold text-[#20232D]">Canjear Bono Prepagado</p>
-                    <p className="text-xs text-[#20232D]/65">
+                    <p className="text-sm font-extrabold text-[#111318]">Canjear Bono Prepagado</p>
+                    <p className="text-xs text-[#111318]/70">
                       {validVouchers[0].name} ({validVouchers[0].remainingUses} usos)
                     </p>
                   </div>
                 </div>
-                <span className="text-sm font-extrabold text-[#303D83]">1 uso</span>
+                <span className="text-sm font-extrabold text-[#111318]">1 uso</span>
               </button>
             )}
 
@@ -548,26 +550,26 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
               onClick={() => setCoverageType('tienda')}
               className={`w-full flex items-center justify-between rounded-2xl border p-4 text-left transition-all ${
                 coverageType === 'tienda'
-                  ? 'border-[#4655A5] bg-[#E8EBFA]/50'
-                  : 'border-[#20232D]/10 bg-white'
+                  ? 'border-[#111318] bg-[#FEF9C3]/70'
+                  : 'border-[#111318]/10 bg-white hover:border-[#FACC15]'
               }`}
             >
               <div className="flex items-center gap-3">
-                <CreditCard className="h-5 w-5 text-[#4655A5]" />
+                <CreditCard className="h-5 w-5 text-[#111318]" />
                 <div>
-                  <p className="text-sm font-extrabold text-[#20232D]">Pago en el local al finalizar</p>
-                  <p className="text-xs text-[#20232D]/65">
+                  <p className="text-sm font-extrabold text-[#111318]">Pago en el local al finalizar</p>
+                  <p className="text-xs text-[#111318]/70">
                     Acredita +{state.config.pointsPerVisit} pts al completar el servicio
                   </p>
                 </div>
               </div>
-              <span className="text-base font-extrabold text-[#20232D]">
+              <span className="text-base font-extrabold text-[#111318]">
                 {formatCurrency(selectedService.price, state.config.currencySymbol)}
               </span>
             </button>
           </div>
 
-          <div className="flex items-center gap-2.5 rounded-2xl bg-[#22A66F]/10 px-4 py-3 text-xs sm:text-sm text-[#177A50]">
+          <div className="flex items-center gap-2.5 rounded-2xl bg-[#22A66F]/12 px-4 py-3 text-xs sm:text-sm text-[#15803D]">
             <ShieldCheck className="h-5 w-5 shrink-0" />
             <span>
               Al completar tu visita sumarás <strong>+{state.config.pointsPerVisit} puntos</strong> en tu tarjeta del Club.
@@ -577,7 +579,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
           <button
             type="button"
             onClick={handleConfirm}
-            className={`w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#4655A5] font-bold text-white shadow-md transition-all hover:bg-[#303D83] ${
+            className={`w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FACC15] font-extrabold text-[#111318] shadow-md transition-all hover:bg-[#EAB308] ${
               touchLarge ? 'min-h-[56px] text-base' : 'min-h-[48px] text-base'
             }`}
           >

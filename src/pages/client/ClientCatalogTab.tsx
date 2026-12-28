@@ -89,8 +89,8 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
 
   return (
     <div className="space-y-4 animate-fade-in">
-      {/* Guuao-style Segmented Pill Bar */}
-      <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-white p-1.5 shadow-xs border border-[#20232D]/8">
+      {/* Segmented Pill Bar */}
+      <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-white p-1.5 shadow-xs border border-[#111318]/10">
         {(
           [
             { id: 'servicios', label: 'Servicios' },
@@ -104,10 +104,10 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
               key={tab.id}
               type="button"
               onClick={() => onSubTabChange(tab.id)}
-              className={`rounded-xl min-h-[44px] text-xs sm:text-sm font-bold transition-all ${
+              className={`rounded-xl min-h-[44px] text-xs sm:text-sm font-extrabold transition-all ${
                 active
-                  ? 'bg-[#4655A5] text-white shadow-xs'
-                  : 'text-[#20232D]/70 hover:text-[#20232D]'
+                  ? 'bg-[#FACC15] text-[#111318] shadow-xs'
+                  : 'text-[#111318]/70 hover:text-[#111318]'
               }`}
             >
               {tab.label}
@@ -116,19 +116,19 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
         })}
       </div>
 
-      {/* TAB 1: SERVICES (Guuao-inspired pill search + bold category chips + spacious cards) */}
+      {/* TAB 1: SERVICES */}
       {subTab === 'servicios' && (
         <div className="space-y-4">
           <div className="relative flex items-center">
-            <Search className="absolute left-4 h-5 w-5 text-[#20232D]/45 pointer-events-none" />
+            <Search className="absolute left-4 h-5 w-5 text-[#111318]/45 pointer-events-none" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar corte, barba o tratamiento..."
-              className="w-full h-12 rounded-full border border-[#20232D]/12 bg-white pl-12 pr-12 text-sm sm:text-base text-[#20232D] placeholder:text-[#20232D]/45 shadow-xs focus:border-[#4655A5] focus:outline-none"
+              className="w-full h-12 rounded-full border border-[#111318]/15 bg-white pl-12 pr-12 text-sm sm:text-base text-[#111318] placeholder:text-[#111318]/45 shadow-xs focus:border-[#FACC15] focus:ring-2 focus:ring-[#FACC15]/30 focus:outline-none"
             />
-            <span className="absolute right-4 text-[#4655A5] opacity-75">
+            <span className="absolute right-4 text-[#111318]/65">
               <QrCode className="h-5 w-5" />
             </span>
           </div>
@@ -139,10 +139,10 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-4 min-h-[40px] text-xs sm:text-sm font-bold uppercase tracking-wide whitespace-nowrap transition-colors ${
+                className={`rounded-full px-4 min-h-[40px] text-xs sm:text-sm font-extrabold uppercase tracking-wide whitespace-nowrap transition-colors ${
                   selectedCategory === cat
-                    ? 'bg-[#303D83] text-white shadow-xs'
-                    : 'bg-white text-[#20232D]/75 border border-[#20232D]/10'
+                    ? 'bg-[#111318] text-[#FACC15] shadow-xs'
+                    : 'bg-white text-[#111318]/75 border border-[#111318]/12 hover:border-[#FACC15]'
                 }`}
               >
                 {cat}
@@ -152,8 +152,8 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
 
           {filteredServices.length === 0 ? (
             <div className="saas-card p-8 text-center">
-              <p className="text-base font-bold text-[#20232D]">Sin coincidencias</p>
-              <p className="mt-1 text-sm text-[#20232D]/60">
+              <p className="text-base font-bold text-[#111318]">Sin coincidencias</p>
+              <p className="mt-1 text-sm text-[#111318]/60">
                 Prueba otra palabra clave o categoría.
               </p>
             </div>
@@ -170,31 +170,31 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <span className="text-xs font-extrabold uppercase tracking-wider text-[#4655A5]">
+                          <span className="text-xs font-extrabold uppercase tracking-wider text-[#CA8A04]">
                             {srv.category}
                           </span>
-                          <h3 className="mt-0.5 text-lg font-extrabold text-[#20232D]">
+                          <h3 className="mt-0.5 text-lg font-extrabold text-[#111318]">
                             {srv.name}
                           </h3>
                         </div>
-                        <span className="rounded-2xl bg-[#E8EBFA] px-3 py-1.5 text-base font-extrabold text-[#303D83] shrink-0">
+                        <span className="rounded-2xl bg-[#111318] px-3 py-1.5 text-base font-extrabold text-[#FACC15] shrink-0">
                           {formatCurrency(srv.price, state.config.currencySymbol)}
                         </span>
                       </div>
-                      <p className="mt-2 text-sm text-[#20232D]/70 leading-relaxed">
+                      <p className="mt-2 text-sm text-[#111318]/70 leading-relaxed">
                         {srv.description}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 border-t border-[#20232D]/6">
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#20232D]/65">
-                        <Clock className="h-4 w-4 text-[#4655A5]" />
+                    <div className="flex items-center justify-between pt-3 border-t border-[#111318]/8">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318]/65">
+                        <Clock className="h-4 w-4 text-[#CA8A04]" />
                         {srv.durationMinutes} min
                       </span>
                       <button
                         type="button"
                         onClick={() => onBookService(srv.id)}
-                        className="rounded-2xl bg-[#4655A5] px-5 min-h-[44px] text-sm font-bold text-white hover:bg-[#303D83] transition-colors"
+                        className="rounded-2xl bg-[#FACC15] px-5 min-h-[44px] text-sm font-extrabold text-[#111318] hover:bg-[#EAB308] transition-colors"
                       >
                         Reservar cita
                       </button>
@@ -211,20 +211,20 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
       {subTab === 'suscripciones' && (
         <div className="space-y-4">
           {activeClient.subscription && activeClient.subscription.status === 'activa' && (
-            <div className="rounded-[20px] bg-gradient-to-r from-[#22A66F] to-[#1A8A5B] p-5 text-white shadow-sm">
+            <div className="rounded-[20px] bg-[#111318] border border-[#FACC15] p-5 text-white shadow-sm">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2.5">
-                  <Crown className="h-5 w-5" />
+                  <Crown className="h-5 w-5 text-[#FACC15]" />
                   <span className="text-base font-extrabold">
                     Tu membresía: {activeClient.subscription.planName}
                   </span>
                 </div>
-                <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold">
+                <span className="rounded-full bg-[#FACC15] px-3 py-1 text-xs font-extrabold text-[#111318]">
                   {activeClient.subscription.cutsRemaining} / {activeClient.subscription.cutsIncluded}{' '}
                   disponibles
                 </span>
               </div>
-              <p className="mt-1.5 text-sm text-white/95">
+              <p className="mt-1.5 text-sm text-white/85">
                 Próxima renovación automática simulada: {activeClient.subscription.nextRenewalAt}
               </p>
             </div>
@@ -241,31 +241,31 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
                 <div
                   key={plan.id}
                   className={`saas-card p-5 sm:p-6 space-y-4 ${
-                    plan.priceMonthly === 29 ? 'ring-2 ring-[#4655A5]/25' : ''
+                    plan.priceMonthly === 29 ? 'ring-2 ring-[#FACC15]' : ''
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       {plan.badge && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8EBFA] px-3 py-1 text-xs font-bold text-[#303D83] mb-2">
-                          <Sparkles className="h-3.5 w-3.5" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF9C3] px-3 py-1 text-xs font-extrabold text-[#111318] mb-2">
+                          <Sparkles className="h-3.5 w-3.5 text-[#CA8A04]" />
                           {plan.badge}
                         </span>
                       )}
-                      <h3 className="text-xl font-extrabold text-[#20232D]">{plan.name}</h3>
+                      <h3 className="text-xl font-extrabold text-[#111318]">{plan.name}</h3>
                     </div>
                     <div className="text-right">
-                      <p className="text-3xl font-extrabold text-[#303D83]">
+                      <p className="text-3xl font-extrabold text-[#111318]">
                         {formatCurrency(plan.priceMonthly, state.config.currencySymbol)}
                       </p>
-                      <p className="text-xs font-semibold text-[#20232D]/55">al mes</p>
+                      <p className="text-xs font-semibold text-[#111318]/55">al mes</p>
                     </div>
                   </div>
 
                   <ul className="space-y-2.5">
                     {plan.benefits.map((b) => (
-                      <li key={b} className="flex items-center gap-2.5 text-sm text-[#20232D]/85">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#22A66F]/15 text-[#177A50]">
+                      <li key={b} className="flex items-center gap-2.5 text-sm text-[#111318]/85">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FEF9C3] text-[#111318]">
                           <Check className="h-3.5 w-3.5" />
                         </span>
                         <span>{b}</span>
@@ -277,10 +277,10 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
                     type="button"
                     disabled={isCurrent}
                     onClick={() => setConfirmPlan(plan)}
-                    className={`w-full rounded-2xl min-h-[48px] text-base font-bold transition-all ${
+                    className={`w-full rounded-2xl min-h-[48px] text-base font-extrabold transition-all ${
                       isCurrent
-                        ? 'bg-[#22A66F]/15 text-[#177A50] cursor-default'
-                        : 'bg-[#4655A5] text-white hover:bg-[#303D83] shadow-sm'
+                        ? 'bg-[#22A66F]/15 text-[#15803D] cursor-default'
+                        : 'bg-[#FACC15] text-[#111318] hover:bg-[#EAB308] shadow-sm'
                     }`}
                   >
                     {isCurrent
@@ -298,29 +298,29 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
         <div className="space-y-4">
           {activeClient.vouchers.length > 0 && (
             <div className="space-y-2.5">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#20232D]/60 px-1">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#111318]/60 px-1">
                 Tus bonos vigentes
               </h3>
               {activeClient.vouchers.map((v) => {
                 const pct = Math.round((v.remainingUses / v.totalUses) * 100);
                 return (
-                  <div key={v.id} className="saas-card p-5 space-y-3 border-[#4655A5]/20">
+                  <div key={v.id} className="saas-card p-5 space-y-3 border-[#FACC15]/60">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <Ticket className="h-5 w-5 text-[#4655A5]" />
-                        <p className="text-base font-extrabold text-[#20232D]">{v.name}</p>
+                        <Ticket className="h-5 w-5 text-[#CA8A04]" />
+                        <p className="text-base font-extrabold text-[#111318]">{v.name}</p>
                       </div>
-                      <span className="rounded-full bg-[#E8EBFA] px-3 py-1 text-xs font-bold text-[#303D83]">
+                      <span className="rounded-full bg-[#FEF9C3] px-3 py-1 text-xs font-extrabold text-[#111318]">
                         {v.remainingUses} / {v.totalUses} usos
                       </span>
                     </div>
-                    <div className="h-2.5 w-full rounded-full bg-[#F5F6FA] overflow-hidden">
+                    <div className="h-2.5 w-full rounded-full bg-[#111318]/8 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#4655A5] transition-all"
+                        className="h-full rounded-full bg-[#FACC15] transition-all"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <div className="flex items-center justify-between text-xs sm:text-sm text-[#20232D]/65">
+                    <div className="flex items-center justify-between text-xs sm:text-sm text-[#111318]/65">
                       <span className="inline-flex items-center gap-1.5">
                         <Calendar className="h-4 w-4" />
                         Vigente hasta {v.expiresAt}
@@ -334,7 +334,7 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
           )}
 
           <div className="space-y-3">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#20232D]/60 px-1">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#111318]/60 px-1">
               Bonos prepagados disponibles
             </h3>
             {state.voucherTemplates
@@ -343,21 +343,21 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
                 <div key={tpl.id} className="saas-card p-5 space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h4 className="text-lg font-extrabold text-[#20232D]">{tpl.name}</h4>
-                      <p className="mt-1 text-sm text-[#20232D]/70">{tpl.description}</p>
+                      <h4 className="text-lg font-extrabold text-[#111318]">{tpl.name}</h4>
+                      <p className="mt-1 text-sm text-[#111318]/70">{tpl.description}</p>
                     </div>
-                    <span className="text-xl font-extrabold text-[#303D83] shrink-0">
+                    <span className="text-xl font-extrabold text-[#111318] shrink-0">
                       {formatCurrency(tpl.price, state.config.currencySymbol)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between pt-3 border-t border-[#20232D]/6 text-sm">
-                    <span className="text-[#20232D]/65 font-medium">
+                  <div className="flex items-center justify-between pt-3 border-t border-[#111318]/8 text-sm">
+                    <span className="text-[#111318]/65 font-medium">
                       {tpl.totalUses} sesiones · {tpl.validityDays} días
                     </span>
                     <button
                       type="button"
                       onClick={() => setConfirmVoucher(tpl)}
-                      className="rounded-2xl bg-[#4655A5] px-5 min-h-[44px] font-bold text-white hover:bg-[#303D83] transition-colors"
+                      className="rounded-2xl bg-[#FACC15] px-5 min-h-[44px] font-extrabold text-[#111318] hover:bg-[#EAB308] transition-colors"
                     >
                       Adquirir bono
                     </button>
@@ -377,14 +377,14 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
       >
         {confirmPlan && (
           <div className="space-y-4">
-            <div className="rounded-2xl bg-[#E8EBFA]/60 p-4 space-y-2">
+            <div className="rounded-2xl bg-[#FEF9C3]/75 border border-[#FACC15]/50 p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <p className="text-base font-extrabold text-[#20232D]">{confirmPlan.name}</p>
-                <p className="text-xl font-extrabold text-[#303D83]">
+                <p className="text-base font-extrabold text-[#111318]">{confirmPlan.name}</p>
+                <p className="text-xl font-extrabold text-[#111318]">
                   {formatCurrency(confirmPlan.priceMonthly, state.config.currencySymbol)}/mes
                 </p>
               </div>
-              <p className="text-sm text-[#20232D]/75">
+              <p className="text-sm text-[#111318]/75">
                 Se activará inmediatamente para <strong>{activeClient.name}</strong> y sumará al MRR
                 del panel administrativo.
               </p>
@@ -393,14 +393,14 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmPlan(null)}
-                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#20232D]/70 hover:bg-[#F5F6FA]"
+                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#111318]/70 hover:bg-[#F7F7F5]"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={handleActivatePlan}
-                className="rounded-xl bg-[#22A66F] px-5 min-h-[44px] text-sm font-bold text-white hover:opacity-95"
+                className="rounded-xl bg-[#FACC15] px-5 min-h-[44px] text-sm font-extrabold text-[#111318] hover:bg-[#EAB308]"
               >
                 Activar membresía ahora
               </button>
@@ -418,12 +418,12 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
       >
         {confirmVoucher && (
           <div className="space-y-4">
-            <div className="rounded-2xl bg-[#F5F6FA] p-4 space-y-1.5">
-              <p className="text-base font-extrabold text-[#20232D]">{confirmVoucher.name}</p>
-              <p className="text-sm text-[#20232D]/75">
+            <div className="rounded-2xl bg-[#F7F7F5] p-4 space-y-1.5">
+              <p className="text-base font-extrabold text-[#111318]">{confirmVoucher.name}</p>
+              <p className="text-sm text-[#111318]/75">
                 Incluye {confirmVoucher.totalUses} usos válidos durante {confirmVoucher.validityDays} días.
               </p>
-              <p className="text-lg font-extrabold text-[#303D83] pt-1">
+              <p className="text-lg font-extrabold text-[#111318] pt-1">
                 Total simulado: {formatCurrency(confirmVoucher.price, state.config.currencySymbol)}
               </p>
             </div>
@@ -431,14 +431,14 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmVoucher(null)}
-                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#20232D]/70 hover:bg-[#F5F6FA]"
+                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#111318]/70 hover:bg-[#F7F7F5]"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onClick={handleBuyVoucher}
-                className="rounded-xl bg-[#4655A5] px-5 min-h-[44px] text-sm font-bold text-white hover:bg-[#303D83]"
+                className="rounded-xl bg-[#FACC15] px-5 min-h-[44px] text-sm font-extrabold text-[#111318] hover:bg-[#EAB308]"
               >
                 Confirmar bono
               </button>

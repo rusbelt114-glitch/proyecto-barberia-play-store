@@ -44,14 +44,14 @@ export const ClientProfileTab: React.FC = () => {
             <img
               src={activeClient.avatarUrl}
               alt={activeClient.name}
-              className="h-16 w-16 rounded-2xl object-cover border-2 border-[#E8EBFA] shadow-xs"
+              className="h-16 w-16 rounded-2xl object-cover border-2 border-[#FACC15] shadow-xs"
             />
             <div>
-              <h2 className="text-xl font-extrabold text-[#20232D]">{activeClient.name}</h2>
-              <p className="text-xs sm:text-sm text-[#20232D]/65 flex items-center gap-1.5 mt-0.5">
+              <h2 className="text-xl font-extrabold text-[#111318]">{activeClient.name}</h2>
+              <p className="text-xs sm:text-sm text-[#111318]/65 flex items-center gap-1.5 mt-0.5">
                 <Mail className="h-3.5 w-3.5" /> {activeClient.email}
               </p>
-              <p className="text-xs sm:text-sm text-[#20232D]/65 flex items-center gap-1.5 mt-0.5">
+              <p className="text-xs sm:text-sm text-[#111318]/65 flex items-center gap-1.5 mt-0.5">
                 <Phone className="h-3.5 w-3.5" /> {activeClient.phone}
               </p>
             </div>
@@ -65,7 +65,7 @@ export const ClientProfileTab: React.FC = () => {
               setPhone(activeClient.phone);
               setEditing((v) => !v);
             }}
-            className="rounded-xl bg-[#F5F6FA] p-2.5 min-h-[42px] min-w-[42px] flex items-center justify-center text-[#303D83] hover:bg-[#E8EBFA] transition-colors"
+            className="rounded-xl bg-[#FACC15] p-2.5 min-h-[42px] min-w-[42px] flex items-center justify-center text-[#111318] hover:bg-[#EAB308] transition-colors"
             aria-label="Editar perfil"
           >
             <Edit3 className="h-4 w-4" />
@@ -73,13 +73,13 @@ export const ClientProfileTab: React.FC = () => {
         </div>
 
         {editing && (
-          <form onSubmit={handleSave} className="space-y-3 pt-3 border-t border-[#20232D]/8">
+          <form onSubmit={handleSave} className="space-y-3 pt-3 border-t border-[#111318]/8">
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nombre completo"
-              className="w-full rounded-xl border border-[#20232D]/12 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[#111318]/15 px-3.5 py-2.5 text-sm focus:border-[#FACC15] focus:outline-none"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input
@@ -87,27 +87,27 @@ export const ClientProfileTab: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Correo electrónico"
-                className="w-full rounded-xl border border-[#20232D]/12 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#111318]/15 px-3.5 py-2.5 text-sm focus:border-[#FACC15] focus:outline-none"
               />
               <input
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Teléfono"
-                className="w-full rounded-xl border border-[#20232D]/12 px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#111318]/15 px-3.5 py-2.5 text-sm focus:border-[#FACC15] focus:outline-none"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setEditing(false)}
-                className="rounded-xl px-4 min-h-[40px] text-sm font-semibold text-[#20232D]/60"
+                className="rounded-xl px-4 min-h-[40px] text-sm font-semibold text-[#111318]/60"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#4655A5] px-5 min-h-[40px] text-sm font-bold text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-5 min-h-[40px] text-sm font-extrabold text-[#111318]"
               >
                 <Check className="h-4 w-4" />
                 Guardar
@@ -116,9 +116,9 @@ export const ClientProfileTab: React.FC = () => {
           </form>
         )}
 
-        <div className="flex flex-col items-center rounded-2xl bg-[#F5F6FA] p-5 border border-[#20232D]/6">
+        <div className="flex flex-col items-center rounded-2xl bg-[#F7F7F5] p-5 border border-[#111318]/8">
           <QrCodeSvg code={activeClient.qrCode} size={148} />
-          <p className="mt-3 text-xs sm:text-sm text-[#20232D]/65 text-center leading-relaxed">
+          <p className="mt-3 text-xs sm:text-sm text-[#111318]/65 text-center leading-relaxed">
             Presenta este QR en el Terminal presencial para registrar tu llegada o consultar tus puntos.
           </p>
         </div>
@@ -126,16 +126,16 @@ export const ClientProfileTab: React.FC = () => {
 
       {/* Subscriptions & Vouchers */}
       <section className="saas-card p-5 space-y-3">
-        <h3 className="text-base font-extrabold text-[#20232D]">Suscripciones y bonos</h3>
+        <h3 className="text-base font-extrabold text-[#111318]">Suscripciones y bonos</h3>
         {activeClient.subscription && activeClient.subscription.status === 'activa' ? (
-          <div className="rounded-2xl bg-[#E8EBFA]/65 p-4 flex items-center justify-between gap-3">
+          <div className="rounded-2xl bg-[#FEF9C3] p-4 flex items-center justify-between gap-3 border border-[#FACC15]/50">
             <div className="flex items-center gap-3">
-              <Crown className="h-5 w-5 text-[#303D83]" />
+              <Crown className="h-5 w-5 text-[#111318]" />
               <div>
-                <p className="text-sm font-extrabold text-[#20232D]">
+                <p className="text-sm font-extrabold text-[#111318]">
                   {activeClient.subscription.planName}
                 </p>
-                <p className="text-xs sm:text-sm text-[#20232D]/70">
+                <p className="text-xs sm:text-sm text-[#111318]/75">
                   {activeClient.subscription.cutsRemaining} de {activeClient.subscription.cutsIncluded}{' '}
                   disponibles · Renueva {activeClient.subscription.nextRenewalAt}
                 </p>
@@ -151,13 +151,13 @@ export const ClientProfileTab: React.FC = () => {
                   variant: 'info',
                 });
               }}
-              className="rounded-xl bg-white px-3.5 min-h-[40px] text-xs sm:text-sm font-bold text-[#DC5252] border border-[#DC5252]/20"
+              className="rounded-xl bg-white px-3.5 min-h-[40px] text-xs sm:text-sm font-bold text-[#DC5252] border border-[#DC5252]/25"
             >
               Cancelar
             </button>
           </div>
         ) : (
-          <p className="text-sm text-[#20232D]/60">No tienes una suscripción mensual activa.</p>
+          <p className="text-sm text-[#111318]/60">No tienes una suscripción mensual activa.</p>
         )}
 
         {activeClient.vouchers.length > 0 && (
@@ -165,13 +165,13 @@ export const ClientProfileTab: React.FC = () => {
             {activeClient.vouchers.map((v) => (
               <div
                 key={v.id}
-                className="flex items-center justify-between rounded-2xl bg-[#F5F6FA] px-4 py-3 text-xs sm:text-sm"
+                className="flex items-center justify-between rounded-2xl bg-[#F7F7F5] px-4 py-3 text-xs sm:text-sm"
               >
-                <span className="inline-flex items-center gap-2 font-bold text-[#20232D]">
-                  <Ticket className="h-4 w-4 text-[#4655A5]" />
+                <span className="inline-flex items-center gap-2 font-bold text-[#111318]">
+                  <Ticket className="h-4 w-4 text-[#CA8A04]" />
                   {v.name}
                 </span>
-                <span className="font-bold text-[#303D83]">
+                <span className="font-extrabold text-[#111318]">
                   {v.remainingUses}/{v.totalUses} usos · Vence {v.expiresAt}
                 </span>
               </div>
@@ -184,14 +184,14 @@ export const ClientProfileTab: React.FC = () => {
       <section className="saas-card p-5 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Bell className="h-5 w-5 text-[#4655A5]" />
-            <h3 className="text-base font-extrabold text-[#20232D]">Notificaciones</h3>
+            <Bell className="h-5 w-5 text-[#CA8A04]" />
+            <h3 className="text-base font-extrabold text-[#111318]">Notificaciones</h3>
           </div>
           {clientNotifications.some((n) => !n.read) && (
             <button
               type="button"
               onClick={() => markAllClientNotificationsRead(activeClient.id)}
-              className="text-xs sm:text-sm font-bold text-[#4655A5] hover:underline"
+              className="text-xs sm:text-sm font-extrabold text-[#111318] underline decoration-[#FACC15] decoration-2 underline-offset-4"
             >
               Marcar leídas
             </button>
@@ -199,7 +199,7 @@ export const ClientProfileTab: React.FC = () => {
         </div>
 
         {clientNotifications.length === 0 ? (
-          <p className="text-sm text-[#20232D]/60">No hay notificaciones nuevas.</p>
+          <p className="text-sm text-[#111318]/60">No hay notificaciones nuevas.</p>
         ) : (
           <div className="space-y-2.5">
             {clientNotifications.slice(0, 6).map((n) => (
@@ -207,13 +207,13 @@ export const ClientProfileTab: React.FC = () => {
                 key={n.id}
                 className={`rounded-2xl p-3.5 border text-sm ${
                   n.read
-                    ? 'bg-[#F5F6FA] border-transparent text-[#20232D]/70'
-                    : 'bg-[#E8EBFA]/65 border-[#4655A5]/20 text-[#20232D]'
+                    ? 'bg-[#F7F7F5] border-transparent text-[#111318]/70'
+                    : 'bg-[#FEF9C3]/70 border-[#FACC15] text-[#111318]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-extrabold text-[#303D83]">{n.title}</span>
-                  {!n.read && <span className="h-2.5 w-2.5 rounded-full bg-[#4655A5]" />}
+                  <span className="font-extrabold text-[#111318]">{n.title}</span>
+                  {!n.read && <span className="h-2.5 w-2.5 rounded-full bg-[#111318]" />}
                 </div>
                 <p className="mt-1 leading-relaxed">{n.message}</p>
               </div>
@@ -226,10 +226,10 @@ export const ClientProfileTab: React.FC = () => {
       <section className="saas-card p-5 space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <History className="h-5 w-5 text-[#4655A5]" />
-            <h3 className="text-base font-extrabold text-[#20232D]">Historial de citas</h3>
+            <History className="h-5 w-5 text-[#CA8A04]" />
+            <h3 className="text-base font-extrabold text-[#111318]">Historial de citas</h3>
           </div>
-          <span className="text-xs sm:text-sm font-bold text-[#303D83]">
+          <span className="text-xs sm:text-sm font-extrabold text-[#111318]">
             Total consumido: {formatCurrency(activeClient.totalSpent, state.config.currencySymbol)}
           </span>
         </div>
@@ -238,11 +238,11 @@ export const ClientProfileTab: React.FC = () => {
           {clientAppointments.slice(0, 6).map((apt) => (
             <div
               key={apt.id}
-              className="flex items-center justify-between gap-2 rounded-2xl bg-[#F5F6FA] px-4 py-3 text-sm"
+              className="flex items-center justify-between gap-2 rounded-2xl bg-[#F7F7F5] px-4 py-3 text-sm"
             >
               <div className="min-w-0">
-                <p className="font-bold text-[#20232D] truncate">{apt.serviceName}</p>
-                <p className="text-xs text-[#20232D]/60">
+                <p className="font-bold text-[#111318] truncate">{apt.serviceName}</p>
+                <p className="text-xs text-[#111318]/60">
                   {apt.date} · {apt.time} · {apt.professionalName}
                 </p>
               </div>

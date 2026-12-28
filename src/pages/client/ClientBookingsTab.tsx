@@ -89,14 +89,14 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
 
   return (
     <div className="space-y-4 animate-fade-in">
-      <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-white p-1.5 shadow-xs border border-[#20232D]/8">
+      <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-white p-1.5 shadow-xs border border-[#111318]/10">
         <button
           type="button"
           onClick={() => setViewMode('nueva')}
-          className={`rounded-xl min-h-[44px] text-sm font-bold transition-all ${
+          className={`rounded-xl min-h-[44px] text-sm font-extrabold transition-all ${
             viewMode === 'nueva'
-              ? 'bg-[#4655A5] text-white shadow-xs'
-              : 'text-[#20232D]/70 hover:text-[#20232D]'
+              ? 'bg-[#FACC15] text-[#111318] shadow-xs'
+              : 'text-[#111318]/70 hover:text-[#111318]'
           }`}
         >
           Nueva reserva
@@ -104,10 +104,10 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
         <button
           type="button"
           onClick={() => setViewMode('mis_citas')}
-          className={`rounded-xl min-h-[44px] text-sm font-bold transition-all ${
+          className={`rounded-xl min-h-[44px] text-sm font-extrabold transition-all ${
             viewMode === 'mis_citas'
-              ? 'bg-[#4655A5] text-white shadow-xs'
-              : 'text-[#20232D]/70 hover:text-[#20232D]'
+              ? 'bg-[#FACC15] text-[#111318] shadow-xs'
+              : 'text-[#111318]/70 hover:text-[#111318]'
           }`}
         >
           Mis citas ({clientAppointments.length})
@@ -127,14 +127,14 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
         <div className="space-y-3.5">
           {clientAppointments.length === 0 ? (
             <div className="saas-card p-8 text-center space-y-3">
-              <p className="text-base font-extrabold text-[#20232D]">Aún no tienes citas</p>
-              <p className="text-sm text-[#20232D]/60">
+              <p className="text-base font-extrabold text-[#111318]">Aún no tienes citas</p>
+              <p className="text-sm text-[#111318]/60">
                 Agenda tu primera visita en menos de 30 segundos.
               </p>
               <button
                 type="button"
                 onClick={() => setViewMode('nueva')}
-                className="mt-2 rounded-2xl bg-[#4655A5] px-5 min-h-[44px] text-sm font-bold text-white"
+                className="mt-2 rounded-2xl bg-[#FACC15] px-5 min-h-[44px] text-sm font-extrabold text-[#111318]"
               >
                 Reservar ahora
               </button>
@@ -147,24 +147,24 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                 <div key={apt.id} className="saas-card p-4 sm:p-5 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-base font-extrabold text-[#20232D]">{apt.serviceName}</p>
-                      <p className="text-sm text-[#20232D]/65 mt-0.5">
+                      <p className="text-base font-extrabold text-[#111318]">{apt.serviceName}</p>
+                      <p className="text-sm text-[#111318]/65 mt-0.5">
                         Profesional: {apt.professionalName}
                       </p>
                     </div>
                     <StatusBadge status={apt.status} />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#20232D]/80 bg-[#F5F6FA] rounded-2xl px-3.5 py-3">
-                    <span className="inline-flex items-center gap-1.5 font-bold text-[#303D83]">
-                      <Calendar className="h-4 w-4" />
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#111318]/80 bg-[#F7F7F5] rounded-2xl px-3.5 py-3">
+                    <span className="inline-flex items-center gap-1.5 font-bold text-[#111318]">
+                      <Calendar className="h-4 w-4 text-[#CA8A04]" />
                       {formatReadableDate(apt.date)} ({apt.date})
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-bold">
-                      <Clock className="h-4 w-4 text-[#4655A5]" />
+                      <Clock className="h-4 w-4 text-[#111318]" />
                       {apt.time} · {apt.durationMinutes} min
                     </span>
-                    <span className="font-extrabold text-[#20232D]">
+                    <span className="font-extrabold text-[#111318]">
                       {apt.coverageType === 'membresia'
                         ? 'Membresía'
                         : apt.coverageType === 'bono'
@@ -182,7 +182,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                           setNewDate(apt.date);
                           setNewTime('');
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#4655A5]/25 bg-[#E8EBFA]/65 px-4 min-h-[42px] text-xs sm:text-sm font-bold text-[#303D83] hover:bg-[#4655A5] hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-[#111318] hover:bg-[#EAB308] transition-colors"
                       >
                         <RefreshCw className="h-4 w-4" />
                         Reprogramar
@@ -190,7 +190,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                       <button
                         type="button"
                         onClick={() => setCancelTarget(apt)}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#DC5252]/25 bg-[#DC5252]/8 px-4 min-h-[42px] text-xs sm:text-sm font-bold text-[#DC5252] hover:bg-[#DC5252] hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#DC5252]/30 bg-[#DC5252]/8 px-4 min-h-[42px] text-xs sm:text-sm font-bold text-[#DC5252] hover:bg-[#DC5252] hover:text-white transition-colors"
                       >
                         <XCircle className="h-4 w-4" />
                         Cancelar
@@ -230,8 +230,8 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                     }}
                     className={`flex flex-col items-center rounded-2xl min-w-[60px] px-3 py-2.5 text-xs font-bold border transition-all ${
                       selected
-                        ? 'bg-[#4655A5] text-white border-[#4655A5]'
-                        : 'bg-[#F5F6FA] text-[#20232D] border-[#20232D]/8'
+                        ? 'bg-[#FACC15] text-[#111318] border-[#111318]'
+                        : 'bg-[#F7F7F5] text-[#111318] border-[#111318]/10'
                     }`}
                   >
                     <span className="text-[11px] opacity-80">{day.weekdayShort}</span>
@@ -257,12 +257,12 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                     type="button"
                     disabled={!check.available}
                     onClick={() => setNewTime(slot)}
-                    className={`rounded-xl border min-h-[44px] text-sm font-bold transition-all ${
+                    className={`rounded-xl border min-h-[44px] text-sm font-extrabold transition-all ${
                       !check.available
                         ? 'bg-[#DC5252]/6 text-[#DC5252]/45 border-[#DC5252]/15 line-through cursor-not-allowed'
                         : selected
-                          ? 'bg-[#4655A5] text-white border-[#303D83]'
-                          : 'bg-white text-[#20232D] border-[#20232D]/10 hover:border-[#4655A5]'
+                          ? 'bg-[#FACC15] text-[#111318] border-[#111318]'
+                          : 'bg-white text-[#111318] border-[#111318]/12 hover:border-[#FACC15]'
                     }`}
                   >
                     {slot}
@@ -275,7 +275,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
               <button
                 type="button"
                 onClick={() => setRescheduleTarget(null)}
-                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#20232D]/70 hover:bg-[#F5F6FA]"
+                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#111318]/70 hover:bg-[#F7F7F5]"
               >
                 Cerrar
               </button>
@@ -283,7 +283,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                 type="button"
                 disabled={!newTime}
                 onClick={handleConfirmReschedule}
-                className="rounded-xl bg-[#4655A5] px-5 min-h-[44px] text-sm font-bold text-white disabled:opacity-40"
+                className="rounded-xl bg-[#FACC15] px-5 min-h-[44px] text-sm font-extrabold text-[#111318] disabled:opacity-40"
               >
                 Guardar nuevo horario
               </button>
@@ -300,7 +300,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
       >
         {cancelTarget && (
           <div className="space-y-4">
-            <p className="text-sm sm:text-base text-[#20232D]/80">
+            <p className="text-sm sm:text-base text-[#111318]/80">
               Se cancelará tu cita de <strong>{cancelTarget.serviceName}</strong> el{' '}
               <strong>{formatReadableDate(cancelTarget.date)}</strong> a las{' '}
               <strong>{cancelTarget.time}</strong>.
@@ -309,7 +309,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
               <button
                 type="button"
                 onClick={() => setCancelTarget(null)}
-                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#20232D]/70 hover:bg-[#F5F6FA]"
+                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#111318]/70 hover:bg-[#F7F7F5]"
               >
                 Mantener cita
               </button>

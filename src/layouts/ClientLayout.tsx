@@ -28,7 +28,7 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#E8EBFA]/65 via-[#F5F6FA] to-[#F5F6FA] pb-28">
+    <div className="min-h-screen bg-gradient-to-b from-[#FEF9C3]/55 via-[#F7F7F5] to-[#F7F7F5] pb-28">
       <div className="mx-auto max-w-md sm:max-w-xl md:max-w-2xl">
         {/* Clean App Header with prominent transparent emblem */}
         <header className="px-4 pt-3 pb-2.5 flex items-center justify-between gap-2.5">
@@ -40,14 +40,14 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
             />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <p className="text-sm sm:text-base font-extrabold tracking-tight text-[#20232D] truncate">
+                <p className="text-sm sm:text-base font-extrabold tracking-tight text-[#111318] truncate">
                   {state.config.name.split('·')[0].trim()}
                 </p>
-                <span className="hidden sm:inline-block rounded-full border border-[#4655A5]/30 bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#303D83] shrink-0">
+                <span className="hidden sm:inline-block rounded-full bg-[#111318] px-2.5 py-0.5 text-[10px] font-extrabold text-[#FACC15] shrink-0">
                   CLUB
                 </span>
               </div>
-              <p className="text-xs font-medium text-[#20232D]/60 truncate">
+              <p className="text-xs font-medium text-[#111318]/60 truncate">
                 {state.config.address}
               </p>
             </div>
@@ -57,7 +57,7 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
             <button
               type="button"
               onClick={() => onTabChange('perfil')}
-              className="relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white border border-[#20232D]/8 text-[#20232D] shadow-xs hover:border-[#4655A5] transition-colors"
+              className="relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white border border-[#111318]/12 text-[#111318] shadow-xs hover:bg-[#FACC15] transition-colors"
               aria-label="Ver notificaciones"
             >
               <Bell className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -76,7 +76,7 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
                 id="client-demo-select"
                 value={activeClient.id}
                 onChange={(e) => setActiveClientId(e.target.value)}
-                className="h-10 sm:h-11 max-w-[98px] sm:max-w-[160px] rounded-full border border-[#20232D]/10 bg-white pl-2.5 pr-6 text-xs sm:text-sm font-bold text-[#303D83] shadow-xs focus:border-[#4655A5] focus:outline-none truncate"
+                className="h-10 sm:h-11 max-w-[98px] sm:max-w-[160px] rounded-full border border-[#111318]/15 bg-[#FACC15] pl-2.5 pr-6 text-xs sm:text-sm font-extrabold text-[#111318] shadow-xs focus:border-[#111318] focus:outline-none truncate"
                 title="Cambiar cliente simulado"
               >
                 {state.clients.map((c) => (
@@ -93,12 +93,12 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
         <main className="px-4 py-1 space-y-5">{children}</main>
       </div>
 
-      {/* Floating Pill Bottom Navigation (Guuao / Cashea inspired, keeping 5 required tabs) */}
+      {/* Floating Pill Bottom Navigation with Yellow active tab */}
       <nav
         aria-label="Navegación principal del cliente"
         className="fixed bottom-3 inset-x-0 z-40 px-3 pointer-events-none"
       >
-        <div className="pointer-events-auto mx-auto grid max-w-md sm:max-w-xl grid-cols-5 rounded-[28px] border border-[#20232D]/10 bg-white/95 backdrop-blur-md p-1.5 floating-bottom-nav">
+        <div className="pointer-events-auto mx-auto grid max-w-md sm:max-w-xl grid-cols-5 rounded-[28px] border border-[#111318]/10 bg-white/95 backdrop-blur-md p-1.5 floating-bottom-nav">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -108,8 +108,8 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
                 onClick={() => onTabChange(tab.id)}
                 className={`relative flex flex-col items-center justify-center gap-1 rounded-[22px] min-h-[58px] py-1.5 transition-all ${
                   active
-                    ? 'bg-[#E8EBFA] text-[#303D83] shadow-xs'
-                    : 'text-[#20232D]/55 hover:text-[#20232D]'
+                    ? 'bg-[#FACC15] text-[#111318] shadow-xs'
+                    : 'text-[#111318]/55 hover:text-[#111318]'
                 }`}
               >
                 <div className="flex items-center justify-center">{tab.icon}</div>
@@ -117,7 +117,7 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
                   {tab.label}
                 </span>
                 {tab.badge && tab.badge > 0 ? (
-                  <span className="absolute top-1.5 right-3 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#DC5252] px-1 text-[10px] font-bold text-white">
+                  <span className="absolute top-1.5 right-3 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#111318] px-1 text-[10px] font-bold text-[#FACC15]">
                     {tab.badge}
                   </span>
                 ) : null}

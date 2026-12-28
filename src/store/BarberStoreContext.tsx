@@ -142,6 +142,11 @@ function loadStateFromStorage(): BarberSystemState {
     ) {
       parsed.config.logoUrl = BRAND_LOGO_BARBER;
     }
+    if (parsed.config.primaryColor === '#4655A5') {
+      parsed.config.primaryColor = '#FACC15';
+      parsed.config.deepColor = '#111318';
+      parsed.config.softColor = '#FEF9C3';
+    }
     return parsed;
   } catch {
     return createInitialState();

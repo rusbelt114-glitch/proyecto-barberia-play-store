@@ -52,24 +52,23 @@ export const AdminRecoveryView: React.FC = () => {
   return (
     <div className="space-y-4 animate-fade-in">
       <div>
-        <h1 className="text-xl font-extrabold text-[#20232D]">Recuperación de Clientes</h1>
-        <p className="text-xs text-[#20232D]/60">
+        <h1 className="text-xl font-extrabold text-[#111318]">Recuperación de Clientes</h1>
+        <p className="text-xs sm:text-sm text-[#111318]/60">
           Detección automática de inactividad (&ge; {state.config.inactivityThresholdDays} días) con
           envío directo a la aplicación del cliente.
         </p>
       </div>
 
-      {/* Summary Alert */}
-      <div className="rounded-2xl bg-[#E8EBFA]/70 border border-[#4655A5]/20 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-2xl bg-[#FEF9C3] border border-[#FACC15]/60 p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4655A5] text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111318] text-[#FACC15]">
             <BellRing className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-extrabold text-[#303D83]">
+            <p className="text-sm font-extrabold text-[#111318]">
               {inactiveClients.length} clientes detectados con riesgo de abandono
             </p>
-            <p className="text-xs text-[#20232D]/70">
+            <p className="text-xs sm:text-sm text-[#111318]/75">
               Las notificaciones enviadas aparecen al instante en el panel del cliente seleccionado.
             </p>
           </div>
@@ -79,8 +78,8 @@ export const AdminRecoveryView: React.FC = () => {
       {inactiveClients.length === 0 ? (
         <div className="saas-card p-8 text-center">
           <Sparkles className="h-8 w-8 text-[#22A66F] mx-auto mb-2" />
-          <p className="text-sm font-bold text-[#20232D]">¡Cartera 100% activa!</p>
-          <p className="text-xs text-[#20232D]/60">
+          <p className="text-sm font-bold text-[#111318]">¡Cartera 100% activa!</p>
+          <p className="text-xs text-[#111318]/60">
             Ningún cliente supera los {state.config.inactivityThresholdDays} días de ausencia.
           </p>
         </div>
@@ -102,26 +101,28 @@ export const AdminRecoveryView: React.FC = () => {
                       className="h-12 w-12 rounded-2xl object-cover"
                     />
                     <div>
-                      <p className="text-sm font-extrabold text-[#20232D]">{client.name}</p>
-                      <p className="text-xs text-[#20232D]/60">
+                      <p className="text-sm sm:text-base font-extrabold text-[#111318]">
+                        {client.name}
+                      </p>
+                      <p className="text-xs text-[#111318]/60">
                         Última visita: {client.lastVisitDate} · {client.points} pts
                       </p>
                     </div>
                   </div>
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
                       isCritical
                         ? 'bg-[#DC5252]/12 text-[#DC5252]'
-                        : 'bg-amber-500/15 text-amber-800'
+                        : 'bg-[#FEF9C3] text-[#111318]'
                     }`}
                   >
-                    <AlertTriangle className="h-3 w-3" />
+                    <AlertTriangle className="h-3.5 w-3.5" />
                     {daysInactive} días ausente
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#20232D]/6">
-                  <span className="text-[11px] text-[#20232D]/55">
+                <div className="flex items-center justify-between pt-2 border-t border-[#111318]/8">
+                  <span className="text-xs text-[#111318]/55">
                     {sentCount > 0
                       ? `${sentCount} alerta(s) enviada(s)`
                       : 'Sin campaña enviada aún'}
@@ -129,7 +130,7 @@ export const AdminRecoveryView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleOpenComposer(client, daysInactive)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#4655A5] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#303D83]"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-4 min-h-[40px] text-xs sm:text-sm font-extrabold text-[#111318] hover:bg-[#EAB308]"
                   >
                     <Send className="h-3.5 w-3.5" />
                     Enviar notificación
@@ -141,7 +142,6 @@ export const AdminRecoveryView: React.FC = () => {
         </div>
       )}
 
-      {/* Composer Modal */}
       <Modal
         open={Boolean(targetClient)}
         onClose={() => setTargetClient(null)}
@@ -150,47 +150,47 @@ export const AdminRecoveryView: React.FC = () => {
       >
         <form onSubmit={handleSend} className="space-y-3">
           <div>
-            <label className="text-xs font-bold text-[#20232D]">Título del aviso</label>
+            <label className="text-xs font-bold text-[#111318]">Título del aviso</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#20232D]/12 px-3 py-2 text-xs"
+              className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2.5 text-sm"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-[#20232D]">Mensaje personalizado</label>
+            <label className="text-xs font-bold text-[#111318]">Mensaje personalizado</label>
             <textarea
               rows={3}
               required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#20232D]/12 px-3 py-2 text-xs"
+              className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2.5 text-sm"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-[#20232D]">Código promocional opcional</label>
+            <label className="text-xs font-bold text-[#111318]">Código promocional opcional</label>
             <input
               type="text"
               value={offerCode}
               onChange={(e) => setOfferCode(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#20232D]/12 px-3 py-2 text-xs font-mono"
+              className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2.5 text-sm font-mono"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setTargetClient(null)}
-              className="rounded-xl px-4 py-2 text-xs font-semibold text-[#20232D]/70"
+              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#111318]/70"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#22A66F] px-5 py-2 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-5 py-2.5 text-sm font-extrabold text-[#111318]"
             >
-              <Send className="h-3.5 w-3.5" />
+              <Send className="h-4 w-4" />
               Enviar ahora
             </button>
           </div>

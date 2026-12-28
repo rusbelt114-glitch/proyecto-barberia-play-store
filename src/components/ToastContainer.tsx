@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 import { useToast } from '../hooks/useToast';
 
 export const ToastContainer: React.FC = () => {
@@ -17,10 +17,10 @@ export const ToastContainer: React.FC = () => {
             key={toast.id}
             className={`pointer-events-auto flex items-start gap-3 rounded-2xl bg-white p-3.5 shadow-xl border animate-fade-in ${
               isSuccess
-                ? 'border-[#22A66F]/30'
+                ? 'border-[#22A66F]/40'
                 : isError
-                  ? 'border-[#DC5252]/30'
-                  : 'border-[#4655A5]/25'
+                  ? 'border-[#DC5252]/40'
+                  : 'border-[#FACC15]'
             }`}
           >
             {isSuccess ? (
@@ -28,12 +28,12 @@ export const ToastContainer: React.FC = () => {
             ) : isError ? (
               <AlertCircle className="h-5 w-5 shrink-0 text-[#DC5252] mt-0.5" />
             ) : (
-              <Info className="h-5 w-5 shrink-0 text-[#4655A5] mt-0.5" />
+              <Info className="h-5 w-5 shrink-0 text-[#CA8A04] mt-0.5" />
             )}
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-[#20232D]">{toast.title}</p>
+              <p className="text-sm font-bold text-[#111318]">{toast.title}</p>
               {toast.description && (
-                <p className="mt-0.5 text-xs text-[#20232D]/70 leading-relaxed">
+                <p className="mt-0.5 text-xs text-[#111318]/70 leading-relaxed">
                   {toast.description}
                 </p>
               )}
@@ -41,7 +41,7 @@ export const ToastContainer: React.FC = () => {
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
-              className="text-[#20232D]/40 hover:text-[#20232D] p-0.5"
+              className="text-[#111318]/45 hover:text-[#111318] p-0.5"
               aria-label="Cerrar notificación"
             >
               <X className="h-4 w-4" />

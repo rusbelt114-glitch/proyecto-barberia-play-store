@@ -121,14 +121,14 @@ export const TerminalPage: React.FC = () => {
       {screen === 'menu' && (
         <div className="space-y-5 animate-fade-in my-auto">
           <div className="text-center space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8EBFA] px-3 py-1 text-xs font-bold text-[#303D83]">
-              <Sparkles className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF9C3] border border-[#FACC15]/60 px-3.5 py-1 text-xs font-extrabold text-[#111318]">
+              <Sparkles className="h-3.5 w-3.5 text-[#CA8A04]" />
               Bienvenido · Toca una opción
             </span>
-            <h2 className="text-2xl font-extrabold text-[#20232D]">
+            <h2 className="text-2xl font-extrabold text-[#111318]">
               ¿Qué deseas hacer hoy?
             </h2>
-            <p className="text-xs text-[#20232D]/65">
+            <p className="text-xs sm:text-sm text-[#111318]/65">
               Identifícate con tu QR en segundos sin hacer fila.
             </p>
           </div>
@@ -137,15 +137,15 @@ export const TerminalPage: React.FC = () => {
             <button
               type="button"
               onClick={() => openIntent('checkin')}
-              className="w-full rounded-[20px] bg-gradient-to-r from-[#303D83] to-[#4655A5] p-6 text-left text-white shadow-lg transition-transform active:scale-[0.99] hover:brightness-105 flex items-center justify-between gap-4"
+              className="w-full rounded-[20px] bg-[#FACC15] p-6 text-left text-[#111318] shadow-lg transition-transform active:scale-[0.99] hover:bg-[#EAB308] flex items-center justify-between gap-4 border-2 border-[#111318]/10"
             >
               <div className="flex items-center gap-4">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/18">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#111318] text-[#FACC15]">
                   <CalendarCheck className="h-7 w-7" />
                 </span>
                 <div>
                   <p className="text-xl font-extrabold">Tengo una cita</p>
-                  <p className="text-xs text-[#E8EBFA] mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#111318]/80 font-medium mt-0.5">
                     Escanea tu QR y confirma tu llegada
                   </p>
                 </div>
@@ -156,15 +156,15 @@ export const TerminalPage: React.FC = () => {
             <button
               type="button"
               onClick={() => openIntent('reservar')}
-              className="w-full rounded-[20px] bg-white border-2 border-[#4655A5]/20 p-6 text-left text-[#20232D] shadow-sm transition-all active:scale-[0.99] hover:border-[#4655A5] flex items-center justify-between gap-4"
+              className="w-full rounded-[20px] bg-[#111318] p-6 text-left text-white shadow-sm transition-all active:scale-[0.99] hover:bg-[#1E222B] flex items-center justify-between gap-4"
             >
               <div className="flex items-center gap-4">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E8EBFA] text-[#303D83]">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#FACC15] text-[#111318]">
                   <CalendarPlus className="h-7 w-7" />
                 </span>
                 <div>
                   <p className="text-xl font-extrabold">Quiero reservar</p>
-                  <p className="text-xs text-[#20232D]/65 mt-0.5">
+                  <p className="text-xs sm:text-sm text-white/75 mt-0.5">
                     Elige servicio, profesional y hora disponible
                   </p>
                 </div>
@@ -174,15 +174,15 @@ export const TerminalPage: React.FC = () => {
             <button
               type="button"
               onClick={() => openIntent('club')}
-              className="w-full rounded-[20px] bg-white border-2 border-[#22A66F]/25 p-6 text-left text-[#20232D] shadow-sm transition-all active:scale-[0.99] hover:border-[#22A66F] flex items-center justify-between gap-4"
+              className="w-full rounded-[20px] bg-white border-2 border-[#111318]/15 p-6 text-left text-[#111318] shadow-sm transition-all active:scale-[0.99] hover:border-[#FACC15] flex items-center justify-between gap-4"
             >
               <div className="flex items-center gap-4">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#22A66F]/15 text-[#177A50]">
-                  <Crown className="h-7 w-7" />
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#FEF9C3] text-[#111318]">
+                  <Crown className="h-7 w-7 text-[#CA8A04]" />
                 </span>
                 <div>
                   <p className="text-xl font-extrabold">Acceder a mi club</p>
-                  <p className="text-xs text-[#20232D]/65 mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#111318]/65 mt-0.5">
                     Consulta tus puntos, membresía y vuelve a reservar
                   </p>
                 </div>
@@ -196,20 +196,19 @@ export const TerminalPage: React.FC = () => {
       {screen === 'identify' && (
         <div className="space-y-5 animate-fade-in">
           <div className="text-center space-y-1">
-            <h2 className="text-xl font-extrabold text-[#20232D]">Identificación por QR</h2>
-            <p className="text-xs text-[#20232D]/65">
+            <h2 className="text-xl font-extrabold text-[#111318]">Identificación por QR</h2>
+            <p className="text-xs sm:text-sm text-[#111318]/65">
               Acerca el QR de tu App Cliente o selecciona un socio de prueba.
             </p>
           </div>
 
-          {/* Simulated Scanner Frame */}
-          <div className="rounded-3xl bg-[#20232D] p-6 text-center text-white relative overflow-hidden">
-            <div className="mx-auto flex h-36 w-36 items-center justify-center rounded-2xl border-2 border-dashed border-[#E8EBFA]/60 relative">
+          <div className="rounded-3xl bg-[#111318] p-6 text-center text-white relative overflow-hidden border border-[#FACC15]/30">
+            <div className="mx-auto flex h-36 w-36 items-center justify-center rounded-2xl border-2 border-dashed border-[#FACC15]/70 relative">
               <ScanLine
-                className={`h-16 w-16 text-[#22A66F] ${scanning ? 'animate-bounce' : ''}`}
+                className={`h-16 w-16 text-[#FACC15] ${scanning ? 'animate-bounce' : ''}`}
               />
             </div>
-            <p className="mt-3 text-xs font-medium text-[#E8EBFA]">
+            <p className="mt-3 text-xs sm:text-sm font-medium text-[#FEF9C3]">
               {scanning ? 'Leyendo código QR...' : 'Lector óptico listo'}
             </p>
 
@@ -219,21 +218,20 @@ export const TerminalPage: React.FC = () => {
                 value={qrInput}
                 onChange={(e) => setQrInput(e.target.value)}
                 placeholder="Ej. SSVE-CLI-001"
-                className="flex-1 rounded-xl bg-white/12 border border-white/20 px-3.5 py-2.5 text-sm font-mono text-white placeholder:text-white/45 focus:outline-none focus:border-[#22A66F]"
+                className="flex-1 rounded-xl bg-white/12 border border-white/20 px-3.5 py-2.5 text-sm font-mono text-white placeholder:text-white/45 focus:outline-none focus:border-[#FACC15]"
               />
               <button
                 type="button"
                 onClick={() => resolveClientByCode(qrInput)}
-                className="rounded-xl bg-[#22A66F] px-5 py-2.5 text-sm font-bold text-white hover:opacity-95"
+                className="rounded-xl bg-[#FACC15] px-5 py-2.5 text-sm font-extrabold text-[#111318] hover:bg-[#EAB308]"
               >
                 Validar
               </button>
             </div>
           </div>
 
-          {/* Quick Tap Clients */}
           <div className="space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#20232D]/55">
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#111318]/55">
               Simular escaneo rápido de socio:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -242,7 +240,7 @@ export const TerminalPage: React.FC = () => {
                   key={c.id}
                   type="button"
                   onClick={() => simulateQrScan(c)}
-                  className="flex items-center gap-3 rounded-2xl bg-white p-3 border border-[#20232D]/8 hover:border-[#4655A5] text-left transition-all"
+                  className="flex items-center gap-3 rounded-2xl bg-white p-3 border border-[#111318]/10 hover:border-[#FACC15] hover:bg-[#FEF9C3]/35 text-left transition-all"
                 >
                   <img
                     src={c.avatarUrl}
@@ -250,8 +248,8 @@ export const TerminalPage: React.FC = () => {
                     className="h-10 w-10 rounded-xl object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#20232D] truncate">{c.name}</p>
-                    <p className="font-mono text-[10px] text-[#4655A5]">{c.qrCode}</p>
+                    <p className="text-xs sm:text-sm font-bold text-[#111318] truncate">{c.name}</p>
+                    <p className="font-mono text-[11px] font-semibold text-[#A16207]">{c.qrCode}</p>
                   </div>
                 </button>
               ))}
@@ -263,30 +261,30 @@ export const TerminalPage: React.FC = () => {
       {/* SCREEN 3: TODAY'S APPOINTMENTS & CHECK-IN */}
       {screen === 'cita_hoy' && (
         <div className="space-y-4 animate-fade-in">
-          <div className="flex items-center gap-3 rounded-2xl bg-white p-3.5 border border-[#20232D]/8">
+          <div className="flex items-center gap-3 rounded-2xl bg-white p-3.5 border border-[#111318]/10">
             <img
               src={identifiedClient.avatarUrl}
               alt={identifiedClient.name}
               className="h-12 w-12 rounded-xl object-cover"
             />
             <div>
-              <p className="text-xs text-[#20232D]/55">Cliente identificado</p>
-              <p className="text-base font-extrabold text-[#20232D]">{identifiedClient.name}</p>
+              <p className="text-xs text-[#111318]/55">Cliente identificado</p>
+              <p className="text-base font-extrabold text-[#111318]">{identifiedClient.name}</p>
             </div>
           </div>
 
-          <h3 className="text-sm font-extrabold text-[#20232D]">Tus citas de hoy ({today})</h3>
+          <h3 className="text-sm font-extrabold text-[#111318]">Tus citas de hoy ({today})</h3>
 
           {clientTodayAppointments.length === 0 ? (
-            <div className="rounded-2xl bg-white p-6 text-center space-y-3 border border-[#20232D]/8">
-              <p className="text-sm font-bold text-[#20232D]">No tienes citas pendientes hoy</p>
-              <p className="text-xs text-[#20232D]/60">
+            <div className="rounded-2xl bg-white p-6 text-center space-y-3 border border-[#111318]/10">
+              <p className="text-sm font-bold text-[#111318]">No tienes citas pendientes hoy</p>
+              <p className="text-xs text-[#111318]/60">
                 Puedes reservar un turno disponible en este momento.
               </p>
               <button
                 type="button"
                 onClick={() => setScreen('reservar')}
-                className="w-full rounded-2xl bg-[#4655A5] py-3.5 text-sm font-bold text-white"
+                className="w-full rounded-2xl bg-[#FACC15] py-3.5 text-sm font-extrabold text-[#111318]"
               >
                 Reservar ahora
               </button>
@@ -299,23 +297,23 @@ export const TerminalPage: React.FC = () => {
                 return (
                   <div
                     key={apt.id}
-                    className="rounded-2xl bg-white p-4 border border-[#20232D]/8 space-y-3 shadow-xs"
+                    className="rounded-2xl bg-white p-4 border border-[#111318]/10 space-y-3 shadow-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-base font-extrabold text-[#20232D]">
+                        <p className="text-base font-extrabold text-[#111318]">
                           {apt.serviceName}
                         </p>
-                        <p className="text-xs text-[#20232D]/65">
+                        <p className="text-xs sm:text-sm text-[#111318]/65">
                           Con {apt.professionalName}
                         </p>
                       </div>
                       <StatusBadge status={apt.status} />
                     </div>
 
-                    <div className="flex items-center gap-4 text-xs font-semibold text-[#303D83]">
+                    <div className="flex items-center gap-4 text-xs sm:text-sm font-bold text-[#111318]">
                       <span className="inline-flex items-center gap-1.5">
-                        <Clock className="h-4 w-4" />
+                        <Clock className="h-4 w-4 text-[#CA8A04]" />
                         {apt.time} ({apt.durationMinutes} min)
                       </span>
                     </div>
@@ -332,7 +330,7 @@ export const TerminalPage: React.FC = () => {
                         Confirmar mi llegada
                       </button>
                     ) : (
-                      <div className="rounded-xl bg-[#E8EBFA]/60 px-3 py-2 text-xs font-semibold text-[#303D83] text-center">
+                      <div className="rounded-xl bg-[#FEF9C3] px-3 py-2 text-xs font-bold text-[#111318] text-center">
                         Esta cita ya se encuentra en estado: {apt.status.replace('_', ' ')}
                       </div>
                     )}
@@ -356,23 +354,23 @@ export const TerminalPage: React.FC = () => {
             <span className="inline-block rounded-full bg-[#22A66F] px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
               Llegada confirmada
             </span>
-            <h2 className="text-2xl font-extrabold text-[#20232D]">
+            <h2 className="text-2xl font-extrabold text-[#111318]">
               ¡Hola, {identifiedClient.name.split(' ')[0]}!
             </h2>
-            <p className="text-sm text-[#20232D]/75 max-w-sm mx-auto">
+            <p className="text-sm text-[#111318]/75 max-w-sm mx-auto">
               Hemos notificado a recepción y a <strong>{checkedInProName}</strong> para tu{' '}
               <strong>{checkedInServiceName}</strong>. Toma asiento, te llamaremos en unos momentos.
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#22A66F]/10 border border-[#22A66F]/25 p-4 text-xs text-[#177A50] font-medium">
+          <div className="rounded-2xl bg-[#22A66F]/10 border border-[#22A66F]/25 p-4 text-xs sm:text-sm text-[#15803D] font-semibold">
             Estado actualizado en tiempo real en el Panel Administrativo (<strong>Llegada registrada</strong>).
           </div>
 
           <button
             type="button"
             onClick={resetToMenu}
-            className="w-full rounded-2xl bg-[#303D83] py-4 text-base font-bold text-white shadow-md"
+            className="w-full rounded-2xl bg-[#FACC15] py-4 text-base font-extrabold text-[#111318] shadow-md hover:bg-[#EAB308]"
           >
             Finalizar y volver al inicio
           </button>
@@ -382,7 +380,7 @@ export const TerminalPage: React.FC = () => {
       {/* SCREEN 5: QUICK TOUCH RESERVATION */}
       {screen === 'reservar' && (
         <div className="space-y-3 animate-fade-in">
-          <div className="flex items-center justify-between rounded-2xl bg-white px-4 py-2.5 border border-[#20232D]/8">
+          <div className="flex items-center justify-between rounded-2xl bg-white px-4 py-2.5 border border-[#111318]/10">
             <div className="flex items-center gap-2.5">
               <img
                 src={identifiedClient.avatarUrl}
@@ -390,20 +388,20 @@ export const TerminalPage: React.FC = () => {
                 className="h-9 w-9 rounded-xl object-cover"
               />
               <div>
-                <p className="text-xs font-bold text-[#20232D]">{identifiedClient.name}</p>
-                <p className="text-[11px] text-[#4655A5] font-mono">{identifiedClient.qrCode}</p>
+                <p className="text-xs sm:text-sm font-bold text-[#111318]">{identifiedClient.name}</p>
+                <p className="text-[11px] text-[#A16207] font-mono font-bold">{identifiedClient.qrCode}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setScreen('identify')}
-              className="text-xs font-semibold text-[#4655A5] hover:underline"
+              className="text-xs font-extrabold text-[#111318] underline decoration-[#FACC15] decoration-2 underline-offset-4"
             >
               Cambiar socio
             </button>
           </div>
 
-          <div className="rounded-2xl bg-white p-4 border border-[#20232D]/8">
+          <div className="rounded-2xl bg-white p-4 border border-[#111318]/10">
             <BookingWizard
               client={identifiedClient}
               source="terminal"
@@ -421,33 +419,35 @@ export const TerminalPage: React.FC = () => {
             const tier = getLoyaltyTier(identifiedClient.points);
             return (
               <>
-                <div className="rounded-[20px] bg-gradient-to-br from-[#303D83] to-[#4655A5] p-5 text-white shadow-lg space-y-4">
+                <div className="rounded-[20px] bg-[#111318] p-5 text-white shadow-lg border border-[#FACC15]/40 space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <img
                         src={identifiedClient.avatarUrl}
                         alt={identifiedClient.name}
-                        className="h-12 w-12 rounded-2xl object-cover border-2 border-white/30"
+                        className="h-12 w-12 rounded-2xl object-cover border-2 border-[#FACC15]"
                       />
                       <div>
-                        <p className="text-xs text-[#E8EBFA]">Nivel {tier.tier}</p>
+                        <p className="text-xs text-[#FACC15] font-bold">Nivel {tier.tier}</p>
                         <p className="text-lg font-extrabold">{identifiedClient.name}</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-3xl font-extrabold">{identifiedClient.points}</p>
-                      <p className="text-[11px] text-[#E8EBFA]">puntos</p>
+                      <p className="text-3xl font-extrabold text-[#FACC15]">
+                        {identifiedClient.points}
+                      </p>
+                      <p className="text-[11px] text-white/75">puntos</p>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl bg-white/15 p-3 flex items-center justify-between text-xs">
+                  <div className="rounded-2xl bg-white/10 p-3 flex items-center justify-between text-xs sm:text-sm">
                     {identifiedClient.subscription?.status === 'activa' ? (
                       <>
                         <span className="inline-flex items-center gap-1.5 font-bold">
-                          <Crown className="h-4 w-4 text-[#A7F3D0]" />
+                          <Crown className="h-4 w-4 text-[#FACC15]" />
                           {identifiedClient.subscription.planName}
                         </span>
-                        <span className="font-extrabold">
+                        <span className="font-extrabold text-[#FACC15]">
                           {identifiedClient.subscription.cutsRemaining} /{' '}
                           {identifiedClient.subscription.cutsIncluded} disponibles
                         </span>
@@ -458,17 +458,17 @@ export const TerminalPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-white p-4 border border-[#20232D]/8 flex items-center justify-between">
+                <div className="rounded-2xl bg-white p-4 border border-[#111318]/10 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <Award className="h-5 w-5 text-[#22A66F]" />
+                    <Award className="h-5 w-5 text-[#CA8A04]" />
                     <div>
-                      <p className="text-xs font-bold text-[#20232D]">Visitas completadas</p>
-                      <p className="text-[11px] text-[#20232D]/60">
+                      <p className="text-sm font-bold text-[#111318]">Visitas completadas</p>
+                      <p className="text-xs text-[#111318]/60">
                         +{state.config.pointsPerVisit} pts por cada servicio finalizado
                       </p>
                     </div>
                   </div>
-                  <span className="text-lg font-extrabold text-[#303D83]">
+                  <span className="text-lg font-extrabold text-[#111318]">
                     {identifiedClient.visitsCount}
                   </span>
                 </div>
@@ -476,7 +476,7 @@ export const TerminalPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setScreen('reservar')}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#4655A5] py-4 text-base font-extrabold text-white shadow-md hover:bg-[#303D83]"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FACC15] py-4 text-base font-extrabold text-[#111318] shadow-md hover:bg-[#EAB308]"
                 >
                   <CalendarPlus className="h-5 w-5" />
                   Reservar nuevamente
@@ -488,13 +488,13 @@ export const TerminalPage: React.FC = () => {
       )}
 
       {/* Persistent Terminal Footer */}
-      <div className="pt-4 mt-4 border-t border-[#20232D]/8 flex items-center justify-between text-[11px] text-[#20232D]/50">
+      <div className="pt-4 mt-4 border-t border-[#111318]/8 flex items-center justify-between text-xs text-[#111318]/55">
         <span>Terminal Táctil · Sistemas Simples VE</span>
         {screen !== 'menu' && (
           <button
             type="button"
             onClick={resetToMenu}
-            className="font-bold text-[#4655A5] hover:underline"
+            className="font-extrabold text-[#111318] underline decoration-[#FACC15] decoration-2 underline-offset-4"
           >
             Volver al menú principal
           </button>
