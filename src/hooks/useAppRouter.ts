@@ -14,10 +14,22 @@ function normalizeRoute(raw: string): InterfaceRoute {
   return '/';
 }
 
+function shouldUseHashRouting(): boolean {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.location.protocol === 'file:' ||
+    window.location.protocol === 'about:' ||
+    window.location.hostname.endsWith('github.io')
+  );
+}
+
 function readInitialRoute(): InterfaceRoute {
   if (typeof window === 'undefined') return '/';
   if (window.location.hash && window.location.hash.length > 1) {
     return normalizeRoute(window.location.hash);
+  }
+  if (shouldUseHashRouting()) {
+    return '/';
   }
   return normalizeRoute(window.location.pathname);
 }
@@ -40,10 +52,8 @@ export function useAppRouter() {
   const navigate = useCallback((nextRoute: InterfaceRoute) => {
     setRoute(nextRoute);
     if (typeof window === 'undefined') return;
-    const isFileProtocol =
-      window.location.protocol === 'file:' || window.location.protocol === 'about:';
 
-    if (isFileProtocol) {
+    if (shouldUseHashRouting()) {
       window.location.hash = nextRoute === '/' ? '#/' : `#${nextRoute}`;
     } else {
       try {
