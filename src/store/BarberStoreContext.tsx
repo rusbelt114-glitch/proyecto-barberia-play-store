@@ -1,4 +1,12 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   createInitialState,
   getPresetBusinessConfig,
@@ -27,6 +35,7 @@ import {
   timeToMinutes,
 } from '../utils/dateUtils';
 import { computeDashboardMetrics, type DashboardMetrics } from '../utils/financeUtils';
+import { BRAND_LOGO_BARBER } from '../utils/mediaAssets';
 
 const STORAGE_KEY = 'ssve_barber_saas_state_v1';
 const CHANNEL_NAME = 'ssve_barber_sync_v1';
@@ -49,10 +58,17 @@ interface ActionResult<T = undefined> {
   data?: T;
 }
 
+interface LoaderState {
+  visible: boolean;
+  message: string;
+}
+
 interface BarberStoreContextValue {
   state: BarberSystemState;
   metrics: DashboardMetrics;
   activeClient: Client;
+  loaderState: LoaderState;
+  triggerLoader: (message?: string, durationMs?: number) => void;
   setActiveClientId: (clientId: string) => void;
   resetDemoData: () => void;
   switchBusinessPreset: (vertical: BusinessVertical) => void;
@@ -118,6 +134,13 @@ function loadStateFromStorage(): BarberSystemState {
     if (!parsed || !parsed.config || !Array.isArray(parsed.clients)) {
       return createInitialState();
     }
+    if (
+      parsed.config.vertical === 'barberia' &&
+      typeof parsed.config.logoUrl === 'string' &&
+      parsed.config.logoUrl.startsWith('data:image/svg+xml')
+    ) {
+      parsed.config.logoUrl = BRAND_LOGO_BARBER;
+    }
     return parsed;
   } catch {
     return createInitialState();
@@ -126,6 +149,28 @@ function loadStateFromStorage(): BarberSystemState {
 
 export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, setState] = useState<BarberSystemState>(loadStateFromStorage);
+  const [loaderState, setLoaderState] = useState<LoaderState>({
+    visible: false,
+    message: 'Actualizando...',
+  });
+  const loaderTimerRef = useRef<number | null>(null);
+
+  const triggerLoader = useCallback((message = 'Actualizando datos...', durationMs = 520) => {
+    if (loaderTimerRef.current) {
+      window.clearTimeout(loaderTimerRef.current);
+    }
+    setLoaderState({ visible: true, message });
+    loaderTimerRef.current = window.setTimeout(() => {
+      setLoaderState((prev) => ({ ...prev, visible: false }));
+      loaderTimerRef.current = null;
+    }, durationMs);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (loaderTimerRef.current) window.clearTimeout(loaderTimerRef.current);
+    };
+  }, []);
 
   // Sync CSS theme variables with current business config
   useEffect(() => {
@@ -136,22 +181,31 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, [state.config.primaryColor, state.config.deepColor, state.config.softColor]);
 
   // Persist to localStorage & broadcast
-  const commitState = useCallback((updater: (prev: BarberSystemState) => BarberSystemState) => {
-    setState((prev) => {
-      const next = updater(prev);
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-        if ('BroadcastChannel' in window) {
-          const channel = new BroadcastChannel(CHANNEL_NAME);
-          channel.postMessage({ type: 'SYNC', timestamp: Date.now() });
-          channel.close();
-        }
-      } catch {
-        // Ignore storage quota errors in private mode
+  const commitState = useCallback(
+    (
+      updater: (prev: BarberSystemState) => BarberSystemState,
+      loaderMessage: string | false = 'Actualizando Barber App...'
+    ) => {
+      if (loaderMessage !== false) {
+        triggerLoader(loaderMessage, 520);
       }
-      return next;
-    });
-  }, []);
+      setState((prev) => {
+        const next = updater(prev);
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+          if ('BroadcastChannel' in window) {
+            const channel = new BroadcastChannel(CHANNEL_NAME);
+            channel.postMessage({ type: 'SYNC', timestamp: Date.now() });
+            channel.close();
+          }
+        } catch {
+          // Ignore storage quota errors in private mode
+        }
+        return next;
+      });
+    },
+    [triggerLoader]
+  );
 
   // Listen to cross-tab updates
   useEffect(() => {
@@ -981,6 +1035,8 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     state,
     metrics,
     activeClient,
+    loaderState,
+    triggerLoader,
     setActiveClientId,
     resetDemoData,
     switchBusinessPreset,

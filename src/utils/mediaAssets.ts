@@ -1,17 +1,12 @@
+import barberAppLogo from '../assets/barber-app-logo.jpg';
+import barberShavingGif from '../assets/barber-shaving-loader.gif';
+
 function toSvgDataUri(svg: string): string {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg.trim())}`;
 }
 
-export const BRAND_LOGO_BARBER = toSvgDataUri(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
-  <rect width="120" height="120" rx="28" fill="#303D83"/>
-  <rect x="8" y="8" width="104" height="104" rx="22" stroke="#E8EBFA" stroke-opacity="0.22" stroke-width="2"/>
-  <path d="M40 32L80 88M80 32L40 88" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
-  <circle cx="40" cy="88" r="10" stroke="#E8EBFA" stroke-width="5"/>
-  <circle cx="80" cy="88" r="10" stroke="#E8EBFA" stroke-width="5"/>
-  <circle cx="60" cy="36" r="5" fill="#22A66F"/>
-</svg>
-`);
+export const BRAND_LOGO_BARBER = barberAppLogo;
+export const BARBER_SHAVING_GIF = barberShavingGif;
 
 export const BRAND_LOGO_NAILS = toSvgDataUri(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
