@@ -59,18 +59,18 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
     {
       label: 'Ingresos recurrentes (MRR)',
       value: formatCurrency(metrics.mrr, state.config.currencySymbol),
-      sub: `${metrics.activeSubscribers} socios activos × 29 €`,
-      icon: <TrendingUp className="h-4 w-4 text-[#111318]" />,
+      sub: `${metrics.activeSubscribers} socios activos × $15`,
+      icon: <TrendingUp className="h-4 w-4 text-[#131313]" />,
       pill: 'Recurrente',
-      pillClass: 'bg-[#FEF9C3] text-[#111318]',
+      pillClass: 'bg-[#DAD9D4] text-[#131313]',
     },
     {
       label: 'Suscriptores activos',
       value: String(metrics.activeSubscribers),
       sub: `Meta mensual: ${state.config.monthlyRevenueGoal > 0 ? Math.round((metrics.mrr / state.config.monthlyRevenueGoal) * 100) : 100}% MRR`,
-      icon: <Crown className="h-4 w-4 text-[#CA8A04]" />,
+      icon: <Crown className="h-4 w-4 text-[#E63D3A]" />,
       pill: 'Club',
-      pillClass: 'bg-[#111318] text-[#FACC15]',
+      pillClass: 'bg-[#131313] text-[#E63D3A]',
     },
     {
       label: `${state.config.unitLabelPlural} realizados (mes)`,
@@ -84,17 +84,17 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       label: 'Citas programadas hoy',
       value: String(metrics.todayAppointmentsCount),
       sub: `${todayAppointments.filter((a) => a.status === 'llegada_registrada').length} en espera (Terminal)`,
-      icon: <CalendarCheck className="h-4 w-4 text-[#111318]" />,
+      icon: <CalendarCheck className="h-4 w-4 text-[#131313]" />,
       pill: 'Hoy',
-      pillClass: 'bg-[#FEF9C3] text-[#111318]',
+      pillClass: 'bg-[#DAD9D4] text-[#131313]',
     },
     {
       label: 'Clientes activos',
       value: `${metrics.activeClientsCount} / ${state.clients.length}`,
       sub: `${metrics.inactiveClientsCount} requieren recuperación`,
-      icon: <Users className="h-4 w-4 text-[#111318]" />,
+      icon: <Users className="h-4 w-4 text-[#131313]" />,
       pill: 'Cartera',
-      pillClass: 'bg-[#F7F7F5] text-[#111318]',
+      pillClass: 'bg-[#F2F2F2] text-[#131313]',
     },
     {
       label: 'Ocupación diaria',
@@ -120,17 +120,17 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
     <div className="space-y-5 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-[#111318]">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#131313]">
             Dashboard Operativo y Financiero
           </h1>
-          <p className="text-xs sm:text-sm text-[#111318]/60">
+          <p className="text-xs sm:text-sm text-[#131313]/60">
             Indicadores calculados en tiempo real desde citas, suscripciones y movimientos locales.
           </p>
         </div>
         <button
           type="button"
           onClick={() => onNavigateSection('agenda')}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-[#111318] shadow-xs hover:bg-[#EAB308] transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#E63D3A] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-white shadow-xs hover:bg-[#cf3330] transition-colors"
         >
           Ir a la Agenda
           <ArrowUpRight className="h-4 w-4" />
@@ -142,7 +142,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
         {kpis.map((kpi) => (
           <div key={kpi.label} className="saas-card p-5 flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F7F7F5]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F2F2F2]">
                 {kpi.icon}
               </span>
               <span className={`rounded-full px-3 py-1 text-xs font-bold ${kpi.pillClass}`}>
@@ -150,9 +150,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </span>
             </div>
             <div>
-              <p className="text-xs sm:text-sm font-semibold text-[#111318]/65">{kpi.label}</p>
-              <p className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#111318]">{kpi.value}</p>
-              <p className="mt-1 text-xs text-[#111318]/60">{kpi.sub}</p>
+              <p className="text-xs sm:text-sm font-semibold text-[#131313]/65">{kpi.label}</p>
+              <p className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#131313]">{kpi.value}</p>
+              <p className="mt-1 text-xs text-[#131313]/60">{kpi.sub}</p>
             </div>
           </div>
         ))}
@@ -163,14 +163,14 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
         <div className="saas-card p-5 lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-extrabold text-[#111318]">
+              <h2 className="text-base font-extrabold text-[#131313]">
                 Evolución de Ingresos Recurrentes (MRR)
               </h2>
-              <p className="text-xs sm:text-sm text-[#111318]/55">
+              <p className="text-xs sm:text-sm text-[#131313]/55">
                 Últimos 6 meses incluyendo el mes actual en vivo
               </p>
             </div>
-            <span className="rounded-xl bg-[#111318] px-3 py-1 text-sm font-extrabold text-[#FACC15]">
+            <span className="rounded-xl bg-[#131313] px-3 py-1 text-sm font-extrabold text-white">
               {formatCurrency(metrics.mrr, state.config.currencySymbol)}
             </span>
           </div>
@@ -179,19 +179,19 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -15, bottom: 0 }}>
                 <defs>
                   <linearGradient id="mrrGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#FACC15" stopOpacity={0.55} />
-                    <stop offset="95%" stopColor="#FACC15" stopOpacity={0.04} />
+                    <stop offset="5%" stopColor="#E63D3A" stopOpacity={0.55} />
+                    <stop offset="95%" stopColor="#E63D3A" stopOpacity={0.04} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E0" />
-                <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#111318' }} />
-                <YAxis tick={{ fontSize: 12, fill: '#111318' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DAD9D4" />
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#131313' }} />
+                <YAxis tick={{ fontSize: 12, fill: '#131313' }} />
                 <Tooltip />
                 <Area
                   type="monotone"
                   dataKey="mrr"
-                  name="MRR (€)"
-                  stroke="#111318"
+                  name="MRR ($)"
+                  stroke="#131313"
                   strokeWidth={2.5}
                   fill="url(#mrrGrad)"
                 />
@@ -203,26 +203,26 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
         <div className="saas-card p-5 lg:col-span-5 space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-extrabold text-[#111318] capitalize">
+              <h2 className="text-base font-extrabold text-[#131313] capitalize">
                 {state.config.unitLabelPlural} mensuales
               </h2>
-              <p className="text-xs sm:text-sm text-[#111318]/55">Volumen mensual acumulado</p>
+              <p className="text-xs sm:text-sm text-[#131313]/55">Volumen mensual acumulado</p>
             </div>
-            <span className="rounded-xl bg-[#FEF9C3] px-3 py-1 text-sm font-extrabold text-[#111318]">
+            <span className="rounded-xl bg-[#DAD9D4] px-3 py-1 text-sm font-extrabold text-[#131313]">
               {metrics.monthlyCuts}
             </span>
           </div>
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 10, right: 8, left: -18, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E0" />
-                <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#111318' }} />
-                <YAxis tick={{ fontSize: 12, fill: '#111318' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DAD9D4" />
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#131313' }} />
+                <YAxis tick={{ fontSize: 12, fill: '#131313' }} />
                 <Tooltip />
                 <Bar
                   dataKey="cuts"
                   name={state.config.unitLabelPlural}
-                  fill="#111318"
+                  fill="#131313"
                   radius={[8, 8, 0, 0]}
                 />
               </BarChart>
@@ -235,29 +235,29 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       <section className="saas-card p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-extrabold text-[#111318]">
+            <h2 className="text-base font-extrabold text-[#131313]">
               Flujo de recepción en vivo (Hoy · {today})
             </h2>
-            <p className="text-xs sm:text-sm text-[#111318]/60">
+            <p className="text-xs sm:text-sm text-[#131313]/60">
               Las reservas del cliente y llegadas del terminal aparecen aquí al instante.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigateSection('agenda')}
-            className="text-xs sm:text-sm font-extrabold text-[#111318] underline decoration-[#FACC15] decoration-2 underline-offset-4"
+            className="text-xs sm:text-sm font-extrabold text-[#131313] underline decoration-[#E63D3A] decoration-2 underline-offset-4"
           >
             Gestionar agenda completa
           </button>
         </div>
 
         {todayAppointments.length === 0 ? (
-          <p className="text-sm text-[#111318]/60 py-4">No hay citas registradas para hoy.</p>
+          <p className="text-sm text-[#131313]/60 py-4">No hay citas registradas para hoy.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#111318]/10 text-[#111318]/60">
+                <tr className="border-b border-[#131313]/10 text-[#131313]/60">
                   <th className="py-3 pr-3 font-bold">Hora</th>
                   <th className="py-3 pr-3 font-bold">Cliente</th>
                   <th className="py-3 pr-3 font-bold">Servicio</th>
@@ -266,19 +266,19 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                   <th className="py-3 text-right font-bold">Acción</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#111318]/8">
+              <tbody className="divide-y divide-[#131313]/8">
                 {todayAppointments.map((apt) => {
                   const action = nextActionForStatus(apt.status);
                   return (
-                    <tr key={apt.id} className="hover:bg-[#FEF9C3]/25">
-                      <td className="py-3.5 pr-3 font-extrabold text-[#111318] whitespace-nowrap">
+                    <tr key={apt.id} className="hover:bg-[#DAD9D4]/25">
+                      <td className="py-3.5 pr-3 font-extrabold text-[#131313] whitespace-nowrap">
                         {apt.time}
                       </td>
-                      <td className="py-3.5 pr-3 font-bold text-[#111318]">
+                      <td className="py-3.5 pr-3 font-bold text-[#131313]">
                         {apt.clientName}
                       </td>
-                      <td className="py-3.5 pr-3 text-[#111318]/75">{apt.serviceName}</td>
-                      <td className="py-3.5 pr-3 text-[#111318]/75">{apt.professionalName}</td>
+                      <td className="py-3.5 pr-3 text-[#131313]/75">{apt.serviceName}</td>
+                      <td className="py-3.5 pr-3 text-[#131313]/75">{apt.professionalName}</td>
                       <td className="py-3.5 pr-3">
                         <StatusBadge status={apt.status} />
                       </td>
@@ -300,7 +300,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                             className={`inline-flex items-center gap-1.5 rounded-xl px-4 min-h-[38px] text-xs sm:text-sm font-extrabold transition-colors ${
                               action.next === 'completado'
                                 ? 'bg-[#22A66F] text-white hover:opacity-95'
-                                : 'bg-[#FACC15] text-[#111318] hover:bg-[#EAB308]'
+                                : 'bg-[#E63D3A] text-white hover:bg-[#cf3330]'
                             }`}
                           >
                             {action.next === 'completado' && (
@@ -309,7 +309,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                             {action.label}
                           </button>
                         ) : (
-                          <span className="text-xs font-semibold text-[#111318]/45">Finalizada</span>
+                          <span className="text-xs font-semibold text-[#131313]/45">Finalizada</span>
                         )}
                       </td>
                     </tr>

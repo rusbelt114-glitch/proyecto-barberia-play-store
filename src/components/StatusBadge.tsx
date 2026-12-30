@@ -7,15 +7,15 @@ const STATUS_STYLES: Record<
 > = {
   reservado: {
     label: 'Reservado',
-    bg: 'bg-[#FEF9C3]',
-    text: 'text-[#111318]',
-    dot: 'bg-[#EAB308]',
+    bg: 'bg-[#DAD9D4]',
+    text: 'text-[#131313]',
+    dot: 'bg-[#cf3330]',
   },
   confirmado: {
     label: 'Confirmado',
-    bg: 'bg-[#111318]',
-    text: 'text-[#FACC15]',
-    dot: 'bg-[#FACC15]',
+    bg: 'bg-[#131313]',
+    text: 'text-[#E63D3A]',
+    dot: 'bg-[#E63D3A]',
   },
   llegada_registrada: {
     label: 'Llegada registrada',
@@ -25,9 +25,9 @@ const STATUS_STYLES: Record<
   },
   en_servicio: {
     label: 'En servicio',
-    bg: 'bg-[#FACC15]',
-    text: 'text-[#111318]',
-    dot: 'bg-[#111318]',
+    bg: 'bg-[#E63D3A]',
+    text: 'text-[#131313]',
+    dot: 'bg-[#131313]',
   },
   completado: {
     label: 'Completado',
@@ -37,9 +37,9 @@ const STATUS_STYLES: Record<
   },
   cancelado: {
     label: 'Cancelado',
-    bg: 'bg-[#DC5252]/12',
-    text: 'text-[#DC5252]',
-    dot: 'bg-[#DC5252]',
+    bg: 'bg-[#E63D3A]/12',
+    text: 'text-[#E63D3A]',
+    dot: 'bg-[#E63D3A]',
   },
 };
 

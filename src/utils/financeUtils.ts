@@ -1,13 +1,14 @@
 import type { BarberSystemState, LoyaltyTier } from '../types/domain';
 import { daysBetweenISO, getTodayISO, timeToMinutes } from './dateUtils';
 
-export function formatCurrency(amount: number, symbol: '€' | '$' | 'Bs.' = '€'): string {
-  const formatted = new Intl.NumberFormat('de-DE', {
+export function formatCurrency(amount: number, symbol: '€' | '$' | 'Bs.' = '$'): string {
+  const formatted = new Intl.NumberFormat('en-US', {
     minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(amount);
 
-  if (symbol === '€') return `${formatted} €`;
+  if (symbol === '$') return `$${formatted}`;
+  if (symbol === '€') return `$${formatted}`;
   return `${symbol} ${formatted}`;
 }
 

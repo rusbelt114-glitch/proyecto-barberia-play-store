@@ -11,7 +11,7 @@ interface QrCodeSvgProps {
 export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({
   code,
   size = 136,
-  darkColor = '#111318',
+  darkColor = '#131313',
   className = '',
 }) => {
   const matrix = useMemo(() => generateQrMatrix(code), [code]);
@@ -19,7 +19,7 @@ export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({
 
   return (
     <div
-      className={`inline-flex flex-col items-center justify-center rounded-2xl bg-white p-3.5 shadow-sm border border-[#111318]/12 ${className}`}
+      className={`inline-flex flex-col items-center justify-center rounded-2xl bg-white p-3.5 shadow-sm border border-[#131313]/12 ${className}`}
     >
       <svg
         width={size}
@@ -44,7 +44,7 @@ export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({
           )
         )}
       </svg>
-      <span className="mt-2 rounded-lg bg-[#FEF9C3] px-2.5 py-0.5 font-mono text-xs font-extrabold tracking-wider text-[#111318]">
+      <span className="mt-2 rounded-lg bg-[#DAD9D4] px-2.5 py-0.5 font-mono text-xs font-extrabold tracking-wider text-[#131313]">
         {code}
       </span>
     </div>

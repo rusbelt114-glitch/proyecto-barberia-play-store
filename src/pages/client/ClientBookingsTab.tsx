@@ -17,10 +17,12 @@ import { formatCurrency } from '../../utils/financeUtils';
 
 interface ClientBookingsTabProps {
   preselectedServiceId?: string;
+  preselectedBarberId?: string;
 }
 
 export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
   preselectedServiceId,
+  preselectedBarberId,
 }) => {
   const {
     state,
@@ -35,6 +37,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
   const [rescheduleTarget, setRescheduleTarget] = useState<Appointment | null>(null);
   const [newDate, setNewDate] = useState<string>(getTodayISO());
   const [newTime, setNewTime] = useState<string>('');
+  const [showFarCalendar, setShowFarCalendar] = useState(false);
   const [cancelTarget, setCancelTarget] = useState<Appointment | null>(null);
 
   const clientAppointments = useMemo(
@@ -74,6 +77,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
     });
     setRescheduleTarget(null);
     setNewTime('');
+    setShowFarCalendar(false);
   };
 
   const handleConfirmCancel = () => {
@@ -89,25 +93,25 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
 
   return (
     <div className="space-y-4 animate-fade-in">
-      <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-white p-1.5 shadow-xs border border-[#111318]/10">
+      <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-white p-1.5 shadow-xs border border-[#DAD9D4]">
         <button
           type="button"
           onClick={() => setViewMode('nueva')}
           className={`rounded-xl min-h-[44px] text-sm font-extrabold transition-all ${
             viewMode === 'nueva'
-              ? 'bg-[#FACC15] text-[#111318] shadow-xs'
-              : 'text-[#111318]/70 hover:text-[#111318]'
+              ? 'bg-[#131313] text-white shadow-xs'
+              : 'text-[#9D9C98] hover:text-[#131313]'
           }`}
         >
-          Nueva reserva
+          Reservar cita
         </button>
         <button
           type="button"
           onClick={() => setViewMode('mis_citas')}
           className={`rounded-xl min-h-[44px] text-sm font-extrabold transition-all ${
             viewMode === 'mis_citas'
-              ? 'bg-[#FACC15] text-[#111318] shadow-xs'
-              : 'text-[#111318]/70 hover:text-[#111318]'
+              ? 'bg-[#131313] text-white shadow-xs'
+              : 'text-[#9D9C98] hover:text-[#131313]'
           }`}
         >
           Mis citas ({clientAppointments.length})
@@ -120,6 +124,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
             client={activeClient}
             source="cliente"
             initialServiceId={preselectedServiceId}
+            initialBarberId={preselectedBarberId}
             onSuccess={() => setViewMode('mis_citas')}
           />
         </div>
@@ -127,16 +132,16 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
         <div className="space-y-3.5">
           {clientAppointments.length === 0 ? (
             <div className="saas-card p-8 text-center space-y-3">
-              <p className="text-base font-extrabold text-[#111318]">Aún no tienes citas</p>
-              <p className="text-sm text-[#111318]/60">
+              <p className="text-base font-extrabold text-[#131313]">Aún no tienes citas</p>
+              <p className="text-sm text-[#9D9C98]">
                 Agenda tu primera visita en menos de 30 segundos.
               </p>
               <button
                 type="button"
                 onClick={() => setViewMode('nueva')}
-                className="mt-2 rounded-2xl bg-[#FACC15] px-5 min-h-[44px] text-sm font-extrabold text-[#111318]"
+                className="mt-2 rounded-2xl bg-[#E63D3A] px-5 min-h-[44px] text-sm font-extrabold text-white"
               >
-                Reservar ahora
+                Reservar cita
               </button>
             </div>
           ) : (
@@ -147,28 +152,28 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                 <div key={apt.id} className="saas-card p-4 sm:p-5 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-base font-extrabold text-[#111318]">{apt.serviceName}</p>
-                      <p className="text-sm text-[#111318]/65 mt-0.5">
-                        Profesional: {apt.professionalName}
+                      <p className="text-base font-extrabold text-[#131313]">{apt.serviceName}</p>
+                      <p className="text-sm text-[#9D9C98] mt-0.5">
+                        Barbero: {apt.professionalName}
                       </p>
                     </div>
                     <StatusBadge status={apt.status} />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#111318]/80 bg-[#F7F7F5] rounded-2xl px-3.5 py-3">
-                    <span className="inline-flex items-center gap-1.5 font-bold text-[#111318]">
-                      <Calendar className="h-4 w-4 text-[#CA8A04]" />
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-[#131313]/85 bg-[#F2F2F2] rounded-2xl px-3.5 py-3">
+                    <span className="inline-flex items-center gap-1.5 font-bold text-[#131313]">
+                      <Calendar className="h-4 w-4 text-[#E63D3A]" />
                       {formatReadableDate(apt.date)} ({apt.date})
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-bold">
-                      <Clock className="h-4 w-4 text-[#111318]" />
+                      <Clock className="h-4 w-4 text-[#131313]" />
                       {apt.time} · {apt.durationMinutes} min
                     </span>
-                    <span className="font-extrabold text-[#111318]">
+                    <span className="font-extrabold text-[#131313]">
                       {apt.coverageType === 'membresia'
                         ? 'Membresía'
                         : apt.coverageType === 'bono'
-                          ? 'Bono'
+                          ? 'Fidelidad'
                           : formatCurrency(apt.price, state.config.currencySymbol)}
                     </span>
                   </div>
@@ -181,8 +186,9 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                           setRescheduleTarget(apt);
                           setNewDate(apt.date);
                           setNewTime('');
+                          setShowFarCalendar(false);
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-[#111318] hover:bg-[#EAB308] transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#131313] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-white hover:bg-[#E63D3A] transition-colors"
                       >
                         <RefreshCw className="h-4 w-4" />
                         Reprogramar
@@ -190,7 +196,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                       <button
                         type="button"
                         onClick={() => setCancelTarget(apt)}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#DC5252]/30 bg-[#DC5252]/8 px-4 min-h-[42px] text-xs sm:text-sm font-bold text-[#DC5252] hover:bg-[#DC5252] hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#E63D3A]/35 bg-[#E63D3A]/8 px-4 min-h-[42px] text-xs sm:text-sm font-bold text-[#E63D3A] hover:bg-[#E63D3A] hover:text-white transition-colors"
                       >
                         <XCircle className="h-4 w-4" />
                         Cancelar
@@ -204,7 +210,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
         </div>
       )}
 
-      {/* Reschedule Modal */}
+      {/* Reschedule Modal with distant calendar option */}
       <Modal
         open={Boolean(rescheduleTarget)}
         onClose={() => setRescheduleTarget(null)}
@@ -217,6 +223,37 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
       >
         {rescheduleTarget && (
           <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#9D9C98]">
+                Fecha seleccionada: {newDate}
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowFarCalendar((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#131313] px-3 py-1.5 text-xs font-extrabold text-white hover:bg-[#E63D3A] transition-colors"
+              >
+                <Calendar className="h-3.5 w-3.5" />
+                Calendario fecha lejana
+              </button>
+            </div>
+
+            {showFarCalendar && (
+              <div className="rounded-2xl bg-[#F2F2F2] p-3 border border-[#DAD9D4]">
+                <input
+                  type="date"
+                  min={getTodayISO()}
+                  value={newDate}
+                  onChange={(e) => {
+                    if (e.target.value) {
+                      setNewDate(e.target.value);
+                      setNewTime('');
+                    }
+                  }}
+                  className="w-full rounded-xl border border-[#DAD9D4] bg-white px-3 py-2 text-sm font-bold text-[#131313] focus:border-[#E63D3A] focus:outline-none"
+                />
+              </div>
+            )}
+
             <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
               {upcomingDays.map((day) => {
                 const selected = day.iso === newDate;
@@ -230,8 +267,8 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                     }}
                     className={`flex flex-col items-center rounded-2xl min-w-[60px] px-3 py-2.5 text-xs font-bold border transition-all ${
                       selected
-                        ? 'bg-[#FACC15] text-[#111318] border-[#111318]'
-                        : 'bg-[#F7F7F5] text-[#111318] border-[#111318]/10'
+                        ? 'bg-[#E63D3A] text-white border-[#E63D3A]'
+                        : 'bg-[#F2F2F2] text-[#131313] border-[#DAD9D4]'
                     }`}
                   >
                     <span className="text-[11px] opacity-80">{day.weekdayShort}</span>
@@ -259,10 +296,10 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                     onClick={() => setNewTime(slot)}
                     className={`rounded-xl border min-h-[44px] text-sm font-extrabold transition-all ${
                       !check.available
-                        ? 'bg-[#DC5252]/6 text-[#DC5252]/45 border-[#DC5252]/15 line-through cursor-not-allowed'
+                        ? 'bg-[#DAD9D4]/45 text-[#9D9C98] border-[#DAD9D4] line-through cursor-not-allowed'
                         : selected
-                          ? 'bg-[#FACC15] text-[#111318] border-[#111318]'
-                          : 'bg-white text-[#111318] border-[#111318]/12 hover:border-[#FACC15]'
+                          ? 'bg-[#E63D3A] text-white border-[#E63D3A]'
+                          : 'bg-white text-[#131313] border-[#DAD9D4] hover:border-[#131313]'
                     }`}
                   >
                     {slot}
@@ -275,7 +312,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
               <button
                 type="button"
                 onClick={() => setRescheduleTarget(null)}
-                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#111318]/70 hover:bg-[#F7F7F5]"
+                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#9D9C98] hover:text-[#131313]"
               >
                 Cerrar
               </button>
@@ -283,7 +320,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
                 type="button"
                 disabled={!newTime}
                 onClick={handleConfirmReschedule}
-                className="rounded-xl bg-[#FACC15] px-5 min-h-[44px] text-sm font-extrabold text-[#111318] disabled:opacity-40"
+                className="rounded-xl bg-[#E63D3A] px-5 min-h-[44px] text-sm font-extrabold text-white disabled:opacity-40"
               >
                 Guardar nuevo horario
               </button>
@@ -300,7 +337,7 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
       >
         {cancelTarget && (
           <div className="space-y-4">
-            <p className="text-sm sm:text-base text-[#111318]/80">
+            <p className="text-sm sm:text-base text-[#131313]/80">
               Se cancelará tu cita de <strong>{cancelTarget.serviceName}</strong> el{' '}
               <strong>{formatReadableDate(cancelTarget.date)}</strong> a las{' '}
               <strong>{cancelTarget.time}</strong>.
@@ -309,14 +346,14 @@ export const ClientBookingsTab: React.FC<ClientBookingsTabProps> = ({
               <button
                 type="button"
                 onClick={() => setCancelTarget(null)}
-                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#111318]/70 hover:bg-[#F7F7F5]"
+                className="rounded-xl px-4 min-h-[44px] text-sm font-semibold text-[#9D9C98] hover:text-[#131313]"
               >
                 Mantener cita
               </button>
               <button
                 type="button"
                 onClick={handleConfirmCancel}
-                className="rounded-xl bg-[#DC5252] px-5 min-h-[44px] text-sm font-bold text-white"
+                className="rounded-xl bg-[#E63D3A] px-5 min-h-[44px] text-sm font-bold text-white"
               >
                 Sí, cancelar cita
               </button>

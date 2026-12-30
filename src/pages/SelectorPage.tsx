@@ -39,14 +39,14 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
       badge: '/cliente · App Móvil',
       title: 'Aplicación del Cliente',
       subtitle:
-        'Reserva paso a paso, contrata la membresía Club 29 €, gestiona tus bonos, acumula puntos y muestra tu QR personal.',
+        'Elige tu barbero favorito, reserva con calendario de fechas lejanas, paga membresías de $15 / $25 VIP y suma visitas hacia tu corte #21 gratis.',
       highlights: [
-        'Inicio, Servicios, Citas, Club y Perfil',
-        'Calendario inteligente y control anti-solapamientos',
-        'Notificaciones en vivo desde Administración',
+        'Inicio con rostros de barberos, Servicios con mascota y Citas',
+        'Pasarela de usuario privada (Google / Correo / Teléfono)',
+        'Bonos 20 + 1 confirmados exclusivamente por el barbero',
       ],
-      icon: <Smartphone className="h-7 w-7 text-[#111318]" />,
-      accentClass: 'bg-[#FEF9C3] text-[#111318]',
+      icon: <Smartphone className="h-7 w-7 text-[#131313]" />,
+      accentClass: 'bg-[#DAD9D4] text-[#131313]',
       cta: 'Abrir App Cliente',
     },
     {
@@ -60,8 +60,8 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
         `${metrics.monthlyCuts} ${state.config.unitLabelPlural} mensuales calculados en vivo`,
         'Adaptable a Barbería o Estudio de Uñas',
       ],
-      icon: <BarChart3 className="h-7 w-7 text-[#111318]" />,
-      accentClass: 'bg-[#111318] text-[#FACC15]',
+      icon: <BarChart3 className="h-7 w-7 text-[#131313]" />,
+      accentClass: 'bg-[#131313] text-[#E63D3A]',
       cta: 'Abrir Administración',
     },
     {
@@ -75,14 +75,14 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
         'Check-in QR conectado con la Agenda Admin',
         'Consulta de puntos y nueva reserva al instante',
       ],
-      icon: <Tablet className="h-7 w-7 text-[#111318]" />,
+      icon: <Tablet className="h-7 w-7 text-[#131313]" />,
       accentClass: 'bg-[#22A66F]/15 text-[#15803D]',
       cta: 'Abrir Terminal Táctil',
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] px-4 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F2F2F2] px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8 animate-fade-in">
         {/* Top Hero Header */}
         <header className="saas-card overflow-hidden">
@@ -96,16 +96,16 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
                     className="h-20 w-20 sm:h-24 sm:w-24 object-contain drop-shadow-sm shrink-0"
                   />
                   <div className="min-w-0">
-                    <span className="inline-block rounded-md bg-[#FEF9C3] px-2 py-0.5 text-xs font-extrabold uppercase tracking-widest text-[#111318]">
+                    <span className="inline-block rounded-md bg-[#DAD9D4] px-2 py-0.5 text-xs font-extrabold uppercase tracking-widest text-[#131313]">
                       SISTEMAS SIMPLES VE
                     </span>
-                    <h1 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#111318] leading-tight">
+                    <h1 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#131313] leading-tight">
                       {state.config.name}
                     </h1>
                   </div>
                 </div>
 
-                <div className="inline-flex items-center gap-1 rounded-2xl bg-[#F3F3F1] p-1.5 border border-[#111318]/10">
+                <div className="inline-flex items-center gap-1 rounded-2xl bg-[#DAD9D4] p-1.5 border border-[#131313]/10">
                   <button
                     type="button"
                     onClick={() => {
@@ -114,8 +114,8 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
                     }}
                     className={`inline-flex items-center gap-2 rounded-xl px-3.5 min-h-[40px] text-xs sm:text-sm font-extrabold transition-all ${
                       state.config.vertical === 'barberia'
-                        ? 'bg-[#FACC15] text-[#111318] shadow-xs'
-                        : 'text-[#111318]/70 hover:text-[#111318]'
+                        ? 'bg-[#E63D3A] text-white shadow-xs'
+                        : 'text-[#131313]/70 hover:text-[#131313]'
                     }`}
                   >
                     <Scissors className="h-4 w-4" />
@@ -129,8 +129,8 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
                     }}
                     className={`inline-flex items-center gap-2 rounded-xl px-3.5 min-h-[40px] text-xs sm:text-sm font-extrabold transition-all ${
                       state.config.vertical === 'manicura'
-                        ? 'bg-[#FACC15] text-[#111318] shadow-xs'
-                        : 'text-[#111318]/70 hover:text-[#111318]'
+                        ? 'bg-[#E63D3A] text-white shadow-xs'
+                        : 'text-[#131313]/70 hover:text-[#131313]'
                     }`}
                   >
                     <Sparkles className="h-4 w-4" />
@@ -139,9 +139,9 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-[#111318]/75 leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-[#131313]/75 leading-relaxed max-w-2xl">
                 Plataforma SaaS integral de demostración comercial con datos compartidos en{' '}
-                <code className="rounded-lg bg-[#FEF9C3] px-2 py-0.5 text-xs sm:text-sm font-bold text-[#111318]">
+                <code className="rounded-lg bg-[#DAD9D4] px-2 py-0.5 text-xs sm:text-sm font-bold text-[#131313]">
                   localStorage
                 </code>
                 . Selecciona cualquiera de los tres entornos para recorrer el ciclo completo del cliente,
@@ -150,17 +150,17 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
 
               {/* Live shared KPIs strip */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="rounded-2xl bg-[#F7F7F5] p-4 border border-[#111318]/8 flex sm:block items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#111318]/70">
-                    <Users className="h-4 w-4 text-[#CA8A04]" />
+                <div className="rounded-2xl bg-[#F2F2F2] p-4 border border-[#131313]/8 flex sm:block items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#131313]/70">
+                    <Users className="h-4 w-4 text-[#E63D3A]" />
                     <span>Suscriptores</span>
                   </div>
-                  <p className="sm:mt-1.5 text-xl sm:text-2xl font-extrabold text-[#111318]">
+                  <p className="sm:mt-1.5 text-xl sm:text-2xl font-extrabold text-[#131313]">
                     {metrics.activeSubscribers}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#111318] p-4 text-white flex sm:block items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#FACC15]">
+                <div className="rounded-2xl bg-[#131313] p-4 text-white flex sm:block items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#E63D3A]">
                     <Sparkles className="h-4 w-4" />
                     <span>MRR Club</span>
                   </div>
@@ -168,30 +168,30 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
                     {formatCurrency(metrics.mrr, state.config.currencySymbol)}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#F7F7F5] p-4 border border-[#111318]/8 flex sm:block items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#111318]/70">
-                    <CalendarCheck className="h-4 w-4 text-[#111318]" />
+                <div className="rounded-2xl bg-[#F2F2F2] p-4 border border-[#131313]/8 flex sm:block items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#131313]/70">
+                    <CalendarCheck className="h-4 w-4 text-[#131313]" />
                     <span className="capitalize">{state.config.unitLabelPlural} mes</span>
                   </div>
-                  <p className="sm:mt-1.5 text-xl sm:text-2xl font-extrabold text-[#111318]">
+                  <p className="sm:mt-1.5 text-xl sm:text-2xl font-extrabold text-[#131313]">
                     {metrics.monthlyCuts}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="relative min-h-[230px] lg:col-span-5 bg-[#111318]">
+            <div className="relative min-h-[230px] lg:col-span-5 bg-[#131313]">
               <img
                 src={state.config.heroImageUrl}
                 alt={state.config.name}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111318]/90 via-[#111318]/30 to-transparent p-5 sm:p-6 flex flex-col justify-end text-white">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[#FACC15]">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#131313]/90 via-[#131313]/30 to-transparent p-5 sm:p-6 flex flex-col justify-end text-white">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#E63D3A]">
                   Flujo E2E sugerido
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/95">
-                  1. Contrata la membresía de 29 € en <strong>/cliente</strong> → 2. Reserva cita → 3. Visualiza en{' '}
+                  1. Contrata la membresía de $15 en <strong>/cliente</strong> → 2. Reserva cita → 3. Visualiza en{' '}
                   <strong>/administracion</strong> → 4. Registra llegada en <strong>/terminal</strong> → 5. Completa el servicio.
                 </p>
               </div>
@@ -208,7 +208,7 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FEF9C3] border border-[#FACC15]/45">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DAD9D4] border border-[#E63D3A]/45">
                     {card.icon}
                   </div>
                   <span className={`rounded-full px-3.5 py-1.5 text-xs font-bold ${card.accentClass}`}>
@@ -216,14 +216,14 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
                   </span>
                 </div>
 
-                <h2 className="mt-5 text-xl font-extrabold text-[#111318]">{card.title}</h2>
-                <p className="mt-2 text-sm sm:text-[15px] text-[#111318]/75 leading-relaxed">
+                <h2 className="mt-5 text-xl font-extrabold text-[#131313]">{card.title}</h2>
+                <p className="mt-2 text-sm sm:text-[15px] text-[#131313]/75 leading-relaxed">
                   {card.subtitle}
                 </p>
 
-                <ul className="mt-5 space-y-2.5 border-t border-[#111318]/8 pt-4">
+                <ul className="mt-5 space-y-2.5 border-t border-[#131313]/8 pt-4">
                   {card.highlights.map((hl) => (
-                    <li key={hl} className="flex items-start gap-2.5 text-sm text-[#111318]/80">
+                    <li key={hl} className="flex items-start gap-2.5 text-sm text-[#131313]/80">
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22A66F] mt-0.5" />
                       <span>{hl}</span>
                     </li>
@@ -234,7 +234,7 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
               <button
                 type="button"
                 onClick={() => onNavigate(card.route)}
-                className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FACC15] px-5 min-h-[48px] text-base font-extrabold text-[#111318] shadow-sm transition-all hover:bg-[#EAB308]"
+                className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E63D3A] px-5 min-h-[48px] text-base font-extrabold text-white shadow-sm transition-all hover:bg-[#cf3330]"
               >
                 <span>{card.cta}</span>
                 <ArrowRight className="h-5 w-5" />
@@ -244,7 +244,7 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
         </section>
 
         {/* Footer Demo Utilities */}
-        <footer className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 border border-[#111318]/8 text-sm text-[#111318]/70">
+        <footer className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 border border-[#131313]/8 text-sm text-[#131313]/70">
           <span>
             Persistencia automática en navegador · Sin servidores externos ni pagos reales.
           </span>
@@ -254,11 +254,11 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
               resetDemoData();
               pushToast({
                 title: 'Datos de demostración restablecidos',
-                description: '100 suscriptores (2.900 € MRR) y 354 cortes mensuales listos.',
+                description: '100 suscriptores ($1,510 MRR) y 354 cortes mensuales listos.',
                 variant: 'info',
               });
             }}
-            className="inline-flex items-center gap-2 rounded-xl px-4 min-h-[42px] text-sm font-bold text-[#111318] bg-[#FEF9C3] hover:bg-[#FACC15] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl px-4 min-h-[42px] text-sm font-bold text-white bg-[#DAD9D4] hover:bg-[#E63D3A] transition-colors"
           >
             <RotateCcw className="h-4 w-4" />
             Restablecer datos demo

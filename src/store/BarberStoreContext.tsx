@@ -37,8 +37,8 @@ import {
 import { computeDashboardMetrics, type DashboardMetrics } from '../utils/financeUtils';
 import { BRAND_LOGO_BARBER } from '../utils/mediaAssets';
 
-const STORAGE_KEY = 'ssve_barber_saas_state_v1';
-const CHANNEL_NAME = 'ssve_barber_sync_v1';
+const STORAGE_KEY = 'ssve_barber_saas_state_v2';
+const CHANNEL_NAME = 'ssve_barber_sync_v2';
 
 interface BookAppointmentInput {
   clientId: string;
@@ -94,15 +94,28 @@ interface BarberStoreContextValue {
   updateAppointmentStatus: (appointmentId: string, status: AppointmentStatus) => ActionResult;
   checkInAppointment: (appointmentId: string) => ActionResult;
 
-  // Subscriptions & Vouchers
-  subscribeClientToPlan: (clientId: string, planId: string) => ActionResult;
+  // Subscriptions, Barber Loyalty & 20+1 Rewards
+  subscribeClientToPlan: (
+    clientId: string,
+    planId: string,
+    barberId?: string,
+    paymentMethodLabel?: string
+  ) => ActionResult;
   cancelClientSubscription: (clientId: string) => ActionResult;
   purchaseVoucher: (clientId: string, templateId: string) => ActionResult;
   redeemLoyaltyReward: (clientId: string, rewardId: string) => ActionResult;
+  selectPreferredBarber: (clientId: string, barberId: string) => void;
+  confirmLoyaltyStamp: (clientId: string, barberName?: string) => ActionResult;
+  claimFree21stCut: (clientId: string) => ActionResult;
+  setClientAuthenticated: (
+    clientId: string,
+    authenticated: boolean,
+    provider?: 'google' | 'email' | 'phone'
+  ) => void;
 
   // Clients & Notifications
   addClient: (payload: { name: string; email: string; phone: string; notes?: string }) => ActionResult<Client>;
-  updateClientProfile: (clientId: string, payload: Partial<Pick<Client, 'name' | 'email' | 'phone' | 'notes' | 'avatarUrl'>>) => void;
+  updateClientProfile: (clientId: string, payload: Partial<Pick<Client, 'name' | 'email' | 'phone' | 'notes' | 'avatarUrl' | 'preferredBarberId'>>) => void;
   sendRecoveryNotification: (
     clientId: string,
     title: string,
@@ -142,11 +155,16 @@ function loadStateFromStorage(): BarberSystemState {
     ) {
       parsed.config.logoUrl = BRAND_LOGO_BARBER;
     }
-    if (parsed.config.primaryColor === '#4655A5') {
-      parsed.config.primaryColor = '#FACC15';
-      parsed.config.deepColor = '#111318';
-      parsed.config.softColor = '#FEF9C3';
-    }
+    parsed.config.primaryColor = '#E63D3A';
+    parsed.config.deepColor = '#131313';
+    parsed.config.softColor = '#DAD9D4';
+    parsed.config.currencySymbol = '$';
+    parsed.clients = parsed.clients.map((c) => ({
+      ...c,
+      loyaltyStamps: typeof c.loyaltyStamps === 'number' ? c.loyaltyStamps : Math.min(20, c.visitsCount ?? 0),
+      free21stReady: Boolean(c.free21stReady || (c.loyaltyStamps ?? 0) >= 20),
+      isAuthenticated: c.isAuthenticated ?? true,
+    }));
     return parsed;
   } catch {
     return createInitialState();
@@ -555,9 +573,15 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
             );
           }
 
+          const nextStamps = shouldAwardPoints
+            ? Math.min(20, (c.loyaltyStamps ?? 0) + 1)
+            : (c.loyaltyStamps ?? 0);
+
           return {
             ...c,
             points: shouldAwardPoints ? c.points + prev.config.pointsPerVisit : c.points,
+            loyaltyStamps: nextStamps,
+            free21stReady: Boolean(c.free21stReady || nextStamps >= 20),
             visitsCount:
               nextStatus === 'completado' && currentApt.status !== 'completado'
                 ? c.visitsCount + 1
@@ -592,8 +616,8 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
           nextNotifications.unshift({
             id: `not-${Date.now()}-pts`,
             clientId: currentApt.clientId,
-            title: `+${prev.config.pointsPerVisit} puntos acreditados`,
-            message: `Gracias por tu visita de ${currentApt.serviceName}. Sumamos ${prev.config.pointsPerVisit} puntos a tu tarjeta del Club.`,
+            title: 'Visita confirmada por tu barbero',
+            message: `${currentApt.professionalName} confirmó tu visita de ${currentApt.serviceName}. Sumaste +1 sello rumbo a tu corte #21 gratis.`,
             type: 'club',
             createdAt: nowIso,
             read: false,
@@ -622,10 +646,18 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
   );
 
   const subscribeClientToPlan = useCallback(
-    (clientId: string, planId: string): ActionResult => {
+    (
+      clientId: string,
+      planId: string,
+      barberId?: string,
+      paymentMethodLabel = 'Pago Móvil / Tarjeta'
+    ): ActionResult => {
       const client = state.clients.find((c) => c.id === clientId);
       const plan = state.plans.find((p) => p.id === planId);
       if (!client || !plan) return { ok: false, error: 'Plan o cliente inválido.' };
+
+      const targetBarberId = barberId || client.preferredBarberId || state.professionals[0]?.id;
+      const targetBarber = state.professionals.find((p) => p.id === targetBarberId);
 
       const today = getTodayISO();
       const nowIso = new Date().toISOString();
@@ -636,6 +668,7 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
           c.id === clientId
             ? {
                 ...c,
+                preferredBarberId: targetBarber?.id ?? c.preferredBarberId,
                 totalSpent: c.totalSpent + plan.priceMonthly,
                 subscription: {
                   planId: plan.id,
@@ -646,6 +679,9 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
                   monthlyPrice: plan.priceMonthly,
                   cutsIncluded: plan.includedCutsPerMonth,
                   cutsRemaining: plan.includedCutsPerMonth,
+                  preferredBarberId: targetBarber?.id,
+                  preferredBarberName: targetBarber?.name,
+                  paymentMethodLabel,
                 },
               }
             : c
@@ -655,7 +691,9 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
             id: `mov-${Date.now()}`,
             date: nowIso,
             type: 'suscripcion',
-            description: `Alta ${plan.name} — ${client.name}`,
+            description: `Alta ${plan.name} (${paymentMethodLabel}) — ${client.name}${
+              targetBarber ? ` · Barbero: ${targetBarber.name}` : ''
+            }`,
             amount: plan.priceMonthly,
             clientId: client.id,
           },
@@ -666,7 +704,9 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
             id: `not-${Date.now()}-sub`,
             clientId: client.id,
             title: 'Membresía activada',
-            message: `Ya eres parte de ${plan.name}. Tienes ${plan.includedCutsPerMonth} servicios disponibles este mes.`,
+            message: `Activaste ${plan.name} ($${plan.priceMonthly}/mes)${
+              targetBarber ? ` con ${targetBarber.name}` : ''
+            }. Tienes ${plan.includedCutsPerMonth} servicios incluidos este mes.`,
             type: 'club',
             createdAt: nowIso,
             read: false,
@@ -677,7 +717,7 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
       return { ok: true };
     },
-    [commitState, state.clients, state.plans]
+    [commitState, state.clients, state.plans, state.professionals]
   );
 
   const cancelClientSubscription = useCallback(
@@ -796,6 +836,140 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     [commitState, state.clients, state.rewards]
   );
 
+  const selectPreferredBarber = useCallback(
+    (clientId: string, barberId: string) => {
+      commitState(
+        (prev) => ({
+          ...prev,
+          clients: prev.clients.map((c) =>
+            c.id === clientId ? { ...c, preferredBarberId: barberId } : c
+          ),
+        }),
+        false
+      );
+    },
+    [commitState]
+  );
+
+  const confirmLoyaltyStamp = useCallback(
+    (clientId: string, barberName?: string): ActionResult => {
+      const client = state.clients.find((c) => c.id === clientId);
+      if (!client) return { ok: false, error: 'Cliente no encontrado.' };
+      if ((client.loyaltyStamps ?? 0) >= 20) {
+        return {
+          ok: false,
+          error: 'El cliente ya completó los 20 sellos y tiene listo su corte #21 gratis.',
+        };
+      }
+
+      const nowIso = new Date().toISOString();
+      const today = getTodayISO();
+      commitState((prev) => ({
+        ...prev,
+        clients: prev.clients.map((c) => {
+          if (c.id !== clientId) return c;
+          const nextStamps = Math.min(20, (c.loyaltyStamps ?? 0) + 1);
+          return {
+            ...c,
+            loyaltyStamps: nextStamps,
+            free21stReady: nextStamps >= 20,
+            visitsCount: c.visitsCount + 1,
+            points: c.points + 1,
+            lastVisitDate: today,
+          };
+        }),
+        notifications: [
+          {
+            id: `not-${Date.now()}-stamp`,
+            clientId,
+            title: 'Sello confirmado por tu barbero',
+            message: `${barberName ?? 'Tu barbero'} validó tu visita. Ya llevas ${Math.min(20, (client.loyaltyStamps ?? 0) + 1)}/20 hacia tu corte #21 gratis.`,
+            type: 'club',
+            createdAt: nowIso,
+            read: false,
+          },
+          ...prev.notifications,
+        ],
+      }));
+      return { ok: true };
+    },
+    [commitState, state.clients]
+  );
+
+  const claimFree21stCut = useCallback(
+    (clientId: string): ActionResult => {
+      const client = state.clients.find((c) => c.id === clientId);
+      if (!client) return { ok: false, error: 'Cliente no encontrado.' };
+      if ((client.loyaltyStamps ?? 0) < 20 && !client.free21stReady) {
+        return {
+          ok: false,
+          error: `Aún faltan ${Math.max(0, 20 - (client.loyaltyStamps ?? 0))} visitas confirmadas para el corte #21 gratis.`,
+        };
+      }
+
+      const nowIso = new Date().toISOString();
+      commitState((prev) => ({
+        ...prev,
+        clients: prev.clients.map((c) =>
+          c.id === clientId
+            ? {
+                ...c,
+                loyaltyStamps: 0,
+                free21stReady: false,
+                visitsCount: c.visitsCount + 1,
+              }
+            : c
+        ),
+        movements: [
+          {
+            id: `mov-${Date.now()}`,
+            date: nowIso,
+            type: 'canje',
+            description: `Corte #21 Gratis + Pedicure VIP — ${client.name}`,
+            amount: 0,
+            clientId,
+          },
+          ...prev.movements,
+        ],
+        notifications: [
+          {
+            id: `not-${Date.now()}-21`,
+            clientId,
+            title: '¡Corte #21 Gratis validado!',
+            message: 'Disfruta tu corte #21 con pedicure gratis confirmado por tu barbero. Tu tarjeta inició un nuevo ciclo.',
+            type: 'club',
+            createdAt: nowIso,
+            read: false,
+          },
+          ...prev.notifications,
+        ],
+      }));
+      return { ok: true };
+    },
+    [commitState, state.clients]
+  );
+
+  const setClientAuthenticated = useCallback(
+    (clientId: string, authenticated: boolean, provider?: 'google' | 'email' | 'phone') => {
+      commitState(
+        (prev) => ({
+          ...prev,
+          clients: prev.clients.map((c) =>
+            c.id === clientId
+              ? {
+                  ...c,
+                  isAuthenticated: authenticated,
+                  authProvider: provider ?? c.authProvider,
+                }
+              : c
+          ),
+        }),
+        false
+      );
+    },
+    [commitState]
+  );
+
   const addClient = useCallback(
     (payload: { name: string; email: string; phone: string; notes?: string }): ActionResult<Client> => {
       if (!payload.name.trim()) return { ok: false, error: 'El nombre es obligatorio.' };
@@ -808,11 +982,16 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
         phone: payload.phone.trim() || '+58 412 000 0000',
         avatarUrl: state.clients[idx % state.clients.length]?.avatarUrl ?? state.clients[0].avatarUrl,
         qrCode: `SSVE-CLI-${String(idx).padStart(3, '0')}`,
-        points: 10,
+        points: 0,
+        loyaltyStamps: 0,
+        free21stReady: false,
         totalSpent: 0,
         visitsCount: 0,
         lastVisitDate: today,
         createdAt: today,
+        preferredBarberId: state.professionals[0]?.id,
+        authProvider: 'email',
+        isAuthenticated: true,
         subscription: null,
         vouchers: [],
         notes: payload.notes,
@@ -820,13 +999,15 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
       commitState((prev) => ({ ...prev, clients: [newClient, ...prev.clients] }));
       return { ok: true, data: newClient };
     },
-    [commitState, state.clients]
+    [commitState, state.clients, state.professionals]
   );
 
   const updateClientProfile = useCallback(
     (
       clientId: string,
-      payload: Partial<Pick<Client, 'name' | 'email' | 'phone' | 'notes' | 'avatarUrl'>>
+      payload: Partial<
+        Pick<Client, 'name' | 'email' | 'phone' | 'notes' | 'avatarUrl' | 'preferredBarberId'>
+      >
     ) => {
       commitState((prev) => ({
         ...prev,
@@ -1056,6 +1237,10 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     cancelClientSubscription,
     purchaseVoucher,
     redeemLoyaltyReward,
+    selectPreferredBarber,
+    confirmLoyaltyStamp,
+    claimFree21stCut,
+    setClientAuthenticated,
     addClient,
     updateClientProfile,
     sendRecoveryNotification,

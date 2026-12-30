@@ -78,8 +78,8 @@ export const AdminReportsView: React.FC = () => {
     <div className="space-y-5 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold text-[#111318]">Reportes y Analítica</h1>
-          <p className="text-xs sm:text-sm text-[#111318]/60">
+          <h1 className="text-xl font-extrabold text-[#131313]">Reportes y Analítica</h1>
+          <p className="text-xs sm:text-sm text-[#131313]/60">
             Ingresos, {state.config.unitLabelPlural}, rendimiento por profesional, ocupación y
             retención.
           </p>
@@ -88,7 +88,7 @@ export const AdminReportsView: React.FC = () => {
         <button
           type="button"
           onClick={handleExportCsv}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-[#111318] hover:bg-[#EAB308] transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#E63D3A] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-white hover:bg-[#cf3330] transition-colors"
         >
           <Download className="h-4 w-4" />
           Exportar CSV
@@ -97,22 +97,22 @@ export const AdminReportsView: React.FC = () => {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="saas-card p-4">
-          <p className="text-xs text-[#111318]/60">Ingresos totales mes</p>
-          <p className="mt-1 text-xl font-extrabold text-[#111318]">
+          <p className="text-xs text-[#131313]/60">Ingresos totales mes</p>
+          <p className="mt-1 text-xl font-extrabold text-[#131313]">
             {formatCurrency(metrics.totalRevenueMonth, state.config.currencySymbol)}
           </p>
         </div>
         <div className="saas-card p-4">
-          <p className="text-xs text-[#111318]/60">Retención actual</p>
+          <p className="text-xs text-[#131313]/60">Retención actual</p>
           <p className="mt-1 text-xl font-extrabold text-[#22A66F]">91%</p>
         </div>
         <div className="saas-card p-4">
-          <p className="text-xs text-[#111318]/60">Ocupación promedio</p>
-          <p className="mt-1 text-xl font-extrabold text-[#111318]">{metrics.occupancyRate}%</p>
+          <p className="text-xs text-[#131313]/60">Ocupación promedio</p>
+          <p className="mt-1 text-xl font-extrabold text-[#131313]">{metrics.occupancyRate}%</p>
         </div>
         <div className="saas-card p-4">
-          <p className="text-xs text-[#111318]/60">Ticket medio</p>
-          <p className="mt-1 text-xl font-extrabold text-[#111318]">
+          <p className="text-xs text-[#131313]/60">Ticket medio</p>
+          <p className="mt-1 text-xl font-extrabold text-[#131313]">
             {formatCurrency(24, state.config.currencySymbol)}
           </p>
         </div>
@@ -120,23 +120,23 @@ export const AdminReportsView: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="saas-card p-5 space-y-3">
-          <h2 className="text-base font-extrabold text-[#111318]">
+          <h2 className="text-base font-extrabold text-[#131313]">
             Ingresos: Recurrente (MRR) vs Servicios sueltos
           </h2>
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthlySeries} margin={{ top: 10, right: 8, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E0" />
-                <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#111318' }} />
-                <YAxis tick={{ fontSize: 12, fill: '#111318' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DAD9D4" />
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#131313' }} />
+                <YAxis tick={{ fontSize: 12, fill: '#131313' }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="mrr" name="Membresías MRR" stackId="a" fill="#111318" />
+                <Bar dataKey="mrr" name="Membresías MRR" stackId="a" fill="#131313" />
                 <Bar
                   dataKey="serviceRevenue"
                   name="Servicios"
                   stackId="a"
-                  fill="#FACC15"
+                  fill="#E63D3A"
                   radius={[6, 6, 0, 0]}
                 />
               </BarChart>
@@ -145,22 +145,22 @@ export const AdminReportsView: React.FC = () => {
         </div>
 
         <div className="saas-card p-5 space-y-3">
-          <h2 className="text-base font-extrabold text-[#111318]">
+          <h2 className="text-base font-extrabold text-[#131313]">
             Rendimiento y ocupación por profesional
           </h2>
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={proPerformance} margin={{ top: 10, right: 8, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E0" />
-                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#111318' }} />
-                <YAxis tick={{ fontSize: 12, fill: '#111318' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DAD9D4" />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#131313' }} />
+                <YAxis tick={{ fontSize: 12, fill: '#131313' }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="citas" name="Servicios mes" fill="#111318" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="citas" name="Servicios mes" fill="#131313" radius={[6, 6, 0, 0]} />
                 <Bar
                   dataKey="ocupacion"
                   name="Ocupación %"
-                  fill="#FACC15"
+                  fill="#E63D3A"
                   radius={[6, 6, 0, 0]}
                 />
               </BarChart>
@@ -169,29 +169,29 @@ export const AdminReportsView: React.FC = () => {
         </div>
 
         <div className="saas-card p-5 lg:col-span-2 space-y-3">
-          <h2 className="text-base font-extrabold text-[#111318]">
+          <h2 className="text-base font-extrabold text-[#131313]">
             Evolución de Membresías y Tasa de Retención (%)
           </h2>
           <div className="h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={monthlySeries} margin={{ top: 10, right: 14, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E0" />
-                <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#111318' }} />
-                <YAxis tick={{ fontSize: 12, fill: '#111318' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DAD9D4" />
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#131313' }} />
+                <YAxis tick={{ fontSize: 12, fill: '#131313' }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Line
                   type="monotone"
                   dataKey="subscribers"
                   name="Suscriptores activos"
-                  stroke="#111318"
+                  stroke="#131313"
                   strokeWidth={2.5}
                 />
                 <Line
                   type="monotone"
                   dataKey="retentionRate"
                   name="Retención %"
-                  stroke="#EAB308"
+                  stroke="#cf3330"
                   strokeWidth={2.5}
                 />
               </LineChart>

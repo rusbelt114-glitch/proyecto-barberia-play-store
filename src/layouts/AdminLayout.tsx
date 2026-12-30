@@ -76,14 +76,14 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F2F2F2] flex flex-col lg:flex-row">
       {/* Slim Desktop Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col border-r border-[#111318]/10 bg-white transition-all duration-200 shrink-0 ${
+        className={`hidden lg:flex flex-col border-r border-[#131313]/10 bg-white transition-all duration-200 shrink-0 ${
           collapsed ? 'w-[74px]' : 'w-60'
         }`}
       >
-        <div className="flex items-center justify-between gap-2 px-3.5 py-3.5 border-b border-[#111318]/8">
+        <div className="flex items-center justify-between gap-2 px-3.5 py-3.5 border-b border-[#131313]/8">
           {!collapsed && (
             <div className="flex items-center gap-2.5 min-w-0">
               <img
@@ -92,10 +92,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                 className="h-12 w-12 object-contain shrink-0"
               />
               <div className="min-w-0">
-                <p className="text-xs font-extrabold text-[#111318] truncate">
+                <p className="text-xs font-extrabold text-[#131313] truncate">
                   {state.config.name}
                 </p>
-                <span className="inline-block rounded-md bg-[#FEF9C3] px-1.5 py-0.5 text-[10px] font-extrabold text-[#111318]">
+                <span className="inline-block rounded-md bg-[#DAD9D4] px-1.5 py-0.5 text-[10px] font-extrabold text-[#131313]">
                   Panel SaaS
                 </span>
               </div>
@@ -104,7 +104,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           <button
             type="button"
             onClick={() => setCollapsed((v) => !v)}
-            className="rounded-xl p-1.5 text-[#111318]/65 hover:bg-[#FACC15] hover:text-[#111318] mx-auto lg:mx-0 transition-colors"
+            className="rounded-xl p-1.5 text-white/65 hover:bg-[#E63D3A] hover:text-white mx-auto lg:mx-0 transition-colors"
             aria-label={collapsed ? 'Expandir barra lateral' : 'Colapsar barra lateral'}
           >
             {collapsed ? (
@@ -126,8 +126,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                 title={collapsed ? item.label : undefined}
                 className={`w-full flex items-center justify-between gap-2.5 rounded-xl px-3.5 min-h-[44px] text-sm font-bold transition-all ${
                   active
-                    ? 'bg-[#FACC15] text-[#111318] shadow-xs'
-                    : 'text-[#111318]/75 hover:bg-[#FEF9C3]/65 hover:text-[#111318]'
+                    ? 'bg-[#E63D3A] text-white shadow-xs'
+                    : 'text-[#131313]/75 hover:bg-[#DAD9D4]/65 hover:text-[#131313]'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
@@ -137,7 +137,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                 {!collapsed && item.badge && item.badge > 0 ? (
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${
-                      active ? 'bg-[#111318] text-[#FACC15]' : 'bg-[#DC5252]/12 text-[#DC5252]'
+                      active ? 'bg-[#131313] text-[#E63D3A]' : 'bg-[#E63D3A]/12 text-[#E63D3A]'
                     }`}
                   >
                     {item.badge}
@@ -150,28 +150,28 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       </aside>
 
       {/* Mobile / Tablet Top Subheader */}
-      <div className="lg:hidden bg-white border-b border-[#111318]/10 px-4 py-3 flex items-center justify-between">
+      <div className="lg:hidden bg-white border-b border-[#131313]/10 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="rounded-xl p-2.5 min-h-[42px] min-w-[42px] flex items-center justify-center bg-[#FACC15] text-[#111318]"
+            className="rounded-xl p-2.5 min-h-[42px] min-w-[42px] flex items-center justify-center bg-[#E63D3A] text-white"
             aria-label="Abrir menú administrativo"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <span className="text-base font-extrabold text-[#111318]">
+          <span className="text-base font-extrabold text-[#131313]">
             {navItems.find((n) => n.id === activeSection)?.label}
           </span>
         </div>
-        <span className="rounded-full bg-[#111318] px-3 py-1 text-xs font-bold text-[#FACC15]">
+        <span className="rounded-full bg-[#131313] px-3 py-1 text-xs font-bold text-[#E63D3A]">
           Administración
         </span>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-[#111318]/10 px-3 py-3 grid grid-cols-2 sm:grid-cols-3 gap-2 animate-fade-in">
+        <div className="lg:hidden bg-white border-b border-[#131313]/10 px-3 py-3 grid grid-cols-2 sm:grid-cols-3 gap-2 animate-fade-in">
           {navItems.map((item) => {
             const active = activeSection === item.id;
             return (
@@ -180,7 +180,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 className={`flex items-center gap-2 rounded-xl px-3.5 min-h-[44px] text-xs sm:text-sm font-bold ${
-                  active ? 'bg-[#FACC15] text-[#111318]' : 'bg-[#F7F7F5] text-[#111318]/80'
+                  active ? 'bg-[#E63D3A] text-white' : 'bg-[#F2F2F2] text-[#131313]/80'
                 }`}
               >
                 {item.icon}

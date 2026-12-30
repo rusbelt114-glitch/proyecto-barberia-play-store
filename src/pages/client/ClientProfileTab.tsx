@@ -1,10 +1,36 @@
 import React, { useState } from 'react';
-import { Bell, Check, Crown, Edit3, History, Mail, Phone, Ticket } from 'lucide-react';
+import {
+  Bell,
+  Check,
+  Crown,
+  Edit3,
+  Eye,
+  EyeOff,
+  History,
+  Lock,
+  LogIn,
+  Mail,
+  Phone,
+  ShieldAlert,
+  Trash2,
+} from 'lucide-react';
 import { useBarberStore } from '../../store/BarberStoreContext';
 import { useToast } from '../../hooks/useToast';
-import { QrCodeSvg } from '../../components/QrCodeSvg';
+import { Modal } from '../../components/Modal';
 import { StatusBadge } from '../../components/StatusBadge';
 import { formatCurrency } from '../../utils/financeUtils';
+
+function maskEmail(email: string): string {
+  const [user, domain] = email.split('@');
+  if (!user || !domain) return '***@***';
+  return `${user.slice(0, 2)}***@${domain}`;
+}
+
+function maskPhone(phone: string): string {
+  const clean = phone.trim();
+  if (clean.length <= 4) return '••••';
+  return `•••• •••• ${clean.slice(-4)}`;
+}
 
 export const ClientProfileTab: React.FC = () => {
   const {
@@ -13,13 +39,25 @@ export const ClientProfileTab: React.FC = () => {
     updateClientProfile,
     cancelClientSubscription,
     markAllClientNotificationsRead,
+    setClientAuthenticated,
+    addClient,
+    setActiveClientId,
   } = useBarberStore();
   const { pushToast } = useToast();
 
   const [editing, setEditing] = useState(false);
+  const [privacyMasked, setPrivacyMasked] = useState(true);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+
   const [name, setName] = useState(activeClient.name);
   const [email, setEmail] = useState(activeClient.email);
   const [phone, setPhone] = useState(activeClient.phone);
+
+  // Registration form inside Auth gateway
+  const [regName, setRegName] = useState('');
+  const [regEmail, setRegEmail] = useState('');
+  const [regPhone, setRegPhone] = useState('');
 
   const clientNotifications = state.notifications.filter(
     (n) => n.clientId === activeClient.id
@@ -32,54 +70,126 @@ export const ClientProfileTab: React.FC = () => {
     e.preventDefault();
     updateClientProfile(activeClient.id, { name, email, phone });
     setEditing(false);
-    pushToast({ title: 'Perfil actualizado', variant: 'success' });
+    pushToast({ title: 'Datos actualizados de forma privada', variant: 'success' });
+  };
+
+  const handleQuickAuth = (provider: 'google' | 'email' | 'phone') => {
+    setClientAuthenticated(activeClient.id, true, provider);
+    setAuthModalOpen(false);
+    pushToast({
+      title: `Sesión iniciada (${provider === 'google' ? 'Google' : provider === 'email' ? 'Correo' : 'Teléfono OTP'})`,
+      description: 'Tus datos personales permanecen ocultos y cifrados en servidor.',
+      variant: 'success',
+    });
+  };
+
+  const handleCreateAccount = (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = addClient({
+      name: regName,
+      email: regEmail,
+      phone: regPhone,
+    });
+    if (!res.ok || !res.data) {
+      pushToast({ title: 'Completa tu nombre', description: res.error, variant: 'error' });
+      return;
+    }
+    setActiveClientId(res.data.id);
+    setAuthModalOpen(false);
+    setRegName('');
+    setRegEmail('');
+    setRegPhone('');
+    pushToast({
+      title: 'Usuario creado con privacidad',
+      description: 'Ya puedes elegir tu barbero y reservar citas.',
+      variant: 'success',
+    });
   };
 
   return (
     <div className="space-y-4 animate-fade-in">
-      {/* Personal Header + QR */}
+      {/* Secure Account & Masked Data Card */}
       <section className="saas-card p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-3.5 min-w-0">
             <img
               src={activeClient.avatarUrl}
               alt={activeClient.name}
-              className="h-16 w-16 rounded-2xl object-cover border-2 border-[#FACC15] shadow-xs"
+              className="h-16 w-16 rounded-2xl object-cover border-2 border-[#E63D3A] shadow-xs shrink-0"
             />
-            <div>
-              <h2 className="text-xl font-extrabold text-[#111318]">{activeClient.name}</h2>
-              <p className="text-xs sm:text-sm text-[#111318]/65 flex items-center gap-1.5 mt-0.5">
-                <Mail className="h-3.5 w-3.5" /> {activeClient.email}
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h2 className="text-xl font-extrabold text-[#131313] truncate">
+                  {activeClient.name}
+                </h2>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#22A66F]/15 px-2.5 py-0.5 text-[11px] font-extrabold text-[#15803D]">
+                  <Lock className="h-3 w-3" />
+                  {activeClient.authProvider === 'google'
+                    ? 'Google'
+                    : activeClient.authProvider === 'phone'
+                      ? 'OTP'
+                      : 'Correo'}
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-[#9D9C98] flex items-center gap-1.5 mt-0.5 truncate">
+                <Mail className="h-3.5 w-3.5 shrink-0" />
+                {privacyMasked ? maskEmail(activeClient.email) : activeClient.email}
               </p>
-              <p className="text-xs sm:text-sm text-[#111318]/65 flex items-center gap-1.5 mt-0.5">
-                <Phone className="h-3.5 w-3.5" /> {activeClient.phone}
+              <p className="text-xs sm:text-sm text-[#9D9C98] flex items-center gap-1.5 mt-0.5">
+                <Phone className="h-3.5 w-3.5 shrink-0" />
+                {privacyMasked ? maskPhone(activeClient.phone) : activeClient.phone}
               </p>
             </div>
           </div>
 
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setPrivacyMasked((v) => !v)}
+              className="rounded-xl bg-[#F2F2F2] border border-[#DAD9D4] p-2.5 min-h-[42px] min-w-[42px] flex items-center justify-center text-[#131313] hover:border-[#131313]"
+              title={privacyMasked ? 'Mostrar mis datos' : 'Ocultar mis datos'}
+              aria-label={privacyMasked ? 'Mostrar mis datos' : 'Ocultar mis datos'}
+            >
+              {privacyMasked ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setName(activeClient.name);
+                setEmail(activeClient.email);
+                setPhone(activeClient.phone);
+                setEditing((v) => !v);
+              }}
+              className="rounded-xl bg-[#131313] p-2.5 min-h-[42px] min-w-[42px] flex items-center justify-center text-white hover:bg-[#E63D3A] transition-colors"
+              aria-label="Editar perfil"
+            >
+              <Edit3 className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        <div className="rounded-2xl bg-[#F2F2F2] border border-[#DAD9D4] p-3 flex items-center justify-between gap-2 text-xs">
+          <span className="text-[#131313]/80 font-medium">
+            Tus datos personales nunca son visibles para otros clientes ni en listas públicas.
+          </span>
           <button
             type="button"
-            onClick={() => {
-              setName(activeClient.name);
-              setEmail(activeClient.email);
-              setPhone(activeClient.phone);
-              setEditing((v) => !v);
-            }}
-            className="rounded-xl bg-[#FACC15] p-2.5 min-h-[42px] min-w-[42px] flex items-center justify-center text-[#111318] hover:bg-[#EAB308] transition-colors"
-            aria-label="Editar perfil"
+            onClick={() => setAuthModalOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#DAD9D4] px-3 py-1.5 font-extrabold text-[#131313] hover:border-[#E63D3A] shrink-0"
           >
-            <Edit3 className="h-4 w-4" />
+            <LogIn className="h-3.5 w-3.5 text-[#E63D3A]" />
+            Pasarela usuario
           </button>
         </div>
 
         {editing && (
-          <form onSubmit={handleSave} className="space-y-3 pt-3 border-t border-[#111318]/8">
+          <form onSubmit={handleSave} className="space-y-3 pt-3 border-t border-[#DAD9D4]">
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nombre completo"
-              className="w-full rounded-xl border border-[#111318]/15 px-3.5 py-2.5 text-sm focus:border-[#FACC15] focus:outline-none"
+              className="w-full rounded-xl border border-[#DAD9D4] px-3.5 py-2.5 text-sm focus:border-[#E63D3A] focus:outline-none"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input
@@ -87,27 +197,27 @@ export const ClientProfileTab: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Correo electrónico"
-                className="w-full rounded-xl border border-[#111318]/15 px-3.5 py-2.5 text-sm focus:border-[#FACC15] focus:outline-none"
+                className="w-full rounded-xl border border-[#DAD9D4] px-3.5 py-2.5 text-sm focus:border-[#E63D3A] focus:outline-none"
               />
               <input
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Teléfono"
-                className="w-full rounded-xl border border-[#111318]/15 px-3.5 py-2.5 text-sm focus:border-[#FACC15] focus:outline-none"
+                className="w-full rounded-xl border border-[#DAD9D4] px-3.5 py-2.5 text-sm focus:border-[#E63D3A] focus:outline-none"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setEditing(false)}
-                className="rounded-xl px-4 min-h-[40px] text-sm font-semibold text-[#111318]/60"
+                className="rounded-xl px-4 min-h-[40px] text-sm font-semibold text-[#9D9C98]"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-5 min-h-[40px] text-sm font-extrabold text-[#111318]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#E63D3A] px-5 min-h-[40px] text-sm font-extrabold text-white"
               >
                 <Check className="h-4 w-4" />
                 Guardar
@@ -115,29 +225,24 @@ export const ClientProfileTab: React.FC = () => {
             </div>
           </form>
         )}
-
-        <div className="flex flex-col items-center rounded-2xl bg-[#F7F7F5] p-5 border border-[#111318]/8">
-          <QrCodeSvg code={activeClient.qrCode} size={148} />
-          <p className="mt-3 text-xs sm:text-sm text-[#111318]/65 text-center leading-relaxed">
-            Presenta este QR en el Terminal presencial para registrar tu llegada o consultar tus puntos.
-          </p>
-        </div>
       </section>
 
-      {/* Subscriptions & Vouchers */}
+      {/* Active Subscription */}
       <section className="saas-card p-5 space-y-3">
-        <h3 className="text-base font-extrabold text-[#111318]">Suscripciones y bonos</h3>
+        <h3 className="text-base font-extrabold text-[#131313]">Tu suscripción con barbero</h3>
         {activeClient.subscription && activeClient.subscription.status === 'activa' ? (
-          <div className="rounded-2xl bg-[#FEF9C3] p-4 flex items-center justify-between gap-3 border border-[#FACC15]/50">
+          <div className="rounded-2xl bg-[#DAD9D4]/55 p-4 flex items-center justify-between gap-3 border border-[#DAD9D4]">
             <div className="flex items-center gap-3">
-              <Crown className="h-5 w-5 text-[#111318]" />
+              <Crown className="h-5 w-5 text-[#E63D3A]" />
               <div>
-                <p className="text-sm font-extrabold text-[#111318]">
-                  {activeClient.subscription.planName}
+                <p className="text-sm font-extrabold text-[#131313]">
+                  {activeClient.subscription.planName} ({formatCurrency(activeClient.subscription.monthlyPrice, '$')}/mes)
                 </p>
-                <p className="text-xs sm:text-sm text-[#111318]/75">
-                  {activeClient.subscription.cutsRemaining} de {activeClient.subscription.cutsIncluded}{' '}
-                  disponibles · Renueva {activeClient.subscription.nextRenewalAt}
+                <p className="text-xs sm:text-sm text-[#131313]/75">
+                  Barbero: {activeClient.subscription.preferredBarberName ?? 'Asignado'} ·{' '}
+                  {activeClient.subscription.cutsRemaining} de{' '}
+                  {activeClient.subscription.cutsIncluded} cortes · Renueva{' '}
+                  {activeClient.subscription.nextRenewalAt}
                 </p>
               </div>
             </div>
@@ -147,36 +252,19 @@ export const ClientProfileTab: React.FC = () => {
                 cancelClientSubscription(activeClient.id);
                 pushToast({
                   title: 'Suscripción cancelada',
-                  description: 'Se actualizó el estado en Administración.',
+                  description: 'No se cobrarán renovaciones automáticas.',
                   variant: 'info',
                 });
               }}
-              className="rounded-xl bg-white px-3.5 min-h-[40px] text-xs sm:text-sm font-bold text-[#DC5252] border border-[#DC5252]/25"
+              className="rounded-xl bg-white px-3.5 min-h-[40px] text-xs sm:text-sm font-bold text-[#E63D3A] border border-[#E63D3A]/35"
             >
               Cancelar
             </button>
           </div>
         ) : (
-          <p className="text-sm text-[#111318]/60">No tienes una suscripción mensual activa.</p>
-        )}
-
-        {activeClient.vouchers.length > 0 && (
-          <div className="space-y-2 pt-1">
-            {activeClient.vouchers.map((v) => (
-              <div
-                key={v.id}
-                className="flex items-center justify-between rounded-2xl bg-[#F7F7F5] px-4 py-3 text-xs sm:text-sm"
-              >
-                <span className="inline-flex items-center gap-2 font-bold text-[#111318]">
-                  <Ticket className="h-4 w-4 text-[#CA8A04]" />
-                  {v.name}
-                </span>
-                <span className="font-extrabold text-[#111318]">
-                  {v.remainingUses}/{v.totalUses} usos · Vence {v.expiresAt}
-                </span>
-              </div>
-            ))}
-          </div>
+          <p className="text-sm text-[#9D9C98]">
+            Actualmente pagas por cita (sin suscripción mensual activa).
+          </p>
         )}
       </section>
 
@@ -184,14 +272,14 @@ export const ClientProfileTab: React.FC = () => {
       <section className="saas-card p-5 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Bell className="h-5 w-5 text-[#CA8A04]" />
-            <h3 className="text-base font-extrabold text-[#111318]">Notificaciones</h3>
+            <Bell className="h-5 w-5 text-[#E63D3A]" />
+            <h3 className="text-base font-extrabold text-[#131313]">Notificaciones</h3>
           </div>
           {clientNotifications.some((n) => !n.read) && (
             <button
               type="button"
               onClick={() => markAllClientNotificationsRead(activeClient.id)}
-              className="text-xs sm:text-sm font-extrabold text-[#111318] underline decoration-[#FACC15] decoration-2 underline-offset-4"
+              className="text-xs sm:text-sm font-extrabold text-[#131313] underline decoration-[#E63D3A] decoration-2 underline-offset-4"
             >
               Marcar leídas
             </button>
@@ -199,7 +287,7 @@ export const ClientProfileTab: React.FC = () => {
         </div>
 
         {clientNotifications.length === 0 ? (
-          <p className="text-sm text-[#111318]/60">No hay notificaciones nuevas.</p>
+          <p className="text-sm text-[#9D9C98]">No hay notificaciones nuevas.</p>
         ) : (
           <div className="space-y-2.5">
             {clientNotifications.slice(0, 6).map((n) => (
@@ -207,13 +295,13 @@ export const ClientProfileTab: React.FC = () => {
                 key={n.id}
                 className={`rounded-2xl p-3.5 border text-sm ${
                   n.read
-                    ? 'bg-[#F7F7F5] border-transparent text-[#111318]/70'
-                    : 'bg-[#FEF9C3]/70 border-[#FACC15] text-[#111318]'
+                    ? 'bg-[#F2F2F2] border-transparent text-[#9D9C98]'
+                    : 'bg-[#DAD9D4]/45 border-[#E63D3A]/45 text-[#131313]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-extrabold text-[#111318]">{n.title}</span>
-                  {!n.read && <span className="h-2.5 w-2.5 rounded-full bg-[#111318]" />}
+                  <span className="font-extrabold text-[#131313]">{n.title}</span>
+                  {!n.read && <span className="h-2.5 w-2.5 rounded-full bg-[#E63D3A]" />}
                 </div>
                 <p className="mt-1 leading-relaxed">{n.message}</p>
               </div>
@@ -226,11 +314,11 @@ export const ClientProfileTab: React.FC = () => {
       <section className="saas-card p-5 space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <History className="h-5 w-5 text-[#CA8A04]" />
-            <h3 className="text-base font-extrabold text-[#111318]">Historial de citas</h3>
+            <History className="h-5 w-5 text-[#E63D3A]" />
+            <h3 className="text-base font-extrabold text-[#131313]">Historial de citas</h3>
           </div>
-          <span className="text-xs sm:text-sm font-extrabold text-[#111318]">
-            Total consumido: {formatCurrency(activeClient.totalSpent, state.config.currencySymbol)}
+          <span className="text-xs sm:text-sm font-extrabold text-[#131313]">
+            Total: {formatCurrency(activeClient.totalSpent, state.config.currencySymbol)}
           </span>
         </div>
 
@@ -238,11 +326,11 @@ export const ClientProfileTab: React.FC = () => {
           {clientAppointments.slice(0, 6).map((apt) => (
             <div
               key={apt.id}
-              className="flex items-center justify-between gap-2 rounded-2xl bg-[#F7F7F5] px-4 py-3 text-sm"
+              className="flex items-center justify-between gap-2 rounded-2xl bg-[#F2F2F2] px-4 py-3 text-sm"
             >
               <div className="min-w-0">
-                <p className="font-bold text-[#111318] truncate">{apt.serviceName}</p>
-                <p className="text-xs text-[#111318]/60">
+                <p className="font-bold text-[#131313] truncate">{apt.serviceName}</p>
+                <p className="text-xs text-[#9D9C98]">
                   {apt.date} · {apt.time} · {apt.professionalName}
                 </p>
               </div>
@@ -251,6 +339,128 @@ export const ClientProfileTab: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Play Store Account Deletion Compliance */}
+      <section className="saas-card p-4 flex items-center justify-between gap-3 border border-[#DAD9D4]">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <ShieldAlert className="h-5 w-5 text-[#E63D3A] shrink-0" />
+          <div className="min-w-0">
+            <p className="text-xs font-extrabold text-[#131313]">Privacidad y eliminación (Play Store)</p>
+            <p className="text-[11px] text-[#9D9C98] truncate">
+              Puedes solicitar el borrado definitivo de tu cuenta en cualquier momento.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setDeleteModalOpen(true)}
+          className="inline-flex items-center gap-1 rounded-xl border border-[#E63D3A]/40 px-3 min-h-[38px] text-xs font-extrabold text-[#E63D3A] hover:bg-[#E63D3A] hover:text-white transition-colors shrink-0"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+          Eliminar cuenta
+        </button>
+      </section>
+
+      {/* Auth / Registration Gateway Modal */}
+      <Modal
+        open={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        title="Pasarela de acceso y registro"
+        subtitle="Acceso seguro sin exponer tus datos"
+      >
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-2.5">
+            <button
+              type="button"
+              onClick={() => handleQuickAuth('google')}
+              className="w-full rounded-2xl bg-[#131313] text-white min-h-[46px] text-sm font-extrabold hover:bg-[#E63D3A] transition-colors"
+            >
+              Continuar con Google (OAuth 2.0)
+            </button>
+            <button
+              type="button"
+              onClick={() => handleQuickAuth('phone')}
+              className="w-full rounded-2xl bg-[#F2F2F2] border border-[#DAD9D4] text-[#131313] min-h-[44px] text-sm font-bold hover:border-[#131313]"
+            >
+              Entrar con código SMS / WhatsApp OTP
+            </button>
+          </div>
+
+          <form onSubmit={handleCreateAccount} className="space-y-2.5 pt-3 border-t border-[#DAD9D4]">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#9D9C98]">
+              O crear usuario nuevo con correo
+            </p>
+            <input
+              type="text"
+              required
+              value={regName}
+              onChange={(e) => setRegName(e.target.value)}
+              placeholder="Tu nombre"
+              className="w-full rounded-xl border border-[#DAD9D4] px-3.5 py-2.5 text-sm focus:border-[#E63D3A] focus:outline-none"
+            />
+            <input
+              type="email"
+              required
+              value={regEmail}
+              onChange={(e) => setRegEmail(e.target.value)}
+              placeholder="Correo electrónico"
+              className="w-full rounded-xl border border-[#DAD9D4] px-3.5 py-2.5 text-sm focus:border-[#E63D3A] focus:outline-none"
+            />
+            <input
+              type="tel"
+              value={regPhone}
+              onChange={(e) => setRegPhone(e.target.value)}
+              placeholder="Teléfono (+58 ...)"
+              className="w-full rounded-xl border border-[#DAD9D4] px-3.5 py-2.5 text-sm focus:border-[#E63D3A] focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="w-full rounded-2xl bg-[#E63D3A] min-h-[44px] text-sm font-extrabold text-white hover:bg-[#cf3330]"
+            >
+              Crear cuenta protegida
+            </button>
+          </form>
+        </div>
+      </Modal>
+
+      {/* Account Deletion Modal */}
+      <Modal
+        open={deleteModalOpen}
+        onClose={() => setDeleteModalOpen(false)}
+        title="Eliminar cuenta y datos"
+        subtitle="Requisito obligatorio de privacidad Google Play"
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-[#131313]/80 leading-relaxed">
+            En producción (Firebase / Supabase), confirmar esta acción eliminará permanentemente tu
+            perfil, correo, teléfono y tokens de sesión, conservando únicamente registros contables
+            anonimizados si la ley fiscal local lo exige.
+          </p>
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => setDeleteModalOpen(false)}
+              className="rounded-xl px-4 min-h-[42px] text-sm font-semibold text-[#9D9C98]"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDeleteModalOpen(false);
+                pushToast({
+                  title: 'Solicitud de borrado simulada',
+                  description: 'Flujo de eliminación de cuenta listo para verificación en Play Store.',
+                  variant: 'info',
+                });
+              }}
+              className="rounded-xl bg-[#E63D3A] px-4 min-h-[42px] text-sm font-extrabold text-white"
+            >
+              Confirmar eliminación
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

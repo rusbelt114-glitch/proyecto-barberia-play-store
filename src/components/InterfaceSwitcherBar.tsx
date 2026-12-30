@@ -47,7 +47,7 @@ export const InterfaceSwitcherBar: React.FC<InterfaceSwitcherBarProps> = ({
   ];
 
   return (
-    <div className="sticky top-0 z-40 border-b border-[#111318]/10 bg-white/95 backdrop-blur-md">
+    <div className="sticky top-0 z-40 border-b border-[#131313]/10 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3 py-2 sm:px-5">
         <button
           type="button"
@@ -60,10 +60,10 @@ export const InterfaceSwitcherBar: React.FC<InterfaceSwitcherBarProps> = ({
             className="h-11 w-11 object-contain drop-shadow-xs shrink-0"
           />
           <div>
-            <p className="text-sm font-extrabold tracking-tight text-[#111318] group-hover:text-[#A16207] transition-colors">
+            <p className="text-sm font-extrabold tracking-tight text-[#131313] group-hover:text-[#E63D3A] transition-colors">
               {state.config.name}
             </p>
-            <p className="text-xs font-medium text-[#111318]/55">
+            <p className="text-xs font-medium text-[#131313]/55">
               Demo SaaS Local · Datos compartidos
             </p>
           </div>
@@ -71,7 +71,7 @@ export const InterfaceSwitcherBar: React.FC<InterfaceSwitcherBarProps> = ({
 
         <nav
           aria-label="Cambiar interfaz"
-          className="grid w-full sm:w-auto grid-cols-4 sm:inline-flex items-center gap-1 rounded-2xl bg-[#F3F3F1] p-1 border border-[#111318]/8"
+          className="grid w-full sm:w-auto grid-cols-4 sm:inline-flex items-center gap-1 rounded-2xl bg-[#DAD9D4] p-1 border border-[#131313]/8"
         >
           {items.map((item) => {
             const active = currentRoute === item.route;
@@ -82,8 +82,8 @@ export const InterfaceSwitcherBar: React.FC<InterfaceSwitcherBarProps> = ({
                 onClick={() => onNavigate(item.route)}
                 className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2 sm:px-3.5 min-h-[40px] text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
                   active
-                    ? 'bg-[#FACC15] text-[#111318] shadow-xs ring-1 ring-[#111318]/10'
-                    : 'text-[#111318]/75 hover:bg-white hover:text-[#111318]'
+                    ? 'bg-[#E63D3A] text-white shadow-xs ring-1 ring-[#131313]/10'
+                    : 'text-[#131313]/75 hover:bg-white hover:text-[#131313]'
                 }`}
               >
                 {item.icon}

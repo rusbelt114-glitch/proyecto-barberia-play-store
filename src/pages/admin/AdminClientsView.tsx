@@ -1,20 +1,19 @@
 import React, { useMemo, useState } from 'react';
-import { Award, Calendar, Crown, Plus, Search, UserPlus } from 'lucide-react';
+import { Award, Calendar, CheckCircle2, Crown, Plus, Search, UserPlus } from 'lucide-react';
 import { useBarberStore } from '../../store/BarberStoreContext';
 import { useToast } from '../../hooks/useToast';
 import { Modal } from '../../components/Modal';
 import { StatusBadge } from '../../components/StatusBadge';
-import type { Client } from '../../types/domain';
 import { daysBetweenISO, getTodayISO } from '../../utils/dateUtils';
-import { formatCurrency, getLoyaltyTier } from '../../utils/financeUtils';
+import { formatCurrency } from '../../utils/financeUtils';
 
 export const AdminClientsView: React.FC = () => {
-  const { state, addClient } = useBarberStore();
+  const { state, addClient, confirmLoyaltyStamp, claimFree21stCut } = useBarberStore();
   const { pushToast } = useToast();
 
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<'todos' | 'membresia' | 'inactivos' | 'vip'>('todos');
-  const [selectedClient, setSelectedClient] = useState<Client | null>(null);
+  const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
   const [newOpen, setNewOpen] = useState(false);
 
   const [newName, setNewName] = useState('');
@@ -23,12 +22,17 @@ export const AdminClientsView: React.FC = () => {
 
   const today = getTodayISO();
 
+  const selectedClient = useMemo(
+    () => state.clients.find((c) => c.id === selectedClientId) ?? null,
+    [selectedClientId, state.clients]
+  );
+
   const filteredClients = useMemo(() => {
     return state.clients.filter((c) => {
       const inactiveDays = daysBetweenISO(c.lastVisitDate, today);
       if (filter === 'membresia' && c.subscription?.status !== 'activa') return false;
       if (filter === 'inactivos' && inactiveDays < state.config.inactivityThresholdDays) return false;
-      if (filter === 'vip' && c.points < 150) return false;
+      if (filter === 'vip' && (c.loyaltyStamps ?? 0) < 15) return false;
 
       if (search.trim()) {
         const q = search.toLowerCase();
@@ -51,7 +55,7 @@ export const AdminClientsView: React.FC = () => {
     }
     pushToast({
       title: 'Cliente agregado al directorio',
-      description: `${res.data?.name} · QR ${res.data?.qrCode}`,
+      description: `${res.data?.name} · ${res.data?.qrCode}`,
       variant: 'success',
     });
     setNewName('');
@@ -71,16 +75,16 @@ export const AdminClientsView: React.FC = () => {
     <div className="space-y-4 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold text-[#111318]">Directorio de Clientes</h1>
-          <p className="text-xs sm:text-sm text-[#111318]/60">
-            Fichas individuales con historial de visitas, frecuencia y membresías.
+          <h1 className="text-xl font-extrabold text-[#131313]">Directorio de Clientes</h1>
+          <p className="text-xs sm:text-sm text-[#131313]/60">
+            Fichas individuales con validación de sellos 20+1 por barbero, visitas y membresías.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setNewOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-[#111318] shadow-xs hover:bg-[#EAB308]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#E63D3A] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-white shadow-xs hover:bg-[#cf3330]"
         >
           <UserPlus className="h-4 w-4" />
           Nuevo cliente
@@ -90,13 +94,13 @@ export const AdminClientsView: React.FC = () => {
       {/* Filters */}
       <div className="saas-card p-3.5 flex flex-wrap items-center justify-between gap-3">
         <div className="relative flex-1 min-w-[200px] max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#111318]/40" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#131313]/40" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por nombre, correo o QR..."
-            className="w-full rounded-xl border border-[#111318]/12 bg-[#F7F7F5] py-2 pl-9 pr-3 text-xs sm:text-sm focus:border-[#FACC15] focus:outline-none"
+            placeholder="Buscar por nombre, correo o código..."
+            className="w-full rounded-xl border border-[#131313]/12 bg-[#F2F2F2] py-2 pl-9 pr-3 text-xs sm:text-sm focus:border-[#E63D3A] focus:outline-none"
           />
         </div>
 
@@ -106,7 +110,7 @@ export const AdminClientsView: React.FC = () => {
               { id: 'todos', label: 'Todos' },
               { id: 'membresia', label: 'Con membresía' },
               { id: 'inactivos', label: 'Inactivos' },
-              { id: 'vip', label: 'Nivel Oro/Black' },
+              { id: 'vip', label: 'Cerca Corte #21' },
             ] as const
           ).map((f) => (
             <button
@@ -115,8 +119,8 @@ export const AdminClientsView: React.FC = () => {
               onClick={() => setFilter(f.id)}
               className={`rounded-xl px-3.5 min-h-[36px] text-xs font-extrabold transition-colors ${
                 filter === f.id
-                  ? 'bg-[#FACC15] text-[#111318]'
-                  : 'bg-[#F7F7F5] text-[#111318]/75 hover:text-[#111318]'
+                  ? 'bg-[#E63D3A] text-white'
+                  : 'bg-[#F2F2F2] text-[#131313]/75 hover:text-[#131313]'
               }`}
             >
               {f.label}
@@ -130,13 +134,13 @@ export const AdminClientsView: React.FC = () => {
         {filteredClients.map((client) => {
           const daysAgo = daysBetweenISO(client.lastVisitDate, today);
           const isInactive = daysAgo >= state.config.inactivityThresholdDays;
-          const tier = getLoyaltyTier(client.points);
+          const stamps = Math.min(20, client.loyaltyStamps ?? 0);
 
           return (
             <button
               key={client.id}
               type="button"
-              onClick={() => setSelectedClient(client)}
+              onClick={() => setSelectedClientId(client.id)}
               className="saas-card saas-card-interactive p-4 text-left space-y-3"
             >
               <div className="flex items-start justify-between gap-2">
@@ -147,16 +151,16 @@ export const AdminClientsView: React.FC = () => {
                     className="h-12 w-12 rounded-2xl object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm sm:text-base font-extrabold text-[#111318] truncate">
+                    <p className="text-sm sm:text-base font-extrabold text-[#131313] truncate">
                       {client.name}
                     </p>
-                    <p className="text-xs font-mono font-semibold text-[#A16207]">{client.qrCode}</p>
+                    <p className="text-xs font-mono font-semibold text-[#E63D3A]">{client.qrCode}</p>
                   </div>
                 </div>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold shrink-0 ${
                     isInactive
-                      ? 'bg-[#DC5252]/12 text-[#DC5252]'
+                      ? 'bg-[#E63D3A]/12 text-[#E63D3A]'
                       : 'bg-[#22A66F]/14 text-[#15803D]'
                   }`}
                 >
@@ -164,29 +168,29 @@ export const AdminClientsView: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#F7F7F5] p-2.5 text-center text-xs">
+              <div className="grid grid-cols-3 gap-2 rounded-xl bg-[#F2F2F2] p-2.5 text-center text-xs">
                 <div>
-                  <span className="block text-[10px] text-[#111318]/55">Puntos</span>
-                  <span className="font-extrabold text-[#111318]">{client.points}</span>
+                  <span className="block text-[10px] text-[#131313]/55">Sellos #21</span>
+                  <span className="font-extrabold text-[#131313]">{stamps}/20</span>
                 </div>
                 <div>
-                  <span className="block text-[10px] text-[#111318]/55">Visitas</span>
-                  <span className="font-extrabold text-[#111318]">{client.visitsCount}</span>
+                  <span className="block text-[10px] text-[#131313]/55">Visitas</span>
+                  <span className="font-extrabold text-[#131313]">{client.visitsCount}</span>
                 </div>
                 <div>
-                  <span className="block text-[10px] text-[#111318]/55">Consumo</span>
-                  <span className="font-extrabold text-[#111318]">
+                  <span className="block text-[10px] text-[#131313]/55">Consumo</span>
+                  <span className="font-extrabold text-[#131313]">
                     {formatCurrency(client.totalSpent, state.config.currencySymbol)}
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[#111318]/65">
+              <div className="flex items-center justify-between text-xs text-[#131313]/65">
                 <span className="inline-flex items-center gap-1 font-semibold">
-                  <Crown className="h-3.5 w-3.5 text-[#CA8A04]" />
+                  <Crown className="h-3.5 w-3.5 text-[#E63D3A]" />
                   {client.subscription?.status === 'activa'
                     ? client.subscription.planName
-                    : `Nivel ${tier.tier}`}
+                    : 'Pago por cita'}
                 </span>
                 <span>Última: {client.lastVisitDate}</span>
               </div>
@@ -198,27 +202,29 @@ export const AdminClientsView: React.FC = () => {
       {/* Individual Client Detail Modal */}
       <Modal
         open={Boolean(selectedClient)}
-        onClose={() => setSelectedClient(null)}
+        onClose={() => setSelectedClientId(null)}
         title={selectedClient?.name ?? 'Ficha de cliente'}
         subtitle={selectedClient ? `${selectedClient.email} · ${selectedClient.phone}` : undefined}
         maxWidthClass="max-w-2xl"
       >
         {selectedClient && (
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#111318] text-white p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#131313] text-white p-4">
               <div className="flex items-center gap-3">
                 <img
                   src={selectedClient.avatarUrl}
                   alt={selectedClient.name}
-                  className="h-14 w-14 rounded-2xl object-cover border border-[#FACC15]"
+                  className="h-14 w-14 rounded-2xl object-cover border border-[#E63D3A]"
                 />
                 <div>
                   <p className="text-sm font-extrabold text-white">
                     {selectedClient.subscription?.status === 'activa'
-                      ? selectedClient.subscription.planName
+                      ? `${selectedClient.subscription.planName} · ${
+                          selectedClient.subscription.preferredBarberName ?? 'Barbero asignado'
+                        }`
                       : 'Sin suscripción mensual'}
                   </p>
-                  <p className="text-xs text-[#FACC15]">
+                  <p className="text-xs text-[#E63D3A]">
                     Frecuencia promedio: cada{' '}
                     {Math.max(
                       12,
@@ -234,10 +240,10 @@ export const AdminClientsView: React.FC = () => {
 
               <div className="flex gap-4 text-right">
                 <div>
-                  <span className="text-[10px] uppercase text-white/60 block">Puntos</span>
-                  <span className="text-lg font-extrabold text-[#FACC15] flex items-center gap-1">
+                  <span className="text-[10px] uppercase text-white/60 block">Sellos 20+1</span>
+                  <span className="text-lg font-extrabold text-[#E63D3A] flex items-center gap-1">
                     <Award className="h-4 w-4" />
-                    {selectedClient.points}
+                    {Math.min(20, selectedClient.loyaltyStamps ?? 0)}/20
                   </span>
                 </div>
                 <div>
@@ -249,18 +255,72 @@ export const AdminClientsView: React.FC = () => {
               </div>
             </div>
 
+            {/* Barber confirmation box for 20+1 reward */}
+            <div className="rounded-2xl bg-[#F2F2F2] border border-[#DAD9D4] p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-extrabold text-[#131313]">
+                  Confirmación presencial del barbero (Fidelidad 20 + 1)
+                </p>
+                <p className="text-xs text-[#9D9C98]">
+                  Solo el barbero valida un corte terminado para evitar sellos falsos.
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const barberName =
+                      state.professionals.find((p) => p.id === selectedClient.preferredBarberId)
+                        ?.name ?? 'Barbero';
+                    const res = confirmLoyaltyStamp(selectedClient.id, barberName);
+                    if (!res.ok) {
+                      pushToast({ title: 'Aviso', description: res.error, variant: 'info' });
+                      return;
+                    }
+                    pushToast({
+                      title: 'Sello validado (+1)',
+                      description: `Confirmado para ${selectedClient.name}.`,
+                      variant: 'success',
+                    });
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#131313] px-3.5 py-2 text-xs font-extrabold text-white hover:bg-[#E63D3A] transition-colors"
+                >
+                  <CheckCircle2 className="h-4 w-4" />
+                  Confirmar visita (+1)
+                </button>
+                {(selectedClient.loyaltyStamps ?? 0) >= 20 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const res = claimFree21stCut(selectedClient.id);
+                      if (res.ok) {
+                        pushToast({
+                          title: '¡Corte #21 Gratis validado!',
+                          description: `Canjeado con pedicure para ${selectedClient.name}.`,
+                          variant: 'success',
+                        });
+                      }
+                    }}
+                    className="rounded-xl bg-[#22A66F] px-3.5 py-2 text-xs font-extrabold text-white"
+                  >
+                    Canjear #21 Gratis
+                  </button>
+                )}
+              </div>
+            </div>
+
             {selectedClient.notes && (
-              <p className="rounded-xl bg-[#FEF9C3]/70 px-3.5 py-2.5 text-xs sm:text-sm text-[#111318]">
+              <p className="rounded-xl bg-[#DAD9D4]/70 px-3.5 py-2.5 text-xs sm:text-sm text-[#131313]">
                 <strong>Notas de estilo:</strong> {selectedClient.notes}
               </p>
             )}
 
             <div className="space-y-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#111318]/60">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#131313]/60">
                 Línea de tiempo de visitas ({selectedClientTimeline.length})
               </h4>
               {selectedClientTimeline.length === 0 ? (
-                <p className="text-xs text-[#111318]/55 py-2">
+                <p className="text-xs text-[#131313]/55 py-2">
                   Sin movimientos registrados todavía.
                 </p>
               ) : (
@@ -268,13 +328,13 @@ export const AdminClientsView: React.FC = () => {
                   {selectedClientTimeline.map((apt) => (
                     <div
                       key={apt.id}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-[#111318]/10 p-3 text-xs sm:text-sm"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-[#131313]/10 p-3 text-xs sm:text-sm"
                     >
                       <div className="flex items-center gap-2.5">
-                        <Calendar className="h-4 w-4 text-[#CA8A04]" />
+                        <Calendar className="h-4 w-4 text-[#E63D3A]" />
                         <div>
-                          <p className="font-bold text-[#111318]">{apt.serviceName}</p>
-                          <p className="text-xs text-[#111318]/60">
+                          <p className="font-bold text-[#131313]">{apt.serviceName}</p>
+                          <p className="text-xs text-[#131313]/60">
                             {apt.date} · {apt.time} · {apt.professionalName}
                           </p>
                         </div>
@@ -297,47 +357,47 @@ export const AdminClientsView: React.FC = () => {
       >
         <form onSubmit={handleCreateClient} className="space-y-3">
           <div>
-            <label className="text-xs font-bold text-[#111318]">Nombre completo</label>
+            <label className="text-xs font-bold text-[#131313]">Nombre completo</label>
             <input
               type="text"
               required
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="Ej. Luis Fernández"
-              className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2.5 text-sm"
+              className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2.5 text-sm"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-[#111318]">Correo electrónico</label>
+            <label className="text-xs font-bold text-[#131313]">Correo electrónico</label>
             <input
               type="email"
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
               placeholder="luis@ejemplo.com"
-              className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2.5 text-sm"
+              className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2.5 text-sm"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-[#111318]">Teléfono</label>
+            <label className="text-xs font-bold text-[#131313]">Teléfono</label>
             <input
               type="text"
               value={newPhone}
               onChange={(e) => setNewPhone(e.target.value)}
               placeholder="+58 412 000 0000"
-              className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2.5 text-sm"
+              className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2.5 text-sm"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setNewOpen(false)}
-              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#111318]/70"
+              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#131313]/70"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-5 py-2.5 text-sm font-extrabold text-[#111318]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#E63D3A] px-5 py-2.5 text-sm font-extrabold text-white"
             >
               <Plus className="h-4 w-4" />
               Crear ficha

@@ -147,8 +147,8 @@ export const AdminCommercialView: React.FC = () => {
     <div className="space-y-4 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold text-[#111318]">Gestión Comercial</h1>
-          <p className="text-xs sm:text-sm text-[#111318]/60">
+          <h1 className="text-xl font-extrabold text-[#131313]">Gestión Comercial</h1>
+          <p className="text-xs sm:text-sm text-[#131313]/60">
             Administra servicios, bonos prepagados, profesionales, horarios y fotografías.
           </p>
         </div>
@@ -160,7 +160,7 @@ export const AdminCommercialView: React.FC = () => {
             else if (tab === 'bonos') openVocModal();
             else openProModal();
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-[#111318] shadow-xs hover:bg-[#EAB308]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#E63D3A] px-4 min-h-[42px] text-xs sm:text-sm font-extrabold text-white shadow-xs hover:bg-[#cf3330]"
         >
           <Plus className="h-4 w-4" />
           {tab === 'servicios'
@@ -172,7 +172,7 @@ export const AdminCommercialView: React.FC = () => {
       </div>
 
       {/* Sub-tabs */}
-      <div className="inline-flex rounded-2xl bg-white p-1 border border-[#111318]/10">
+      <div className="inline-flex rounded-2xl bg-white p-1 border border-[#131313]/10">
         {(
           [
             { id: 'servicios', label: `Servicios (${state.services.length})` },
@@ -185,7 +185,7 @@ export const AdminCommercialView: React.FC = () => {
             type="button"
             onClick={() => setTab(t.id)}
             className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition-all ${
-              tab === t.id ? 'bg-[#FACC15] text-[#111318]' : 'text-[#111318]/65'
+              tab === t.id ? 'bg-[#E63D3A] text-white' : 'text-[#131313]/65'
             }`}
           >
             {t.label}
@@ -202,16 +202,16 @@ export const AdminCommercialView: React.FC = () => {
               <div className="p-4 flex-1 flex flex-col justify-between gap-2">
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm sm:text-base font-extrabold text-[#111318]">{srv.name}</h3>
-                    <span className="rounded-lg bg-[#111318] px-2 py-0.5 text-sm font-extrabold text-[#FACC15]">
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#131313]">{srv.name}</h3>
+                    <span className="rounded-lg bg-[#131313] px-2 py-0.5 text-sm font-extrabold text-[#E63D3A]">
                       {formatCurrency(srv.price, state.config.currencySymbol)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#111318]/65 line-clamp-2">{srv.description}</p>
+                  <p className="mt-1 text-xs text-[#131313]/65 line-clamp-2">{srv.description}</p>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#111318]/8 text-xs">
-                  <span className="inline-flex items-center gap-1 text-[#111318]/60">
+                <div className="flex items-center justify-between pt-2 border-t border-[#131313]/8 text-xs">
+                  <span className="inline-flex items-center gap-1 text-[#131313]/60">
                     <Clock className="h-3.5 w-3.5" />
                     {srv.durationMinutes} min
                   </span>
@@ -222,7 +222,7 @@ export const AdminCommercialView: React.FC = () => {
                       className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
                         srv.active
                           ? 'bg-[#22A66F]/14 text-[#15803D]'
-                          : 'bg-[#DC5252]/12 text-[#DC5252]'
+                          : 'bg-[#E63D3A]/12 text-[#E63D3A]'
                       }`}
                     >
                       {srv.active ? 'Activo' : 'Pausado'}
@@ -230,7 +230,7 @@ export const AdminCommercialView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => openSrvModal(srv)}
-                      className="rounded-lg bg-[#FACC15] p-1.5 text-[#111318] hover:bg-[#EAB308]"
+                      className="rounded-lg bg-[#E63D3A] p-1.5 text-white hover:bg-[#cf3330]"
                       aria-label={`Editar ${srv.name}`}
                     >
                       <Edit2 className="h-3.5 w-3.5" />
@@ -250,26 +250,26 @@ export const AdminCommercialView: React.FC = () => {
             <div key={voc.id} className="saas-card p-4 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF9C3] text-[#111318]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DAD9D4] text-[#131313]">
                     <Ticket className="h-5 w-5" />
                   </span>
                   <div>
-                    <h3 className="text-sm sm:text-base font-extrabold text-[#111318]">{voc.name}</h3>
-                    <p className="text-xs text-[#111318]/60">
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#131313]">{voc.name}</h3>
+                    <p className="text-xs text-[#131313]/60">
                       {voc.totalUses} usos · Vigencia {voc.validityDays} días
                     </p>
                   </div>
                 </div>
-                <span className="text-base font-extrabold text-[#111318]">
+                <span className="text-base font-extrabold text-[#131313]">
                   {formatCurrency(voc.price, state.config.currencySymbol)}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#111318]/70">{voc.description}</p>
+              <p className="text-xs sm:text-sm text-[#131313]/70">{voc.description}</p>
               <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={() => openVocModal(voc)}
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#FACC15] px-3.5 py-1.5 text-xs font-extrabold text-[#111318]"
+                  className="inline-flex items-center gap-1 rounded-xl bg-[#E63D3A] px-3.5 py-1.5 text-xs font-extrabold text-white"
                 >
                   <Edit2 className="h-3.5 w-3.5" /> Editar bono
                 </button>
@@ -291,15 +291,15 @@ export const AdminCommercialView: React.FC = () => {
                   className="h-14 w-14 rounded-2xl object-cover shrink-0"
                 />
                 <div className="min-w-0">
-                  <p className="text-sm sm:text-base font-extrabold text-[#111318] truncate">
+                  <p className="text-sm sm:text-base font-extrabold text-[#131313] truncate">
                     {pro.name}
                   </p>
-                  <p className="text-xs font-bold text-[#A16207] truncate">{pro.role}</p>
-                  <p className="text-xs text-[#111318]/60 truncate">
+                  <p className="text-xs font-bold text-[#E63D3A] truncate">{pro.role}</p>
+                  <p className="text-xs text-[#131313]/60 truncate">
                     {pro.specialty} · {pro.workStart}–{pro.workEnd}
                   </p>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#111318] mt-0.5">
-                    <Star className="h-3.5 w-3.5 fill-[#FACC15] text-[#FACC15]" />
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#131313] mt-0.5">
+                    <Star className="h-3.5 w-3.5 fill-[#E63D3A] text-[#E63D3A]" />
                     {pro.rating.toFixed(1)}
                   </span>
                 </div>
@@ -312,7 +312,7 @@ export const AdminCommercialView: React.FC = () => {
                   className={`rounded-xl px-3 py-1 text-xs font-bold ${
                     pro.available
                       ? 'bg-[#22A66F]/14 text-[#15803D]'
-                      : 'bg-[#DC5252]/12 text-[#DC5252]'
+                      : 'bg-[#E63D3A]/12 text-[#E63D3A]'
                   }`}
                 >
                   {pro.available ? 'Disponible' : 'Inactivo'}
@@ -320,7 +320,7 @@ export const AdminCommercialView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openProModal(pro)}
-                  className="rounded-xl bg-[#FACC15] px-3.5 py-1.5 text-xs font-extrabold text-[#111318]"
+                  className="rounded-xl bg-[#E63D3A] px-3.5 py-1.5 text-xs font-extrabold text-white"
                 >
                   Editar
                 </button>
@@ -343,7 +343,7 @@ export const AdminCommercialView: React.FC = () => {
             value={srvName}
             onChange={(e) => setSrvName(e.target.value)}
             placeholder="Nombre del servicio"
-            className="w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
           />
           <textarea
             rows={2}
@@ -351,7 +351,7 @@ export const AdminCommercialView: React.FC = () => {
             value={srvDesc}
             onChange={(e) => setSrvDesc(e.target.value)}
             placeholder="Descripción"
-            className="w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
           />
           <div className="grid grid-cols-3 gap-2">
             <input
@@ -359,14 +359,14 @@ export const AdminCommercialView: React.FC = () => {
               value={srvCat}
               onChange={(e) => setSrvCat(e.target.value)}
               placeholder="Categoría"
-              className="rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
             <input
               type="number"
               value={srvPrice}
               onChange={(e) => setSrvPrice(e.target.value)}
               placeholder="Precio"
-              className="rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
             <input
               type="number"
@@ -374,12 +374,12 @@ export const AdminCommercialView: React.FC = () => {
               value={srvDur}
               onChange={(e) => setSrvDur(e.target.value)}
               placeholder="Minutos"
-              className="rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
           </div>
           <div className="flex items-center gap-3">
             <img src={srvImg} alt="Vista previa" className="h-12 w-16 rounded-xl object-cover" />
-            <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#FEF9C3] px-3 py-2 text-xs font-extrabold text-[#111318] cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#DAD9D4] px-3 py-2 text-xs font-extrabold text-[#131313] cursor-pointer">
               <Upload className="h-3.5 w-3.5" />
               Subir fotografía
               <input
@@ -394,13 +394,13 @@ export const AdminCommercialView: React.FC = () => {
             <button
               type="button"
               onClick={() => setSrvModalOpen(false)}
-              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#111318]/70"
+              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#131313]/70"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-[#FACC15] px-5 py-2 text-sm font-extrabold text-[#111318]"
+              className="rounded-xl bg-[#E63D3A] px-5 py-2 text-sm font-extrabold text-white"
             >
               Guardar
             </button>
@@ -421,7 +421,7 @@ export const AdminCommercialView: React.FC = () => {
             value={proName}
             onChange={(e) => setProName(e.target.value)}
             placeholder="Nombre completo"
-            className="w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
           />
           <div className="grid grid-cols-2 gap-2">
             <input
@@ -430,7 +430,7 @@ export const AdminCommercialView: React.FC = () => {
               value={proRole}
               onChange={(e) => setProRole(e.target.value)}
               placeholder="Cargo"
-              className="rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
             <input
               type="text"
@@ -438,7 +438,7 @@ export const AdminCommercialView: React.FC = () => {
               value={proSpec}
               onChange={(e) => setProSpec(e.target.value)}
               placeholder="Especialidad"
-              className="rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -446,18 +446,18 @@ export const AdminCommercialView: React.FC = () => {
               type="time"
               value={proStart}
               onChange={(e) => setProStart(e.target.value)}
-              className="rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
             <input
               type="time"
               value={proEnd}
               onChange={(e) => setProEnd(e.target.value)}
-              className="rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
           </div>
           <div className="flex items-center gap-3">
             <img src={proImg} alt="Avatar" className="h-12 w-12 rounded-xl object-cover" />
-            <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#FEF9C3] px-3 py-2 text-xs font-extrabold text-[#111318] cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#DAD9D4] px-3 py-2 text-xs font-extrabold text-[#131313] cursor-pointer">
               <Upload className="h-3.5 w-3.5" />
               Subir foto
               <input
@@ -472,13 +472,13 @@ export const AdminCommercialView: React.FC = () => {
             <button
               type="button"
               onClick={() => setProModalOpen(false)}
-              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#111318]/70"
+              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#131313]/70"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-[#FACC15] px-5 py-2 text-sm font-extrabold text-[#111318]"
+              className="rounded-xl bg-[#E63D3A] px-5 py-2 text-sm font-extrabold text-white"
             >
               Guardar
             </button>
@@ -499,7 +499,7 @@ export const AdminCommercialView: React.FC = () => {
             value={vocName}
             onChange={(e) => setVocName(e.target.value)}
             placeholder="Nombre del bono"
-            className="w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
           />
           <textarea
             rows={2}
@@ -507,7 +507,7 @@ export const AdminCommercialView: React.FC = () => {
             value={vocDesc}
             onChange={(e) => setVocDesc(e.target.value)}
             placeholder="Descripción"
-            className="w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
           />
           <div className="grid grid-cols-3 gap-2">
             <input
@@ -515,34 +515,34 @@ export const AdminCommercialView: React.FC = () => {
               value={vocUses}
               onChange={(e) => setVocUses(e.target.value)}
               placeholder="Usos"
-              className="rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
             <input
               type="number"
               value={vocPrice}
               onChange={(e) => setVocPrice(e.target.value)}
               placeholder="Precio"
-              className="rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
             <input
               type="number"
               value={vocDays}
               onChange={(e) => setVocDays(e.target.value)}
               placeholder="Vigencia (días)"
-              className="rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setVocModalOpen(false)}
-              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#111318]/70"
+              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#131313]/70"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-[#FACC15] px-5 py-2 text-sm font-extrabold text-[#111318]"
+              className="rounded-xl bg-[#E63D3A] px-5 py-2 text-sm font-extrabold text-white"
             >
               Guardar
             </button>

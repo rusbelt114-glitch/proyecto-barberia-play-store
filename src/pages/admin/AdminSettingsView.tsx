@@ -87,8 +87,8 @@ export const AdminSettingsView: React.FC = () => {
     <div className="space-y-5 animate-fade-in">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold text-[#111318]">Configuración Multi-Negocio</h1>
-          <p className="text-xs sm:text-sm text-[#111318]/60">
+          <h1 className="text-xl font-extrabold text-[#131313]">Configuración Multi-Negocio</h1>
+          <p className="text-xs sm:text-sm text-[#131313]/60">
             Adapta logotipo, nombre comercial, colores, moneda, horarios y reglas sin tocar código.
           </p>
         </div>
@@ -99,7 +99,7 @@ export const AdminSettingsView: React.FC = () => {
             resetDemoData();
             pushToast({ title: 'Datos demo restablecidos', variant: 'info' });
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#FEF9C3] border border-[#FACC15]/50 px-3.5 min-h-[40px] text-xs sm:text-sm font-extrabold text-[#111318] hover:bg-[#FACC15]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#DAD9D4] border border-[#E63D3A]/50 px-3.5 min-h-[40px] text-xs sm:text-sm font-extrabold text-white hover:bg-[#E63D3A]"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Restablecer demo
@@ -109,8 +109,8 @@ export const AdminSettingsView: React.FC = () => {
       {/* Quick Vertical Preset Switcher */}
       <div className="saas-card p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-extrabold text-[#111318]">Plantilla de giro comercial</p>
-          <p className="text-xs text-[#111318]/60">
+          <p className="text-sm font-extrabold text-[#131313]">Plantilla de giro comercial</p>
+          <p className="text-xs text-[#131313]/60">
             Cambia instantáneamente entre Barbería o Manicura / Salón de Uñas.
           </p>
         </div>
@@ -120,8 +120,8 @@ export const AdminSettingsView: React.FC = () => {
             onClick={() => applyPreset('barberia')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-4 min-h-[40px] text-xs sm:text-sm font-extrabold transition-all ${
               state.config.vertical === 'barberia'
-                ? 'bg-[#FACC15] text-[#111318]'
-                : 'bg-[#F7F7F5] text-[#111318]/75'
+                ? 'bg-[#E63D3A] text-white'
+                : 'bg-[#F2F2F2] text-[#131313]/75'
             }`}
           >
             <Scissors className="h-3.5 w-3.5" />
@@ -132,8 +132,8 @@ export const AdminSettingsView: React.FC = () => {
             onClick={() => applyPreset('manicura')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-4 min-h-[40px] text-xs sm:text-sm font-extrabold transition-all ${
               state.config.vertical === 'manicura'
-                ? 'bg-[#FACC15] text-[#111318]'
-                : 'bg-[#F7F7F5] text-[#111318]/75'
+                ? 'bg-[#E63D3A] text-white'
+                : 'bg-[#F2F2F2] text-[#131313]/75'
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" />
@@ -144,8 +144,8 @@ export const AdminSettingsView: React.FC = () => {
 
       <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="saas-card p-5 lg:col-span-7 space-y-4">
-          <h2 className="text-base font-extrabold text-[#111318] flex items-center gap-2">
-            <Palette className="h-4 w-4 text-[#CA8A04]" />
+          <h2 className="text-base font-extrabold text-[#131313] flex items-center gap-2">
+            <Palette className="h-4 w-4 text-[#E63D3A]" />
             Identidad comercial y apariencia
           </h2>
 
@@ -153,10 +153,10 @@ export const AdminSettingsView: React.FC = () => {
             <img
               src={logoUrl}
               alt="Logo"
-              className="h-20 w-20 object-contain shrink-0 rounded-2xl bg-[#F7F7F5] p-1"
+              className="h-20 w-20 object-contain shrink-0 rounded-2xl bg-[#F2F2F2] p-1"
             />
             <div className="flex flex-wrap gap-2">
-              <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-3 py-2 text-xs font-extrabold text-[#111318] cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 rounded-xl bg-[#E63D3A] px-3 py-2 text-xs font-extrabold text-white cursor-pointer">
                 <Upload className="h-3.5 w-3.5" />
                 Subir logotipo
                 <input
@@ -169,14 +169,14 @@ export const AdminSettingsView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLogoUrl(BRAND_LOGO_BARBER)}
-                className="rounded-xl bg-[#F7F7F5] px-3 py-2 text-xs font-bold text-[#111318]"
+                className="rounded-xl bg-[#F2F2F2] px-3 py-2 text-xs font-bold text-[#131313]"
               >
                 Logo Barbería
               </button>
               <button
                 type="button"
                 onClick={() => setLogoUrl(BRAND_LOGO_NAILS)}
-                className="rounded-xl bg-[#F7F7F5] px-3 py-2 text-xs font-bold text-[#111318]"
+                className="rounded-xl bg-[#F2F2F2] px-3 py-2 text-xs font-bold text-[#131313]"
               >
                 Logo Uñas
               </button>
@@ -190,7 +190,7 @@ export const AdminSettingsView: React.FC = () => {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -199,7 +199,7 @@ export const AdminSettingsView: React.FC = () => {
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -210,7 +210,7 @@ export const AdminSettingsView: React.FC = () => {
               type="text"
               value={tagline}
               onChange={(e) => setTagline(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
             />
           </div>
 
@@ -219,10 +219,10 @@ export const AdminSettingsView: React.FC = () => {
               <label className="text-xs font-bold">Moneda</label>
               <select
                 value={currency}
-                onChange={(e) => setCurrency(e.target.value as '€' | '$' | 'Bs.')}
-                className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+                onChange={(e) => setCurrency(e.target.value as '$' | '$' | 'Bs.')}
+                className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
               >
-                <option value="€">Euro (€)</option>
+                <option value="$">Euro ($)</option>
                 <option value="$">Dólar ($)</option>
                 <option value="Bs.">Bolívares (Bs.)</option>
               </select>
@@ -233,7 +233,7 @@ export const AdminSettingsView: React.FC = () => {
                 type="color"
                 value={primaryColor}
                 onChange={(e) => setPrimaryColor(e.target.value)}
-                className="mt-1 h-10 w-full rounded-xl border border-[#111318]/15 px-1 py-1"
+                className="mt-1 h-10 w-full rounded-xl border border-[#131313]/15 px-1 py-1"
               />
             </div>
             <div>
@@ -242,7 +242,7 @@ export const AdminSettingsView: React.FC = () => {
                 type="color"
                 value={deepColor}
                 onChange={(e) => setDeepColor(e.target.value)}
-                className="mt-1 h-10 w-full rounded-xl border border-[#111318]/15 px-1 py-1"
+                className="mt-1 h-10 w-full rounded-xl border border-[#131313]/15 px-1 py-1"
               />
             </div>
             <div>
@@ -251,7 +251,7 @@ export const AdminSettingsView: React.FC = () => {
                 type="text"
                 value={unitPlural}
                 onChange={(e) => setUnitPlural(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -259,7 +259,7 @@ export const AdminSettingsView: React.FC = () => {
 
         <div className="saas-card p-5 lg:col-span-5 flex flex-col justify-between space-y-4">
           <div className="space-y-4">
-            <h2 className="text-base font-extrabold text-[#111318]">
+            <h2 className="text-base font-extrabold text-[#131313]">
               Horarios y reglas de fidelización
             </h2>
 
@@ -270,7 +270,7 @@ export const AdminSettingsView: React.FC = () => {
                   type="time"
                   value={openHour}
                   onChange={(e) => setOpenHour(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -279,7 +279,7 @@ export const AdminSettingsView: React.FC = () => {
                   type="time"
                   value={closeHour}
                   onChange={(e) => setCloseHour(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -291,7 +291,7 @@ export const AdminSettingsView: React.FC = () => {
                   type="number"
                   value={pointsPerVisit}
                   onChange={(e) => setPointsPerVisit(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -300,17 +300,17 @@ export const AdminSettingsView: React.FC = () => {
                   type="number"
                   value={inactivityDays}
                   onChange={(e) => setInactivityDays(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#111318]/15 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-xl border border-[#131313]/15 px-3 py-2 text-sm"
                 />
               </div>
             </div>
 
-            <div className="space-y-2 pt-2 border-t border-[#111318]/8">
-              <p className="text-xs font-bold text-[#111318]">Recompensas del Club</p>
+            <div className="space-y-2 pt-2 border-t border-[#131313]/8">
+              <p className="text-xs font-bold text-[#131313]">Recompensas del Club</p>
               {state.rewards.map((rew) => (
                 <div
                   key={rew.id}
-                  className="flex items-center justify-between rounded-xl bg-[#F7F7F5] px-3 py-2 text-xs sm:text-sm"
+                  className="flex items-center justify-between rounded-xl bg-[#F2F2F2] px-3 py-2 text-xs sm:text-sm"
                 >
                   <span className="font-semibold truncate">{rew.title}</span>
                   <button
@@ -319,7 +319,7 @@ export const AdminSettingsView: React.FC = () => {
                     className={`rounded-lg px-2.5 py-0.5 text-xs font-bold ${
                       rew.active
                         ? 'bg-[#22A66F]/14 text-[#15803D]'
-                        : 'bg-[#111318]/10 text-[#111318]/50'
+                        : 'bg-[#131313]/10 text-[#131313]/50'
                     }`}
                   >
                     {rew.pointsCost} pts · {rew.active ? 'Activa' : 'Oculta'}
@@ -331,7 +331,7 @@ export const AdminSettingsView: React.FC = () => {
 
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FACC15] min-h-[48px] text-sm sm:text-base font-extrabold text-[#111318] shadow-sm hover:bg-[#EAB308]"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E63D3A] min-h-[48px] text-sm sm:text-base font-extrabold text-white shadow-sm hover:bg-[#cf3330]"
           >
             <Save className="h-4 w-4" />
             Guardar configuración

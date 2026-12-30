@@ -126,6 +126,9 @@ export interface ClientSubscriptionInfo {
   monthlyPrice: number;
   cutsIncluded: number;
   cutsRemaining: number;
+  preferredBarberId?: string;
+  preferredBarberName?: string;
+  paymentMethodLabel?: string;
 }
 
 export interface Client {
@@ -136,10 +139,15 @@ export interface Client {
   avatarUrl: string;
   qrCode: string;
   points: number;
+  loyaltyStamps: number; // 0..20 visits verified by barber toward free 21st service
+  free21stReady: boolean;
   totalSpent: number;
   visitsCount: number;
   lastVisitDate: string; // ISO YYYY-MM-DD
   createdAt: string;
+  preferredBarberId?: string;
+  authProvider?: 'google' | 'email' | 'phone';
+  isAuthenticated?: boolean;
   subscription: ClientSubscriptionInfo | null;
   vouchers: ClientVoucher[];
   notes?: string;
