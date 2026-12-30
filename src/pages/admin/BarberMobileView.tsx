@@ -11,6 +11,7 @@ import {
   CreditCard,
   Crown,
   DollarSign,
+  HelpCircle,
   Link2,
   MapPin,
   MessageCircle,
@@ -25,6 +26,7 @@ import {
 import { useBarberStore } from '../../store/BarberStoreContext';
 import { useToast } from '../../hooks/useToast';
 import { Modal } from '../../components/Modal';
+import { QuickGuideModal } from '../../components/QuickGuideModal';
 import type { AppointmentStatus, Professional } from '../../types/domain';
 import { formatReadableDate, getTodayISO } from '../../utils/dateUtils';
 import { formatCurrency } from '../../utils/financeUtils';
@@ -105,6 +107,7 @@ export const BarberMobileView: React.FC = () => {
   const [tab, setTab] = useState<BarberTab>('hoy');
   const [showUpcomingDays, setShowUpcomingDays] = useState(true);
   const [showAllStudioPayments, setShowAllStudioPayments] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   // Register new barber modal
   const [registerModalOpen, setRegisterModalOpen] = useState(false);
@@ -549,33 +552,90 @@ export const BarberMobileView: React.FC = () => {
         {/* Monthly Barber Summary KPI Strip */}
         <div className="grid grid-cols-3 gap-2.5">
           <div className="rounded-2xl bg-[#F2F2F2] p-3 border border-[#DAD9D4]/70">
-            <p className="text-[11px] font-bold text-[#9D9C98] flex items-center gap-1">
-              <Users className="h-3.5 w-3.5 text-[#E63D3A]" />
-              <span>Suscriptores</span>
+            <p className="text-[11px] font-bold text-[#9D9C98] flex items-center justify-between gap-1">
+              <span className="flex items-center gap-1">
+                <Users className="h-3.5 w-3.5 text-[#E63D3A] shrink-0" />
+                <span>Plan mensual</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Qué significa Plan mensual"
+                onClick={() =>
+                  pushToast({
+                    title: 'Clientes con plan mensual',
+                    description: 'Cantidad de clientes que pagan mensualidad ($15 o $25) directamente contigo.',
+                    variant: 'info',
+                  })
+                }
+                className="text-[#9D9C98] hover:text-[#131313]"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+              </button>
             </p>
             <p className="text-lg sm:text-xl font-extrabold text-[#131313] mt-0.5">
               {activeSubscribersForBarber.length}
             </p>
           </div>
           <div className="rounded-2xl bg-[#F2F2F2] p-3 border border-[#DAD9D4]/70">
-            <p className="text-[11px] font-bold text-[#9D9C98] flex items-center gap-1">
-              <DollarSign className="h-3.5 w-3.5 text-[#22A66F]" />
-              <span>Ingresos mes</span>
+            <p className="text-[11px] font-bold text-[#9D9C98] flex items-center justify-between gap-1">
+              <span className="flex items-center gap-1">
+                <DollarSign className="h-3.5 w-3.5 text-[#22A66F] shrink-0" />
+                <span>Ganado mes</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Qué significa Ganado mes"
+                onClick={() =>
+                  pushToast({
+                    title: 'Lo que llevas ganado este mes',
+                    description: 'Suma tus planes mensuales activos más los cortes cobrados en el local.',
+                    variant: 'info',
+                  })
+                }
+                className="text-[#9D9C98] hover:text-[#131313]"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+              </button>
             </p>
             <p className="text-lg sm:text-xl font-extrabold text-[#131313] mt-0.5">
               {formatCurrency(barberMonthlyRevenue, state.config.currencySymbol)}
             </p>
           </div>
           <div className="rounded-2xl bg-[#F2F2F2] p-3 border border-[#DAD9D4]/70">
-            <p className="text-[11px] font-bold text-[#9D9C98] flex items-center gap-1">
-              <Scissors className="h-3.5 w-3.5 text-[#131313]" />
-              <span>Citas hoy</span>
+            <p className="text-[11px] font-bold text-[#9D9C98] flex items-center justify-between gap-1">
+              <span className="flex items-center gap-1">
+                <Scissors className="h-3.5 w-3.5 text-[#131313] shrink-0" />
+                <span>Citas hoy</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Qué significa Citas hoy"
+                onClick={() =>
+                  pushToast({
+                    title: 'Citas de hoy',
+                    description: 'Total de clientes agendados contigo para el día de hoy.',
+                    variant: 'info',
+                  })
+                }
+                className="text-[#9D9C98] hover:text-[#131313]"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+              </button>
             </p>
             <p className="text-lg sm:text-xl font-extrabold text-[#131313] mt-0.5">
               {todayAppointmentsCount}
             </p>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setGuideOpen(true)}
+          className="w-full rounded-xl bg-[#F2F2F2] border border-[#DAD9D4] px-3 min-h-[40px] text-xs font-extrabold text-[#131313] inline-flex items-center justify-center gap-1.5 hover:bg-[#DAD9D4]/60 transition-colors"
+        >
+          <HelpCircle className="h-4 w-4 text-[#E63D3A]" />
+          <span>¿Cómo funciona mi panel? (Guía rápida en 3 pasos)</span>
+        </button>
       </section>
 
       {/* Mobile-First Segmented Navigation */}
@@ -730,7 +790,7 @@ export const BarberMobileView: React.FC = () => {
                           className="rounded-xl border border-[#131313] bg-white text-[#131313] px-3 min-h-[42px] text-xs font-extrabold inline-flex items-center gap-1.5 hover:bg-[#F2F2F2]"
                         >
                           <Award className="h-3.5 w-3.5 text-[#E63D3A]" />
-                          <span>Sello 20+1 ({stamps}/20)</span>
+                          <span>Sumar visita ({stamps}/20)</span>
                         </button>
                       )}
 
@@ -1457,6 +1517,12 @@ export const BarberMobileView: React.FC = () => {
           </div>
         </form>
       </Modal>
+
+      <QuickGuideModal
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+        initialRole="barbero"
+      />
     </div>
   );
 };

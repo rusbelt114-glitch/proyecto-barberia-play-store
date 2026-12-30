@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   BarChart3,
   CalendarCheck,
   CheckCircle2,
+  HelpCircle,
   RotateCcw,
   Scissors,
   Smartphone,
@@ -13,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useBarberStore } from '../store/BarberStoreContext';
 import { useToast } from '../hooks/useToast';
+import { QuickGuideModal, type GuideRole } from '../components/QuickGuideModal';
 import type { InterfaceRoute } from '../types/domain';
 import { formatCurrency } from '../utils/financeUtils';
 
@@ -23,6 +25,8 @@ interface SelectorPageProps {
 export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
   const { state, metrics, switchBusinessPreset, resetDemoData } = useBarberStore();
   const { pushToast } = useToast();
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [guideRole, setGuideRole] = useState<GuideRole>('cliente');
 
   const cards: Array<{
     route: InterfaceRoute;
@@ -36,48 +40,48 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
   }> = [
     {
       route: '/cliente',
-      badge: '/cliente · App Móvil',
-      title: 'Aplicación del Cliente',
+      badge: 'Para Clientes',
+      title: 'Soy Cliente',
       subtitle:
-        'Elige tu barbero favorito, reserva con calendario de fechas lejanas, paga membresías de $15 / $25 VIP y suma visitas hacia tu corte #21 gratis.',
+        'Elige a tu barbero o manicurista fijo, reserva tu hora sin hacer cola, paga tu plan mensual si quieres ahorrar y suma visitas para tu corte #21 gratis.',
       highlights: [
-        'Inicio con rostros de barberos, Servicios con mascota y Citas',
-        'Pasarela de usuario privada (Google / Correo / Teléfono)',
-        'Bonos 20 + 1 confirmados exclusivamente por el barbero',
+        'Ves fotos reales de cortes y la dirección del local',
+        'Reservas en el día y hora que prefieras',
+        'Cada 20 visitas confirmadas, la #21 es gratis',
       ],
       icon: <Smartphone className="h-7 w-7 text-[#131313]" />,
       accentClass: 'bg-[#DAD9D4] text-[#131313]',
-      cta: 'Abrir App Cliente',
+      cta: 'Entrar como Cliente',
     },
     {
       route: '/administracion',
-      badge: '/administracion · Panel SaaS',
-      title: 'Panel Administrativo',
+      badge: 'Para Barberos y Manicuristas',
+      title: 'Soy Barbero / Manicurista',
       subtitle:
-        'Dashboard financiero en tiempo real, agenda diaria/semanal/mensual, recuperación de clientes inactivos, marketing y configuración.',
+        'Mira tus citas del día, confirma llegadas, aprueba pagos de Pago Móvil o Zelle, comparte tu enlace único por WhatsApp y controla cuánto llevas ganado.',
       highlights: [
-        `${metrics.activeSubscribers} suscriptores · ${formatCurrency(metrics.mrr, state.config.currencySymbol)} MRR`,
-        `${metrics.monthlyCuts} ${state.config.unitLabelPlural} mensuales calculados en vivo`,
-        'Adaptable a Barbería o Estudio de Uñas',
+        `${metrics.activeSubscribers} clientes con plan mensual · ${formatCurrency(metrics.mrr, state.config.currencySymbol)} al mes`,
+        `${metrics.monthlyCuts} ${state.config.unitLabelPlural} registrados este mes`,
+        'Configura tu horario, almuerzo y días libres',
       ],
       icon: <BarChart3 className="h-7 w-7 text-[#131313]" />,
       accentClass: 'bg-[#131313] text-[#E63D3A]',
-      cta: 'Abrir Administración',
+      cta: 'Entrar a mi Panel',
     },
     {
       route: '/terminal',
-      badge: '/terminal · Autoservicio',
-      title: 'Terminal Presencial',
+      badge: 'Para la Recepción',
+      title: 'Pantalla del Local',
       subtitle:
-        'Interfaz táctil vertical de recepción: identifica clientes por QR, registra llegadas con confirmación verde o crea reservas rápidas.',
+        'Modo táctil para dejar en una tablet en la entrada del negocio: el cliente confirma que llegó, revisa sus puntos o agenda su próxima cita.',
       highlights: [
-        'Botones táctiles grandes optimizados para tótem/tablet',
-        'Check-in QR conectado con la Agenda Admin',
-        'Consulta de puntos y nueva reserva al instante',
+        'Botones grandes fáciles de tocar',
+        'Avisa al barbero al instante cuando llega el cliente',
+        'Muestra cuántas visitas lleva para su corte gratis',
       ],
       icon: <Tablet className="h-7 w-7 text-[#131313]" />,
       accentClass: 'bg-[#22A66F]/15 text-[#15803D]',
-      cta: 'Abrir Terminal Táctil',
+      cta: 'Abrir Pantalla del Local',
     },
   ];
 
@@ -243,28 +247,43 @@ export const SelectorPage: React.FC<SelectorPageProps> = ({ onNavigate }) => {
           ))}
         </section>
 
-        {/* Footer Demo Utilities */}
-        <footer className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 border border-[#131313]/8 text-sm text-[#131313]/70">
-          <span>
-            Persistencia automática en navegador · Sin servidores externos ni pagos reales.
-          </span>
+        {/* Footer Demo Utilities & Guide */}
+        <footer className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 border border-[#131313]/8 text-sm text-[#131313]/80">
+          <button
+            type="button"
+            onClick={() => {
+              setGuideRole('cliente');
+              setGuideOpen(true);
+            }}
+            className="inline-flex items-center gap-2 rounded-xl px-4 min-h-[42px] text-sm font-extrabold text-white bg-[#131313] hover:bg-[#E63D3A] transition-colors"
+          >
+            <HelpCircle className="h-4 w-4" />
+            <span>¿Cómo funciona? (Guía rápida)</span>
+          </button>
           <button
             type="button"
             onClick={() => {
               resetDemoData();
               pushToast({
                 title: 'Datos de demostración restablecidos',
-                description: '100 suscriptores ($1,510 MRR) y 354 cortes mensuales listos.',
+                description: '100 clientes mensuales y 354 cortes listos.',
                 variant: 'info',
               });
             }}
-            className="inline-flex items-center gap-2 rounded-xl px-4 min-h-[42px] text-sm font-bold text-white bg-[#DAD9D4] hover:bg-[#E63D3A] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl px-4 min-h-[42px] text-sm font-bold text-[#131313] bg-[#DAD9D4] hover:bg-[#E63D3A] hover:text-white transition-colors"
           >
             <RotateCcw className="h-4 w-4" />
             Restablecer datos demo
           </button>
         </footer>
       </div>
+
+      <QuickGuideModal
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+        initialRole={guideRole}
+        onSelectRoleAction={(r) => onNavigate(r === 'cliente' ? '/cliente' : '/administracion')}
+      />
     </div>
   );
 };
