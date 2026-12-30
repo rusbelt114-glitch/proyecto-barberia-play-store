@@ -50,12 +50,23 @@ export interface ServiceItem {
   countsAsCoreUnit: boolean; // counts toward monthly cuts / core KPI
 }
 
+export interface BarberSaasPaymentRecord {
+  id: string;
+  date: string;
+  amount: number;
+  planName: string;
+  method: string;
+  status: 'pagado' | 'pendiente';
+}
+
 export interface Professional {
   id: string;
   name: string;
   role: string;
   specialty: string;
   bio?: string;
+  address?: string;
+  inviteCode?: string;
   experienceYears?: number;
   workGallery?: Array<{ title: string; imageUrl: string }>;
   rating: number;
@@ -64,7 +75,33 @@ export interface Professional {
   available: boolean;
   workStart: string; // "09:00"
   workEnd: string;   // "19:00"
+  workingDays?: number[]; // 0=Sun..6=Sat
+  lunchStart?: string;    // "13:00"
+  lunchEnd?: string;      // "14:00"
+  blockedDates?: string[]; // YYYY-MM-DD off days/holidays
   commissionRate: number;
+  saasPlanName?: string;
+  saasMonthlyFee?: number;
+  saasStatus?: 'prueba_gratis' | 'activa' | 'vencida';
+  saasTrialDaysLeft?: number;
+  saasNextBillingDate?: string;
+  saasPaymentHistory?: BarberSaasPaymentRecord[];
+}
+
+export interface PendingMembershipPayment {
+  id: string;
+  clientId: string;
+  clientName: string;
+  barberId: string;
+  barberName: string;
+  planId: string;
+  planName: string;
+  amount: number;
+  paymentMethod: string;
+  referenceCode: string;
+  proofImageUrl?: string;
+  status: 'pendiente' | 'aprobado' | 'rechazado';
+  createdAt: string;
 }
 
 export interface SubscriptionPlan {
@@ -227,6 +264,7 @@ export interface BulkSubscriptionCohort {
 export interface BarberSystemState {
   config: BusinessConfig;
   activeClientId: string;
+  activeBarberId: string;
   services: ServiceItem[];
   professionals: Professional[];
   plans: SubscriptionPlan[];
@@ -240,4 +278,5 @@ export interface BarberSystemState {
   historicalMetrics: HistoricalMonthMetric[];
   cohortBaseline: BulkSubscriptionCohort;
   redeemedRewardIdsByClient: Record<string, string[]>;
+  pendingPayments: PendingMembershipPayment[];
 }

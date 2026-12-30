@@ -26,7 +26,14 @@ function shouldUseHashRouting(): boolean {
 function readInitialRoute(): InterfaceRoute {
   if (typeof window === 'undefined') return '/';
   if (window.location.hash && window.location.hash.length > 1) {
-    return normalizeRoute(window.location.hash);
+    const cleanHash = normalizeRoute(window.location.hash);
+    if (cleanHash !== '/') return cleanHash;
+  }
+  const hasBarberInvite =
+    new URLSearchParams(window.location.search).has('barber') ||
+    window.location.hash.includes('barber=');
+  if (hasBarberInvite) {
+    return '/cliente';
   }
   if (shouldUseHashRouting()) {
     return '/';

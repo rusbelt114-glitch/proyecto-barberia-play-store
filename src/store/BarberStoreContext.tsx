@@ -22,6 +22,7 @@ import type {
   LoyaltyReward,
   MarketingCampaign,
   PaymentCoverageType,
+  PendingMembershipPayment,
   Professional,
   ServiceItem,
   SubscriptionPlan,
@@ -35,10 +36,10 @@ import {
   timeToMinutes,
 } from '../utils/dateUtils';
 import { computeDashboardMetrics, type DashboardMetrics } from '../utils/financeUtils';
-import { BRAND_LOGO_BARBER } from '../utils/mediaAssets';
+import { BRAND_LOGO_BARBER, PRESET_AVATARS, SERVICE_MEDIA } from '../utils/mediaAssets';
 
-const STORAGE_KEY = 'ssve_barber_saas_state_v3';
-const CHANNEL_NAME = 'ssve_barber_sync_v3';
+const STORAGE_KEY = 'ssve_barber_saas_state_v4';
+const CHANNEL_NAME = 'ssve_barber_sync_v4';
 
 interface BookAppointmentInput {
   clientId: string;
@@ -67,9 +68,11 @@ interface BarberStoreContextValue {
   state: BarberSystemState;
   metrics: DashboardMetrics;
   activeClient: Client;
+  activeBarber: Professional;
   loaderState: LoaderState;
   triggerLoader: (message?: string, durationMs?: number) => void;
   setActiveClientId: (clientId: string) => void;
+  setActiveBarberId: (barberId: string) => void;
   resetDemoData: () => void;
   switchBusinessPreset: (vertical: BusinessVertical) => void;
   updateConfig: (partial: Partial<BusinessConfig>) => void;
@@ -99,7 +102,13 @@ interface BarberStoreContextValue {
     clientId: string,
     planId: string,
     barberId?: string,
-    paymentMethodLabel?: string
+    paymentMethodLabel?: string,
+    referenceCode?: string,
+    proofImageUrl?: string
+  ) => ActionResult<{ pending?: boolean }>;
+  reviewPendingPayment: (
+    paymentId: string,
+    decision: 'aprobado' | 'rechazado'
   ) => ActionResult;
   cancelClientSubscription: (clientId: string) => ActionResult;
   purchaseVoucher: (clientId: string, templateId: string) => ActionResult;
@@ -114,6 +123,27 @@ interface BarberStoreContextValue {
     authenticated: boolean,
     provider?: 'google' | 'email' | 'phone'
   ) => void;
+
+  // Barber Self-Service & SaaS Subscription
+  registerBarberProfile: (payload: {
+    name: string;
+    role: string;
+    specialty: string;
+    bio?: string;
+    address?: string;
+    workStart: string;
+    workEnd: string;
+    lunchStart?: string;
+    lunchEnd?: string;
+  }) => ActionResult<Professional>;
+  updateBarberProfile: (barberId: string, partial: Partial<Professional>) => void;
+  payBarberSaasSubscription: (
+    barberId: string,
+    planName: string,
+    monthlyFee: number,
+    method: string
+  ) => ActionResult;
+  toggleBarberSaasExpired: (barberId: string) => void;
 
   // Clients & Notifications
   addClient: (payload: { name: string; email: string; phone: string; notes?: string }) => ActionResult<Client>;
@@ -161,6 +191,21 @@ function loadStateFromStorage(): BarberSystemState {
     parsed.config.deepColor = '#131313';
     parsed.config.softColor = '#DAD9D4';
     parsed.config.currencySymbol = '$';
+    parsed.activeBarberId = parsed.activeBarberId || parsed.professionals[0]?.id || 'pro-1';
+    parsed.pendingPayments = Array.isArray(parsed.pendingPayments) ? parsed.pendingPayments : [];
+    parsed.professionals = parsed.professionals.map((p, idx) => ({
+      ...p,
+      inviteCode: p.inviteCode || `BARBER-0${idx + 1}`,
+      workingDays: p.workingDays ?? [1, 2, 3, 4, 5, 6],
+      lunchStart: p.lunchStart ?? '13:00',
+      lunchEnd: p.lunchEnd ?? '14:00',
+      blockedDates: Array.isArray(p.blockedDates) ? p.blockedDates : [],
+      saasPlanName: p.saasPlanName ?? 'Barbero Pro',
+      saasMonthlyFee: typeof p.saasMonthlyFee === 'number' ? p.saasMonthlyFee : 7,
+      saasStatus: p.saasStatus ?? 'activa',
+      saasTrialDaysLeft: typeof p.saasTrialDaysLeft === 'number' ? p.saasTrialDaysLeft : 0,
+      saasPaymentHistory: Array.isArray(p.saasPaymentHistory) ? p.saasPaymentHistory : [],
+    }));
     parsed.clients = parsed.clients.map((c) => ({
       ...c,
       loyaltyStamps: typeof c.loyaltyStamps === 'number' ? c.loyaltyStamps : Math.min(20, c.visitsCount ?? 0),
@@ -267,6 +312,12 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     );
   }, [state.clients, state.activeClientId]);
 
+  const activeBarber = useMemo(() => {
+    return (
+      state.professionals.find((p) => p.id === state.activeBarberId) ?? state.professionals[0]
+    );
+  }, [state.professionals, state.activeBarberId]);
+
   const metrics = useMemo(() => computeDashboardMetrics(state), [state]);
 
   const setActiveClientId = useCallback(
@@ -275,6 +326,52 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     },
     [commitState]
   );
+
+  const setActiveBarberId = useCallback(
+    (barberId: string) => {
+      commitState((prev) => ({ ...prev, activeBarberId: barberId }), false);
+    },
+    [commitState]
+  );
+
+  // Support direct barber invite link (?barber=pro-1 or ?barber=CARLOS-01)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const hashQuery = window.location.hash.includes('?')
+      ? window.location.hash.split('?')[1]
+      : '';
+    const params = new URLSearchParams(window.location.search || hashQuery);
+    const barberCode = params.get('barber')?.trim();
+    if (!barberCode) return;
+
+    const matched = state.professionals.find(
+      (p) =>
+        p.id.toLowerCase() === barberCode.toLowerCase() ||
+        p.inviteCode?.toLowerCase() === barberCode.toLowerCase()
+    );
+    if (!matched) return;
+
+    commitState((prev) => {
+      const targetClient =
+        prev.clients.find((c) => c.id === prev.activeClientId) ?? prev.clients[0];
+      if (
+        !targetClient ||
+        (targetClient.preferredBarberId === matched.id && targetClient.barberConfirmed)
+      ) {
+        return prev;
+      }
+      return {
+        ...prev,
+        clients: prev.clients.map((c) =>
+          c.id === targetClient.id
+            ? { ...c, preferredBarberId: matched.id, barberConfirmed: true }
+            : c
+        ),
+      };
+    }, false);
+    // Run on initial mount only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const resetDemoData = useCallback(() => {
     const fresh = createInitialState();
@@ -320,6 +417,21 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
         return { available: false, reason: 'Profesional no disponible.' };
       }
 
+      if (pro.saasStatus === 'vencida') {
+        return {
+          available: false,
+          reason: 'Agenda pausada: suscripción Barber App vencida.',
+        };
+      }
+
+      if (pro.workingDays && !pro.workingDays.includes(dayOfWeek)) {
+        return { available: false, reason: 'El barbero no labora ese día.' };
+      }
+
+      if (pro.blockedDates?.includes(date)) {
+        return { available: false, reason: 'Día libre o feriado bloqueado por el barbero.' };
+      }
+
       const slotStart = timeToMinutes(time);
       const slotEnd = slotStart + durationMinutes;
       const openStart = Math.max(timeToMinutes(state.config.openHour), timeToMinutes(pro.workStart));
@@ -327,6 +439,20 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
       if (slotStart < openStart || slotEnd > closeEnd) {
         return { available: false, reason: 'Fuera del horario de atención.' };
+      }
+
+      if (pro.lunchStart && pro.lunchEnd) {
+        const lunchStartMin = timeToMinutes(pro.lunchStart);
+        const lunchEndMin = timeToMinutes(pro.lunchEnd);
+        if (
+          lunchEndMin > lunchStartMin &&
+          doIntervalsOverlap(slotStart, durationMinutes, lunchStartMin, lunchEndMin - lunchStartMin)
+        ) {
+          return {
+            available: false,
+            reason: `Hora de almuerzo del barbero (${pro.lunchStart} - ${pro.lunchEnd}).`,
+          };
+        }
       }
 
       // Check past slots for today
@@ -653,8 +779,10 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
       clientId: string,
       planId: string,
       barberId?: string,
-      paymentMethodLabel = 'Pago Móvil / Tarjeta'
-    ): ActionResult => {
+      paymentMethodLabel = 'Pago Móvil',
+      referenceCode?: string,
+      proofImageUrl?: string
+    ): ActionResult<{ pending?: boolean }> => {
       const client = state.clients.find((c) => c.id === clientId);
       const plan = state.plans.find((p) => p.id === planId);
       if (!client || !plan) return { ok: false, error: 'Plan o cliente inválido.' };
@@ -664,6 +792,50 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
       const today = getTodayISO();
       const nowIso = new Date().toISOString();
+
+      const isManualMethod =
+        paymentMethodLabel.includes('Pago Móvil') ||
+        paymentMethodLabel.includes('Zelle') ||
+        paymentMethodLabel.includes('Binance');
+
+      if (isManualMethod && targetBarber) {
+        const cleanRef =
+          referenceCode?.trim() || `REF-${Math.floor(100000 + Math.random() * 900000)}`;
+        const pendingItem: PendingMembershipPayment = {
+          id: `pay-pend-${Date.now()}`,
+          clientId: client.id,
+          clientName: client.name,
+          barberId: targetBarber.id,
+          barberName: targetBarber.name,
+          planId: plan.id,
+          planName: plan.name,
+          amount: plan.priceMonthly,
+          paymentMethod: paymentMethodLabel,
+          referenceCode: cleanRef,
+          proofImageUrl,
+          status: 'pendiente',
+          createdAt: today,
+        };
+
+        commitState((prev) => ({
+          ...prev,
+          pendingPayments: [pendingItem, ...prev.pendingPayments],
+          notifications: [
+            {
+              id: `not-${Date.now()}-pend`,
+              clientId: client.id,
+              title: 'Pago enviado a verificación',
+              message: `Registramos tu ${paymentMethodLabel} (Ref: ${cleanRef}) por $${plan.priceMonthly}. ${targetBarber.name} confirmará tu membresía en minutos.`,
+              type: 'club',
+              createdAt: nowIso,
+              read: false,
+            },
+            ...prev.notifications,
+          ],
+        }));
+
+        return { ok: true, data: { pending: true } };
+      }
 
       commitState((prev) => ({
         ...prev,
@@ -718,9 +890,91 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
         ],
       }));
 
-      return { ok: true };
+      return { ok: true, data: { pending: false } };
     },
     [commitState, state.clients, state.plans, state.professionals]
+  );
+
+  const reviewPendingPayment = useCallback(
+    (paymentId: string, decision: 'aprobado' | 'rechazado'): ActionResult => {
+      const payment = state.pendingPayments.find((p) => p.id === paymentId);
+      if (!payment) return { ok: false, error: 'Pago no encontrado.' };
+      if (payment.status !== 'pendiente') {
+        return { ok: false, error: 'Este pago ya fue procesado.' };
+      }
+
+      const plan = state.plans.find((pl) => pl.id === payment.planId);
+      const today = getTodayISO();
+      const nowIso = new Date().toISOString();
+
+      commitState((prev) => ({
+        ...prev,
+        pendingPayments: prev.pendingPayments.map((p) =>
+          p.id === paymentId ? { ...p, status: decision } : p
+        ),
+        clients:
+          decision === 'aprobado'
+            ? prev.clients.map((c) =>
+                c.id === payment.clientId
+                  ? {
+                      ...c,
+                      preferredBarberId: payment.barberId,
+                      barberConfirmed: true,
+                      totalSpent: c.totalSpent + payment.amount,
+                      subscription: {
+                        planId: payment.planId,
+                        planName: payment.planName,
+                        status: 'activa',
+                        startedAt: today,
+                        nextRenewalAt: addDaysISO(today, 30),
+                        monthlyPrice: payment.amount,
+                        cutsIncluded: plan?.includedCutsPerMonth ?? (payment.amount >= 25 ? 4 : 2),
+                        cutsRemaining: plan?.includedCutsPerMonth ?? (payment.amount >= 25 ? 4 : 2),
+                        preferredBarberId: payment.barberId,
+                        preferredBarberName: payment.barberName,
+                        paymentMethodLabel: `${payment.paymentMethod} · Ref ${payment.referenceCode}`,
+                      },
+                    }
+                  : c
+              )
+            : prev.clients,
+        movements:
+          decision === 'aprobado'
+            ? [
+                {
+                  id: `mov-${Date.now()}`,
+                  date: nowIso,
+                  type: 'suscripcion',
+                  description: `Pago verificado ${payment.planName} (${payment.paymentMethod} · Ref ${payment.referenceCode}) — ${payment.clientName} · Barbero: ${payment.barberName}`,
+                  amount: payment.amount,
+                  clientId: payment.clientId,
+                },
+                ...prev.movements,
+              ]
+            : prev.movements,
+        notifications: [
+          {
+            id: `not-${Date.now()}-payrev`,
+            clientId: payment.clientId,
+            title:
+              decision === 'aprobado'
+                ? '¡Pago verificado! Membresía activa'
+                : 'Comprobante rechazado',
+            message:
+              decision === 'aprobado'
+                ? `${payment.barberName} confirmó tu ${payment.paymentMethod} (Ref ${payment.referenceCode}). Ya tienes tus ${plan?.includedCutsPerMonth ?? (payment.amount >= 25 ? 4 : 2)} cortes mensuales disponibles.`
+                : `${payment.barberName} no pudo validar la referencia ${payment.referenceCode} (${payment.paymentMethod}). Verifica el número de referencia e inténtalo de nuevo.`,
+            type: 'club',
+            createdAt: nowIso,
+            read: false,
+          },
+          ...prev.notifications,
+        ],
+      }));
+
+      return { ok: true };
+    },
+    [commitState, state.pendingPayments, state.plans]
   );
 
   const cancelClientSubscription = useCallback(
@@ -1250,13 +1504,159 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     [commitState]
   );
 
+  const registerBarberProfile = useCallback(
+    (payload: {
+      name: string;
+      role: string;
+      specialty: string;
+      bio?: string;
+      address?: string;
+      workStart: string;
+      workEnd: string;
+      lunchStart?: string;
+      lunchEnd?: string;
+    }): ActionResult<Professional> => {
+      const cleanName = payload.name.trim();
+      if (!cleanName) {
+        return { ok: false, error: 'Ingresa el nombre del barbero para registrar el perfil.' };
+      }
+      const today = getTodayISO();
+      const firstWord = cleanName
+        .split(/\s+/)[0]
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9]/g, '')
+        .toUpperCase()
+        .slice(0, 8);
+      const codeSuffix = String(Math.floor(10 + Math.random() * 89));
+      const newBarber: Professional = {
+        id: `pro-${Date.now()}`,
+        name: cleanName,
+        role: payload.role.trim() || 'Barbero Independiente',
+        specialty: payload.specialty.trim() || 'Fade, Barba & Corte clásico',
+        bio:
+          payload.bio?.trim() ||
+          'Atención personalizada bajo reserva con membresía y programa de fidelidad 20+1.',
+        address:
+          payload.address?.trim() || 'Local propio · Dirección por confirmar con el cliente',
+        inviteCode: `${firstWord || 'BARBER'}-${codeSuffix}`,
+        experienceYears: 3,
+        workGallery: [
+          { title: 'Skin Fade', imageUrl: SERVICE_MEDIA.fade },
+          { title: 'Corte de cabello + barba', imageUrl: SERVICE_MEDIA.combo },
+        ],
+        rating: 5.0,
+        reviewsCount: 1,
+        avatarUrl: PRESET_AVATARS.pro1,
+        available: true,
+        workStart: payload.workStart || '09:00',
+        workEnd: payload.workEnd || '19:00',
+        workingDays: [1, 2, 3, 4, 5, 6],
+        lunchStart: payload.lunchStart || '13:00',
+        lunchEnd: payload.lunchEnd || '14:00',
+        blockedDates: [],
+        commissionRate: 1,
+        saasPlanName: 'Barbero Pro',
+        saasMonthlyFee: 7,
+        saasStatus: 'prueba_gratis',
+        saasTrialDaysLeft: 14,
+        saasNextBillingDate: addDaysISO(today, 14),
+        saasPaymentHistory: [],
+      };
+
+      commitState((prev) => ({
+        ...prev,
+        activeBarberId: newBarber.id,
+        professionals: [...prev.professionals, newBarber],
+      }));
+
+      return { ok: true, data: newBarber };
+    },
+    [commitState]
+  );
+
+  const updateBarberProfile = useCallback(
+    (barberId: string, partial: Partial<Professional>) => {
+      commitState((prev) => ({
+        ...prev,
+        professionals: prev.professionals.map((p) =>
+          p.id === barberId ? { ...p, ...partial } : p
+        ),
+      }));
+    },
+    [commitState]
+  );
+
+  const payBarberSaasSubscription = useCallback(
+    (barberId: string, planName: string, monthlyFee: number, method: string): ActionResult => {
+      const barber = state.professionals.find((p) => p.id === barberId);
+      if (!barber) return { ok: false, error: 'Barbero no encontrado.' };
+
+      const today = getTodayISO();
+      const record = {
+        id: `saas-pay-${Date.now()}`,
+        date: today,
+        amount: monthlyFee,
+        planName,
+        method,
+        status: 'pagado' as const,
+      };
+
+      commitState((prev) => ({
+        ...prev,
+        professionals: prev.professionals.map((p) =>
+          p.id === barberId
+            ? {
+                ...p,
+                saasPlanName: planName,
+                saasMonthlyFee: monthlyFee,
+                saasStatus: 'activa',
+                saasTrialDaysLeft: 0,
+                saasNextBillingDate: addDaysISO(today, 30),
+                saasPaymentHistory: [record, ...(p.saasPaymentHistory ?? [])],
+              }
+            : p
+        ),
+      }));
+
+      return { ok: true };
+    },
+    [commitState, state.professionals]
+  );
+
+  const toggleBarberSaasExpired = useCallback(
+    (barberId: string) => {
+      const today = getTodayISO();
+      commitState((prev) => ({
+        ...prev,
+        professionals: prev.professionals.map((p) => {
+          if (p.id !== barberId) return p;
+          if (p.saasStatus === 'vencida') {
+            return {
+              ...p,
+              saasStatus: (p.saasTrialDaysLeft ?? 0) > 0 ? 'prueba_gratis' : 'activa',
+              saasNextBillingDate: addDaysISO(today, 14),
+            };
+          }
+          return {
+            ...p,
+            saasStatus: 'vencida',
+          };
+        }),
+      }));
+    },
+    [commitState]
+  );
+
   const value: BarberStoreContextValue = {
     state,
     metrics,
     activeClient,
+    activeBarber,
     loaderState,
     triggerLoader,
     setActiveClientId,
+    setActiveBarberId,
     resetDemoData,
     switchBusinessPreset,
     updateConfig,
@@ -1266,6 +1666,7 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     updateAppointmentStatus,
     checkInAppointment,
     subscribeClientToPlan,
+    reviewPendingPayment,
     cancelClientSubscription,
     purchaseVoucher,
     redeemLoyaltyReward,
@@ -1275,6 +1676,10 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     confirmLoyaltyStamp,
     claimFree21stCut,
     setClientAuthenticated,
+    registerBarberProfile,
+    updateBarberProfile,
+    payBarberSaasSubscription,
+    toggleBarberSaasExpired,
     addClient,
     updateClientProfile,
     sendRecoveryNotification,

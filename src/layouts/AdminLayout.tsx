@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   MapPin,
   Menu,
+  Scissors,
   Settings,
   UserCheck,
   Users,
@@ -18,6 +19,7 @@ import { useBarberStore } from '../store/BarberStoreContext';
 import { daysBetweenISO, getTodayISO } from '../utils/dateUtils';
 
 export type AdminSectionId =
+  | 'barbero'
   | 'dashboard'
   | 'agenda'
   | 'clientes'
@@ -47,6 +49,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   const inactiveCount = state.clients.filter(
     (c) => daysBetweenISO(c.lastVisitDate, today) >= state.config.inactivityThresholdDays
   ).length;
+  const pendingPaymentsCount = state.pendingPayments.filter(
+    (p) => p.status === 'pendiente'
+  ).length;
 
   const navItems: Array<{
     id: AdminSectionId;
@@ -54,6 +59,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
     icon: React.ReactNode;
     badge?: number;
   }> = [
+    {
+      id: 'barbero',
+      label: 'Vista Barbero',
+      icon: <Scissors className="h-4 w-4" />,
+      badge: pendingPaymentsCount,
+    },
     { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-4 w-4" /> },
     { id: 'agenda', label: 'Agenda', icon: <CalendarDays className="h-4 w-4" /> },
     { id: 'clientes', label: 'Clientes', icon: <Users className="h-4 w-4" /> },

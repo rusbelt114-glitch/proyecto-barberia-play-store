@@ -59,6 +59,7 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
   // Membership checkout state
   const [confirmPlan, setConfirmPlan] = useState<SubscriptionPlan | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<string>('Pago Móvil');
+  const [paymentReference, setPaymentReference] = useState<string>('');
 
   const assignedBarber = useMemo(
     () =>
@@ -174,17 +175,27 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
       activeClient.id,
       confirmPlan.id,
       assignedBarber.id,
-      paymentMethod
+      paymentMethod,
+      paymentReference
     );
     if (!res.ok) {
       pushToast({ title: 'Error', description: res.error, variant: 'error' });
       return;
     }
-    pushToast({
-      title: `¡${confirmPlan.name} activada!`,
-      description: `Pago con ${paymentMethod} registrado para ${assignedBarber.name}.`,
-      variant: 'success',
-    });
+    if (res.data?.pending) {
+      pushToast({
+        title: 'Comprobante enviado a revisión',
+        description: `${assignedBarber.name} validará tu ${paymentMethod} y activará tu membresía.`,
+        variant: 'info',
+      });
+    } else {
+      pushToast({
+        title: `¡${confirmPlan.name} activada!`,
+        description: `Pago con ${paymentMethod} registrado para ${assignedBarber.name}.`,
+        variant: 'success',
+      });
+    }
+    setPaymentReference('');
     setConfirmPlan(null);
   };
 
@@ -726,6 +737,24 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
               </div>
             </div>
 
+            {paymentMethod !== 'Tarjeta USD' && (
+              <div className="rounded-2xl bg-[#F2F2F2] border border-[#DAD9D4] p-3.5 space-y-2">
+                <label className="text-xs font-extrabold text-[#131313] block">
+                  Número de referencia / comprobante ({paymentMethod})
+                </label>
+                <input
+                  type="text"
+                  value={paymentReference}
+                  onChange={(e) => setPaymentReference(e.target.value)}
+                  placeholder="Ej: 849201 o código de confirmación"
+                  className="w-full rounded-xl border border-[#DAD9D4] bg-white px-3 min-h-[42px] text-sm font-semibold text-[#131313]"
+                />
+                <p className="text-[11px] text-[#9D9C98]">
+                  Tu pago quedará en revisión y {assignedBarber.name} activará tus cortes al verificar la referencia.
+                </p>
+              </div>
+            )}
+
             <div className="flex gap-2 justify-end pt-1">
               <button
                 type="button"
@@ -739,7 +768,9 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
                 onClick={handleActivatePlan}
                 className="rounded-xl bg-[#E63D3A] px-5 min-h-[44px] text-sm font-extrabold text-white hover:bg-[#cf3330]"
               >
-                Pagar {formatCurrency(confirmPlan.priceMonthly, state.config.currencySymbol)} ahora
+                {paymentMethod === 'Tarjeta USD'
+                  ? `Pagar ${formatCurrency(confirmPlan.priceMonthly, state.config.currencySymbol)} ahora`
+                  : `Enviar comprobante (${formatCurrency(confirmPlan.priceMonthly, state.config.currencySymbol)})`}
               </button>
             </div>
           </div>
