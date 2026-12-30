@@ -258,11 +258,8 @@ export const AdminAgendaView: React.FC = () => {
                 className="saas-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="flex items-start gap-3">
-                  <div className="rounded-2xl bg-[#131313] px-3 py-2 text-center min-w-[70px]">
+                  <div className="rounded-2xl bg-[#131313] px-3 py-2 text-center min-w-[70px] flex items-center justify-center">
                     <p className="text-sm font-extrabold text-[#E63D3A]">{apt.time}</p>
-                    <p className="text-[10px] font-semibold text-white/80">
-                      {apt.durationMinutes} min
-                    </p>
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -443,7 +440,7 @@ export const AdminAgendaView: React.FC = () => {
                   .filter((s) => s.active)
                   .map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.name} ({s.durationMinutes} min)
+                      {s.name}
                     </option>
                   ))}
               </select>

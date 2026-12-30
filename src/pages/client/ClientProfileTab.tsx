@@ -32,7 +32,11 @@ function maskPhone(phone: string): string {
   return `•••• •••• ${clean.slice(-4)}`;
 }
 
-export const ClientProfileTab: React.FC = () => {
+interface ClientProfileTabProps {
+  onBarberReset: () => void;
+}
+
+export const ClientProfileTab: React.FC<ClientProfileTabProps> = ({ onBarberReset }) => {
   const {
     state,
     activeClient,
@@ -40,6 +44,7 @@ export const ClientProfileTab: React.FC = () => {
     cancelClientSubscription,
     markAllClientNotificationsRead,
     setClientAuthenticated,
+    resetBarberConfirmation,
     addClient,
     setActiveClientId,
   } = useBarberStore();
@@ -227,6 +232,50 @@ export const ClientProfileTab: React.FC = () => {
         )}
       </section>
 
+      {/* Confirmed Barber Card */}
+      <section className="saas-card p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-base font-extrabold text-[#131313]">Tu barbero asignado</h3>
+          {activeClient.barberConfirmed && (
+            <button
+              type="button"
+              onClick={() => {
+                resetBarberConfirmation(activeClient.id);
+                onBarberReset();
+                pushToast({
+                  title: 'Selecciona tu barbero en Inicio',
+                  description: 'Recuerda que beneficios de suscripción no se transfieren entre barberos.',
+                  variant: 'info',
+                });
+              }}
+              className="rounded-xl bg-[#F2F2F2] border border-[#DAD9D4] px-3 py-1.5 text-xs font-extrabold text-[#131313] hover:border-[#E63D3A] transition-colors"
+            >
+              Cambiar de barbero
+            </button>
+          )}
+        </div>
+        {(() => {
+          const pro = state.professionals.find((p) => p.id === activeClient.preferredBarberId);
+          return pro && activeClient.barberConfirmed ? (
+            <div className="rounded-2xl bg-[#F2F2F2] border border-[#DAD9D4] p-3.5 flex items-center gap-3">
+              <img
+                src={pro.avatarUrl}
+                alt={pro.name}
+                className="h-12 w-12 rounded-2xl object-cover shrink-0"
+              />
+              <div>
+                <p className="text-sm font-extrabold text-[#131313]">{pro.name}</p>
+                <p className="text-xs text-[#9D9C98]">{pro.specialty}</p>
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm text-[#9D9C98]">
+              Aún no has confirmado un barbero en la pestaña Inicio.
+            </p>
+          );
+        })()}
+      </section>
+
       {/* Active Subscription */}
       <section className="saas-card p-5 space-y-3">
         <h3 className="text-base font-extrabold text-[#131313]">Tu suscripción con barbero</h3>
@@ -315,7 +364,7 @@ export const ClientProfileTab: React.FC = () => {
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
             <History className="h-5 w-5 text-[#E63D3A]" />
-            <h3 className="text-base font-extrabold text-[#131313]">Historial de citas</h3>
+            <h3 className="text-base font-extrabold text-[#131313]">Resumen de actividad</h3>
           </div>
           <span className="text-xs sm:text-sm font-extrabold text-[#131313]">
             Total: {formatCurrency(activeClient.totalSpent, state.config.currencySymbol)}
@@ -329,7 +378,7 @@ export const ClientProfileTab: React.FC = () => {
               className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F2F2F2] px-4 py-3 text-sm"
             >
               <div className="space-y-0.5">
-                <p className="font-bold text-[#131313] leading-snug">{apt.serviceName}</p>
+                <p className="font-bold text-[#131313] whitespace-nowrap leading-snug">{apt.serviceName}</p>
                 <p className="text-xs text-[#9D9C98] leading-snug">
                   {apt.date} · {apt.time} · {apt.professionalName}
                 </p>
@@ -386,6 +435,32 @@ export const ClientProfileTab: React.FC = () => {
             >
               Entrar con código SMS / WhatsApp OTP
             </button>
+          </div>
+
+          <div className="space-y-2 pt-3 border-t border-[#DAD9D4]">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#9D9C98]">
+              Cambiar cuenta de prueba (Demo)
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {state.clients.slice(0, 4).map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveClientId(c.id);
+                    setAuthModalOpen(false);
+                    pushToast({ title: `Sesión iniciada como ${c.name}`, variant: 'info' });
+                  }}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-bold border transition-colors ${
+                    c.id === activeClient.id
+                      ? 'bg-[#E63D3A] text-white border-[#E63D3A]'
+                      : 'bg-[#F2F2F2] text-[#131313] border-[#DAD9D4]'
+                  }`}
+                >
+                  {c.name.split(' ')[0]}
+                </button>
+              ))}
+            </div>
           </div>
 
           <form onSubmit={handleCreateAccount} className="space-y-2.5 pt-3 border-t border-[#DAD9D4]">

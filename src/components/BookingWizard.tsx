@@ -4,7 +4,6 @@ import {
   Calendar,
   Check,
   ChevronRight,
-  Clock,
   CreditCard,
   ShieldCheck,
   Sparkles,
@@ -233,7 +232,7 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                   />
                   <div className="flex-1 space-y-1.5">
                     <div className="flex items-start justify-between gap-2 flex-wrap">
-                      <p className="text-sm sm:text-base font-extrabold text-[#131313] leading-snug">
+                      <p className="text-sm sm:text-base font-extrabold text-[#131313] whitespace-nowrap leading-snug">
                         {srv.name}
                       </p>
                       <span className="rounded-xl bg-[#131313] px-2.5 py-0.5 text-sm font-extrabold text-white shrink-0">
@@ -244,11 +243,6 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                       {srv.description}
                     </p>
                     <div className="flex items-center gap-2 text-xs font-semibold text-[#131313]/70">
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5 text-[#E63D3A]" />
-                        {srv.durationMinutes} min
-                      </span>
-                      <span>·</span>
                       <span>{srv.category}</span>
                     </div>
                   </div>
@@ -445,11 +439,6 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                 Ocupado
               </span>
             </div>
-            {selectedService && (
-              <span className="font-extrabold text-[#131313]">
-                {selectedService.durationMinutes} min
-              </span>
-            )}
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
@@ -518,10 +507,10 @@ export const BookingWizard: React.FC<BookingWizardProps> = ({
                 alt={selectedPro.name}
                 className="h-14 w-14 rounded-2xl object-cover border border-[#E63D3A]/60"
               />
-              <div className="flex-1 min-w-0">
-                <p className="text-base font-extrabold text-white">{selectedService.name}</p>
+              <div className="flex-1">
+                <p className="text-base font-extrabold text-white whitespace-nowrap">{selectedService.name}</p>
                 <p className="text-sm text-[#E63D3A] font-semibold">
-                  Con {selectedPro.name} · {selectedService.durationMinutes} min
+                  Con {selectedPro.name}
                 </p>
               </div>
             </div>

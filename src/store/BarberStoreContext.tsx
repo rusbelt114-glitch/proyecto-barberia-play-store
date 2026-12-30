@@ -37,8 +37,8 @@ import {
 import { computeDashboardMetrics, type DashboardMetrics } from '../utils/financeUtils';
 import { BRAND_LOGO_BARBER } from '../utils/mediaAssets';
 
-const STORAGE_KEY = 'ssve_barber_saas_state_v2';
-const CHANNEL_NAME = 'ssve_barber_sync_v2';
+const STORAGE_KEY = 'ssve_barber_saas_state_v3';
+const CHANNEL_NAME = 'ssve_barber_sync_v3';
 
 interface BookAppointmentInput {
   clientId: string;
@@ -105,6 +105,8 @@ interface BarberStoreContextValue {
   purchaseVoucher: (clientId: string, templateId: string) => ActionResult;
   redeemLoyaltyReward: (clientId: string, rewardId: string) => ActionResult;
   selectPreferredBarber: (clientId: string, barberId: string) => void;
+  confirmChosenBarber: (clientId: string, barberId: string) => void;
+  resetBarberConfirmation: (clientId: string) => void;
   confirmLoyaltyStamp: (clientId: string, barberName?: string) => ActionResult;
   claimFree21stCut: (clientId: string) => ActionResult;
   setClientAuthenticated: (
@@ -115,7 +117,7 @@ interface BarberStoreContextValue {
 
   // Clients & Notifications
   addClient: (payload: { name: string; email: string; phone: string; notes?: string }) => ActionResult<Client>;
-  updateClientProfile: (clientId: string, payload: Partial<Pick<Client, 'name' | 'email' | 'phone' | 'notes' | 'avatarUrl' | 'preferredBarberId'>>) => void;
+  updateClientProfile: (clientId: string, payload: Partial<Pick<Client, 'name' | 'email' | 'phone' | 'notes' | 'avatarUrl' | 'preferredBarberId' | 'barberConfirmed'>>) => void;
   sendRecoveryNotification: (
     clientId: string,
     title: string,
@@ -163,6 +165,7 @@ function loadStateFromStorage(): BarberSystemState {
       ...c,
       loyaltyStamps: typeof c.loyaltyStamps === 'number' ? c.loyaltyStamps : Math.min(20, c.visitsCount ?? 0),
       free21stReady: Boolean(c.free21stReady || (c.loyaltyStamps ?? 0) >= 20),
+      barberConfirmed: Boolean(c.barberConfirmed),
       isAuthenticated: c.isAuthenticated ?? true,
     }));
     return parsed;
@@ -851,6 +854,35 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     [commitState]
   );
 
+  const confirmChosenBarber = useCallback(
+    (clientId: string, barberId: string) => {
+      commitState((prev) => ({
+        ...prev,
+        clients: prev.clients.map((c) =>
+          c.id === clientId
+            ? { ...c, preferredBarberId: barberId, barberConfirmed: true }
+            : c
+        ),
+      }));
+    },
+    [commitState]
+  );
+
+  const resetBarberConfirmation = useCallback(
+    (clientId: string) => {
+      commitState(
+        (prev) => ({
+          ...prev,
+          clients: prev.clients.map((c) =>
+            c.id === clientId ? { ...c, barberConfirmed: false } : c
+          ),
+        }),
+        false
+      );
+    },
+    [commitState]
+  );
+
   const confirmLoyaltyStamp = useCallback(
     (clientId: string, barberName?: string): ActionResult => {
       const client = state.clients.find((c) => c.id === clientId);
@@ -1238,6 +1270,8 @@ export const BarberStoreProvider: React.FC<{ children: React.ReactNode }> = ({ c
     purchaseVoucher,
     redeemLoyaltyReward,
     selectPreferredBarber,
+    confirmChosenBarber,
+    resetBarberConfirmation,
     confirmLoyaltyStamp,
     claimFree21stCut,
     setClientAuthenticated,

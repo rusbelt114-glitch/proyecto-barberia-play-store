@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ClientLayout, type ClientTabId } from '../../layouts/ClientLayout';
 import { useBarberStore } from '../../store/BarberStoreContext';
 import { ClientHomeTab } from './ClientHomeTab';
@@ -11,10 +11,16 @@ export const ClientAppPage: React.FC = () => {
   const { state, activeClient } = useBarberStore();
   const [activeTab, setActiveTab] = useState<ClientTabId>('inicio');
   const [catalogSubTab, setCatalogSubTab] = useState<CatalogSubTab>('servicios');
-  const [preselectedServiceId, setPreselectedServiceId] = useState<string | undefined>(undefined);
-  const [preselectedBarberId, setPreselectedBarberId] = useState<string | undefined>(
-    activeClient.preferredBarberId
-  );
+
+  // If the user switches to an unconfirmed client from Cuenta, return to Inicio
+  useEffect(() => {
+    if (
+      !activeClient.barberConfirmed &&
+      (activeTab === 'servicios' || activeTab === 'citas' || activeTab === 'club')
+    ) {
+      setActiveTab('inicio');
+    }
+  }, [activeClient.barberConfirmed, activeTab]);
 
   const unreadCount = state.notifications.filter(
     (n) => n.clientId === activeClient.id && !n.read
@@ -22,18 +28,10 @@ export const ClientAppPage: React.FC = () => {
 
   const handleNavigateTab = (
     tab: ClientTabId,
-    options?: { catalogSubTab?: CatalogSubTab; serviceId?: string; barberId?: string }
+    options?: { catalogSubTab?: CatalogSubTab }
   ) => {
     if (options?.catalogSubTab) {
       setCatalogSubTab(options.catalogSubTab);
-    }
-    if (options?.serviceId) {
-      setPreselectedServiceId(options.serviceId);
-    } else if (tab !== 'citas') {
-      setPreselectedServiceId(undefined);
-    }
-    if (options?.barberId) {
-      setPreselectedBarberId(options.barberId);
     }
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -45,26 +43,25 @@ export const ClientAppPage: React.FC = () => {
       onTabChange={(t) => handleNavigateTab(t)}
       unreadCount={unreadCount}
     >
-      {activeTab === 'inicio' && (
-        <ClientHomeTab onNavigateTab={handleNavigateTab} />
-      )}
+      {activeTab === 'inicio' && <ClientHomeTab />}
 
       {activeTab === 'servicios' && (
         <ClientCatalogTab
           subTab={catalogSubTab}
           onSubTabChange={setCatalogSubTab}
-          onBookService={(srvId) => {
-            setPreselectedServiceId(srvId);
-            setPreselectedBarberId(activeClient.preferredBarberId);
+          onBookingCompleted={() => {
             setActiveTab('citas');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         />
       )}
 
       {activeTab === 'citas' && (
         <ClientBookingsTab
-          preselectedServiceId={preselectedServiceId}
-          preselectedBarberId={preselectedBarberId ?? activeClient.preferredBarberId}
+          onGoToServices={() => {
+            setCatalogSubTab('servicios');
+            setActiveTab('servicios');
+          }}
         />
       )}
 
@@ -77,7 +74,14 @@ export const ClientAppPage: React.FC = () => {
         />
       )}
 
-      {activeTab === 'perfil' && <ClientProfileTab />}
+      {activeTab === 'perfil' && (
+        <ClientProfileTab
+          onBarberReset={() => {
+            setActiveTab('inicio');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      )}
     </ClientLayout>
   );
 };

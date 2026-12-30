@@ -1,6 +1,7 @@
 import React from 'react';
 import { Award, Bell, Calendar, Home, Lock, Scissors, User } from 'lucide-react';
 import { useBarberStore } from '../store/BarberStoreContext';
+import { useToast } from '../hooks/useToast';
 
 export type ClientTabId = 'inicio' | 'servicios' | 'citas' | 'club' | 'perfil';
 
@@ -17,75 +18,77 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
   unreadCount,
   children,
 }) => {
-  const { state, activeClient, setActiveClientId } = useBarberStore();
+  const { state, activeClient } = useBarberStore();
+  const { pushToast } = useToast();
 
-  const tabs: Array<{ id: ClientTabId; label: string; icon: React.ReactNode; badge?: number }> = [
+  const barberConfirmed = Boolean(activeClient.barberConfirmed);
+
+  const tabs: Array<{
+    id: ClientTabId;
+    label: string;
+    icon: React.ReactNode;
+    badge?: number;
+    requiresBarber?: boolean;
+  }> = [
     { id: 'inicio', label: 'Inicio', icon: <Home className="h-5 w-5" /> },
-    { id: 'servicios', label: 'Servicios', icon: <Scissors className="h-5 w-5" /> },
-    { id: 'citas', label: 'Citas', icon: <Calendar className="h-5 w-5" /> },
-    { id: 'club', label: 'Bonos', icon: <Award className="h-5 w-5" /> },
+    { id: 'servicios', label: 'Servicios', icon: <Scissors className="h-5 w-5" />, requiresBarber: true },
+    { id: 'citas', label: 'Citas', icon: <Calendar className="h-5 w-5" />, requiresBarber: true },
+    { id: 'club', label: 'Bonos', icon: <Award className="h-5 w-5" />, requiresBarber: true },
     { id: 'perfil', label: 'Cuenta', icon: <User className="h-5 w-5" />, badge: unreadCount },
   ];
+
+  const handleTabClick = (tab: (typeof tabs)[number]) => {
+    if (tab.requiresBarber && !barberConfirmed) {
+      pushToast({
+        title: 'Confirma tu barbero primero',
+        description: 'Elige a tu barbero de confianza en Inicio para habilitar esta sección.',
+        variant: 'info',
+      });
+      onTabChange('inicio');
+      return;
+    }
+    onTabChange(tab.id);
+  };
 
   return (
     <div className="min-h-screen bg-[#F2F2F2] pb-28">
       <div className="mx-auto max-w-md sm:max-w-xl md:max-w-2xl px-4 pt-3.5 space-y-4">
-        {/* Clean Card Header with plenty of breathing room and zero clipped text */}
-        <header className="saas-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+        {/* Single Top Card: Logo + Hola, [Nombre] + Notifications (NO user dropdown) */}
+        <header className="saas-card px-4 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3.5 min-w-0">
             <img
               src={state.config.logoUrl}
               alt={state.config.name}
-              className="h-12 w-12 sm:h-14 sm:w-14 object-contain drop-shadow-xs shrink-0"
+              className="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-xs shrink-0"
             />
-            <div>
-              <p className="text-sm sm:text-base font-extrabold tracking-tight text-[#131313] leading-snug">
-                {state.config.name.split('·')[0].trim()}
-              </p>
-              <p className="text-xs font-medium text-[#9D9C98] inline-flex items-center gap-1 leading-snug">
-                <Lock className="h-3 w-3 text-[#E63D3A] shrink-0" />
-                <span>Sesión protegida</span>
+            <div className="space-y-0.5">
+              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#131313] leading-snug">
+                Hola, {activeClient.name.split(' ')[0]}
+              </h1>
+              <p className="text-xs font-medium text-[#9D9C98] leading-snug">
+                {barberConfirmed
+                  ? 'Tu barbero está listo para atenderte'
+                  : 'Elige tu barbero para comenzar'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => onTabChange('perfil')}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F2F2] border border-[#DAD9D4] text-[#131313] hover:border-[#E63D3A] transition-colors"
-              aria-label="Ver notificaciones y cuenta"
-            >
-              <Bell className="h-4 w-4" />
-              {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E63D3A] px-1 text-[11px] font-bold text-white">
-                  {unreadCount}
-                </span>
-              )}
-            </button>
-
-            <div>
-              <label htmlFor="client-demo-select" className="sr-only">
-                Cliente activo en demo
-              </label>
-              <select
-                id="client-demo-select"
-                value={activeClient.id}
-                onChange={(e) => setActiveClientId(e.target.value)}
-                className="h-10 rounded-full border border-[#DAD9D4] bg-[#F2F2F2] pl-3.5 pr-7 text-xs sm:text-sm font-bold text-[#131313] focus:border-[#E63D3A] focus:outline-none"
-                title="Cambiar cliente de prueba"
-              >
-                {state.clients.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name.split(' ')[0]}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={() => onTabChange('perfil')}
+            className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#F2F2F2] border border-[#DAD9D4] text-[#131313] hover:border-[#E63D3A] transition-colors shrink-0"
+            aria-label="Ver notificaciones y cuenta"
+          >
+            <Bell className="h-5 w-5" />
+            {unreadCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E63D3A] px-1 text-[11px] font-bold text-white">
+                {unreadCount}
+              </span>
+            )}
+          </button>
         </header>
 
-        {/* Main Content inside comfortable padded container */}
+        {/* Main Content */}
         <main className="space-y-4">{children}</main>
       </div>
 
@@ -97,18 +100,23 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
         <div className="pointer-events-auto mx-auto grid max-w-md sm:max-w-xl grid-cols-5 rounded-[28px] border border-[#DAD9D4] bg-white/95 backdrop-blur-md p-1.5 floating-bottom-nav">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
+            const locked = Boolean(tab.requiresBarber && !barberConfirmed);
             return (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => onTabChange(tab.id)}
+                onClick={() => handleTabClick(tab)}
                 className={`relative flex flex-col items-center justify-center gap-1 rounded-[22px] min-h-[56px] py-1.5 px-1 transition-all ${
                   active
                     ? 'bg-[#131313] text-white shadow-xs'
-                    : 'text-[#9D9C98] hover:text-[#131313]'
+                    : locked
+                      ? 'text-[#9D9C98]/55'
+                      : 'text-[#9D9C98] hover:text-[#131313]'
                 }`}
               >
-                <div className="flex items-center justify-center">{tab.icon}</div>
+                <div className="flex items-center justify-center">
+                  {locked ? <Lock className="h-4 w-4" /> : tab.icon}
+                </div>
                 <span className={`text-[11px] sm:text-xs leading-none ${active ? 'font-extrabold' : 'font-semibold'}`}>
                   {tab.label}
                 </span>

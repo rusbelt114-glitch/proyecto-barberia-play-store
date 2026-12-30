@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Clock, Edit2, Plus, Star, Ticket, Upload } from 'lucide-react';
+import { Edit2, Plus, Star, Ticket, Upload } from 'lucide-react';
 import { useBarberStore } from '../../store/BarberStoreContext';
 import { useToast } from '../../hooks/useToast';
 import { Modal } from '../../components/Modal';
@@ -211,9 +211,8 @@ export const AdminCommercialView: React.FC = () => {
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-[#131313]/8 text-xs">
-                  <span className="inline-flex items-center gap-1 text-[#131313]/60">
-                    <Clock className="h-3.5 w-3.5" />
-                    {srv.durationMinutes} min
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#131313]/60">
+                    {srv.category}
                   </span>
                   <div className="flex items-center gap-2">
                     <button

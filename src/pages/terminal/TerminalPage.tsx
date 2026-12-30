@@ -313,7 +313,7 @@ export const TerminalPage: React.FC = () => {
                     <div className="flex items-center gap-4 text-xs sm:text-sm font-bold text-[#131313]">
                       <span className="inline-flex items-center gap-1.5">
                         <Clock className="h-4 w-4 text-[#E63D3A]" />
-                        {apt.time} ({apt.durationMinutes} min)
+                        {apt.time}
                       </span>
                     </div>
 

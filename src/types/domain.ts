@@ -55,6 +55,9 @@ export interface Professional {
   name: string;
   role: string;
   specialty: string;
+  bio?: string;
+  experienceYears?: number;
+  workGallery?: Array<{ title: string; imageUrl: string }>;
   rating: number;
   reviewsCount: number;
   avatarUrl: string;
@@ -146,6 +149,7 @@ export interface Client {
   lastVisitDate: string; // ISO YYYY-MM-DD
   createdAt: string;
   preferredBarberId?: string;
+  barberConfirmed?: boolean;
   authProvider?: 'google' | 'email' | 'phone';
   isAuthenticated?: boolean;
   subscription: ClientSubscriptionInfo | null;
