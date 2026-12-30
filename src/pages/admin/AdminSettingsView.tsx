@@ -312,7 +312,7 @@ export const AdminSettingsView: React.FC = () => {
                   key={rew.id}
                   className="flex items-center justify-between rounded-xl bg-[#F2F2F2] px-3 py-2 text-xs sm:text-sm"
                 >
-                  <span className="font-semibold truncate">{rew.title}</span>
+                  <span className="font-semibold">{rew.title}</span>
                   <button
                     type="button"
                     onClick={() => upsertReward({ ...rew, active: !rew.active })}

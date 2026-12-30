@@ -29,31 +29,31 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
 
   return (
     <div className="min-h-screen bg-[#F2F2F2] pb-28">
-      <div className="mx-auto max-w-md sm:max-w-xl md:max-w-2xl">
-        {/* Clean Minimalist Header matching reference palette */}
-        <header className="px-4 pt-3 pb-2.5 flex items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+      <div className="mx-auto max-w-md sm:max-w-xl md:max-w-2xl px-4 pt-3.5 space-y-4">
+        {/* Clean Card Header with plenty of breathing room and zero clipped text */}
+        <header className="saas-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <img
               src={state.config.logoUrl}
               alt={state.config.name}
               className="h-12 w-12 sm:h-14 sm:w-14 object-contain drop-shadow-xs shrink-0"
             />
-            <div className="min-w-0">
-              <p className="text-sm sm:text-base font-extrabold tracking-tight text-[#131313] truncate">
+            <div>
+              <p className="text-sm sm:text-base font-extrabold tracking-tight text-[#131313] leading-snug">
                 {state.config.name.split('·')[0].trim()}
               </p>
-              <p className="text-xs font-medium text-[#9D9C98] inline-flex items-center gap-1 truncate">
+              <p className="text-xs font-medium text-[#9D9C98] inline-flex items-center gap-1 leading-snug">
                 <Lock className="h-3 w-3 text-[#E63D3A] shrink-0" />
                 <span>Sesión protegida</span>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => onTabChange('perfil')}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#DAD9D4] text-[#131313] shadow-xs hover:border-[#E63D3A] transition-colors"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F2F2] border border-[#DAD9D4] text-[#131313] hover:border-[#E63D3A] transition-colors"
               aria-label="Ver notificaciones y cuenta"
             >
               <Bell className="h-4 w-4" />
@@ -64,7 +64,7 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
               )}
             </button>
 
-            <div className="relative">
+            <div>
               <label htmlFor="client-demo-select" className="sr-only">
                 Cliente activo en demo
               </label>
@@ -72,7 +72,7 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
                 id="client-demo-select"
                 value={activeClient.id}
                 onChange={(e) => setActiveClientId(e.target.value)}
-                className="h-10 max-w-[110px] sm:max-w-[160px] rounded-full border border-[#DAD9D4] bg-white pl-3 pr-6 text-xs sm:text-sm font-bold text-[#131313] shadow-xs focus:border-[#E63D3A] focus:outline-none truncate"
+                className="h-10 rounded-full border border-[#DAD9D4] bg-[#F2F2F2] pl-3.5 pr-7 text-xs sm:text-sm font-bold text-[#131313] focus:border-[#E63D3A] focus:outline-none"
                 title="Cambiar cliente de prueba"
               >
                 {state.clients.map((c) => (
@@ -85,14 +85,14 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
           </div>
         </header>
 
-        {/* Main Content */}
-        <main className="px-4 py-1 space-y-5">{children}</main>
+        {/* Main Content inside comfortable padded container */}
+        <main className="space-y-4">{children}</main>
       </div>
 
-      {/* Floating Bottom Navigation styled from reference image (#131313 / #E63D3A / #FFFFFF) */}
+      {/* Floating Bottom Navigation */}
       <nav
         aria-label="Navegación principal del cliente"
-        className="fixed bottom-3 inset-x-0 z-40 px-3 pointer-events-none"
+        className="fixed bottom-3 inset-x-0 z-40 px-4 pointer-events-none"
       >
         <div className="pointer-events-auto mx-auto grid max-w-md sm:max-w-xl grid-cols-5 rounded-[28px] border border-[#DAD9D4] bg-white/95 backdrop-blur-md p-1.5 floating-bottom-nav">
           {tabs.map((tab) => {
@@ -102,18 +102,18 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => onTabChange(tab.id)}
-                className={`relative flex flex-col items-center justify-center gap-1 rounded-[22px] min-h-[56px] py-1.5 transition-all ${
+                className={`relative flex flex-col items-center justify-center gap-1 rounded-[22px] min-h-[56px] py-1.5 px-1 transition-all ${
                   active
                     ? 'bg-[#131313] text-white shadow-xs'
                     : 'text-[#9D9C98] hover:text-[#131313]'
                 }`}
               >
                 <div className="flex items-center justify-center">{tab.icon}</div>
-                <span className={`text-xs ${active ? 'font-extrabold' : 'font-semibold'}`}>
+                <span className={`text-[11px] sm:text-xs leading-none ${active ? 'font-extrabold' : 'font-semibold'}`}>
                   {tab.label}
                 </span>
                 {tab.badge && tab.badge > 0 ? (
-                  <span className="absolute top-1.5 right-3 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E63D3A] px-1 text-[10px] font-bold text-white">
+                  <span className="absolute top-1.5 right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E63D3A] px-1 text-[10px] font-bold text-white">
                     {tab.badge}
                   </span>
                 ) : null}

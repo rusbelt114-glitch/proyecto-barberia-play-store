@@ -247,7 +247,7 @@ export const TerminalPage: React.FC = () => {
                     className="h-10 w-10 rounded-xl object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold text-[#131313] truncate">{c.name}</p>
+                    <p className="text-xs sm:text-sm font-bold text-[#131313]">{c.name}</p>
                     <p className="font-mono text-[11px] font-semibold text-[#E63D3A]">{c.qrCode}</p>
                   </div>
                 </button>

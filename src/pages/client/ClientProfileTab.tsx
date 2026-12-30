@@ -111,15 +111,15 @@ export const ClientProfileTab: React.FC = () => {
       {/* Secure Account & Masked Data Card */}
       <section className="saas-card p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3.5 min-w-0">
+          <div className="flex items-start gap-3.5">
             <img
               src={activeClient.avatarUrl}
               alt={activeClient.name}
               className="h-16 w-16 rounded-2xl object-cover border-2 border-[#E63D3A] shadow-xs shrink-0"
             />
-            <div className="min-w-0">
+            <div className="space-y-0.5">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-xl font-extrabold text-[#131313] truncate">
+                <h2 className="text-xl font-extrabold text-[#131313] leading-snug">
                   {activeClient.name}
                 </h2>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#22A66F]/15 px-2.5 py-0.5 text-[11px] font-extrabold text-[#15803D]">
@@ -131,11 +131,11 @@ export const ClientProfileTab: React.FC = () => {
                       : 'Correo'}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#9D9C98] flex items-center gap-1.5 mt-0.5 truncate">
+              <p className="text-xs sm:text-sm text-[#9D9C98] flex items-center gap-1.5 break-all">
                 <Mail className="h-3.5 w-3.5 shrink-0" />
                 {privacyMasked ? maskEmail(activeClient.email) : activeClient.email}
               </p>
-              <p className="text-xs sm:text-sm text-[#9D9C98] flex items-center gap-1.5 mt-0.5">
+              <p className="text-xs sm:text-sm text-[#9D9C98] flex items-center gap-1.5">
                 <Phone className="h-3.5 w-3.5 shrink-0" />
                 {privacyMasked ? maskPhone(activeClient.phone) : activeClient.phone}
               </p>
@@ -326,11 +326,11 @@ export const ClientProfileTab: React.FC = () => {
           {clientAppointments.slice(0, 6).map((apt) => (
             <div
               key={apt.id}
-              className="flex items-center justify-between gap-2 rounded-2xl bg-[#F2F2F2] px-4 py-3 text-sm"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F2F2F2] px-4 py-3 text-sm"
             >
-              <div className="min-w-0">
-                <p className="font-bold text-[#131313] truncate">{apt.serviceName}</p>
-                <p className="text-xs text-[#9D9C98]">
+              <div className="space-y-0.5">
+                <p className="font-bold text-[#131313] leading-snug">{apt.serviceName}</p>
+                <p className="text-xs text-[#9D9C98] leading-snug">
                   {apt.date} · {apt.time} · {apt.professionalName}
                 </p>
               </div>
@@ -341,12 +341,14 @@ export const ClientProfileTab: React.FC = () => {
       </section>
 
       {/* Play Store Account Deletion Compliance */}
-      <section className="saas-card p-4 flex items-center justify-between gap-3 border border-[#DAD9D4]">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <ShieldAlert className="h-5 w-5 text-[#E63D3A] shrink-0" />
-          <div className="min-w-0">
-            <p className="text-xs font-extrabold text-[#131313]">Privacidad y eliminación (Play Store)</p>
-            <p className="text-[11px] text-[#9D9C98] truncate">
+      <section className="saas-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border border-[#DAD9D4]">
+        <div className="flex items-start gap-2.5 flex-1 min-w-[200px]">
+          <ShieldAlert className="h-5 w-5 text-[#E63D3A] shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <p className="text-xs sm:text-sm font-extrabold text-[#131313] leading-snug">
+              Privacidad y eliminación (Play Store)
+            </p>
+            <p className="text-xs text-[#9D9C98] leading-relaxed">
               Puedes solicitar el borrado definitivo de tu cuenta en cualquier momento.
             </p>
           </div>
@@ -354,7 +356,7 @@ export const ClientProfileTab: React.FC = () => {
         <button
           type="button"
           onClick={() => setDeleteModalOpen(true)}
-          className="inline-flex items-center gap-1 rounded-xl border border-[#E63D3A]/40 px-3 min-h-[38px] text-xs font-extrabold text-[#E63D3A] hover:bg-[#E63D3A] hover:text-white transition-colors shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E63D3A]/40 px-3.5 min-h-[40px] text-xs font-extrabold text-[#E63D3A] hover:bg-[#E63D3A] hover:text-white transition-colors shrink-0"
         >
           <Trash2 className="h-3.5 w-3.5" />
           Eliminar cuenta

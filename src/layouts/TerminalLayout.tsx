@@ -52,7 +52,7 @@ export const TerminalLayout: React.FC<TerminalLayoutProps> = ({
               <p className="text-[11px] font-bold uppercase tracking-widest text-[#E63D3A]">
                 Autoservicio Presencial
               </p>
-              <h1 className="text-base sm:text-lg font-extrabold truncate">{state.config.name}</h1>
+              <h1 className="text-base sm:text-lg font-extrabold">{state.config.name}</h1>
             </div>
           </div>
 

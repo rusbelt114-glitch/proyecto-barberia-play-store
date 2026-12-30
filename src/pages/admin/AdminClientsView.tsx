@@ -151,7 +151,7 @@ export const AdminClientsView: React.FC = () => {
                     className="h-12 w-12 rounded-2xl object-cover shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm sm:text-base font-extrabold text-[#131313] truncate">
+                    <p className="text-sm sm:text-base font-extrabold text-[#131313]">
                       {client.name}
                     </p>
                     <p className="text-xs font-mono font-semibold text-[#E63D3A]">{client.qrCode}</p>

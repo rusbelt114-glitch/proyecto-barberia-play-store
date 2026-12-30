@@ -207,7 +207,7 @@ export const AdminCommercialView: React.FC = () => {
                       {formatCurrency(srv.price, state.config.currencySymbol)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-[#131313]/65 line-clamp-2">{srv.description}</p>
+                  <p className="mt-1 text-xs text-[#131313]/65">{srv.description}</p>
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-[#131313]/8 text-xs">
@@ -291,11 +291,11 @@ export const AdminCommercialView: React.FC = () => {
                   className="h-14 w-14 rounded-2xl object-cover shrink-0"
                 />
                 <div className="min-w-0">
-                  <p className="text-sm sm:text-base font-extrabold text-[#131313] truncate">
+                  <p className="text-sm sm:text-base font-extrabold text-[#131313]">
                     {pro.name}
                   </p>
-                  <p className="text-xs font-bold text-[#E63D3A] truncate">{pro.role}</p>
-                  <p className="text-xs text-[#131313]/60 truncate">
+                  <p className="text-xs font-bold text-[#E63D3A]">{pro.role}</p>
+                  <p className="text-xs text-[#131313]/60">
                     {pro.specialty} · {pro.workStart}–{pro.workEnd}
                   </p>
                   <span className="inline-flex items-center gap-1 text-xs font-bold text-[#131313] mt-0.5">

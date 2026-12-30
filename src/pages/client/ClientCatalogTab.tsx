@@ -365,7 +365,7 @@ export const ClientCatalogTab: React.FC<ClientCatalogTabProps> = ({
                         alt={pro.name}
                         className="h-9 w-9 rounded-full object-cover shrink-0"
                       />
-                      <span className="text-xs font-extrabold text-[#131313] truncate">
+                      <span className="text-xs font-extrabold text-[#131313] leading-snug">
                         {pro.name}
                       </span>
                     </button>
