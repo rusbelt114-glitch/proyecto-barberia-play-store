@@ -1,7 +1,8 @@
-import React from 'react';
-import { Award, Bell, Calendar, Home, Lock, Scissors, User } from 'lucide-react';
+import React, { useState } from 'react';
+import { Award, Bell, Calendar, HelpCircle, Home, Lock, Scissors, User } from 'lucide-react';
 import { useBarberStore } from '../store/BarberStoreContext';
 import { useToast } from '../hooks/useToast';
+import { QuickGuideModal } from '../components/QuickGuideModal';
 
 export type ClientTabId = 'inicio' | 'servicios' | 'citas' | 'club' | 'perfil';
 
@@ -20,6 +21,7 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
 }) => {
   const { state, activeClient } = useBarberStore();
   const { pushToast } = useToast();
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const barberConfirmed = Boolean(activeClient.barberConfirmed);
 
@@ -73,24 +75,42 @@ export const ClientLayout: React.FC<ClientLayoutProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onTabChange('perfil')}
-            className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#F2F2F2] border border-[#DAD9D4] text-[#131313] hover:border-[#E63D3A] transition-colors shrink-0"
-            aria-label="Ver notificaciones y cuenta"
-          >
-            <Bell className="h-5 w-5" />
-            {unreadCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E63D3A] px-1 text-[11px] font-bold text-white">
-                {unreadCount}
-              </span>
-            )}
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setGuideOpen(true)}
+              className="inline-flex items-center gap-1 rounded-full bg-[#F2F2F2] border border-[#DAD9D4] px-3 h-11 text-xs font-extrabold text-[#131313] hover:border-[#E63D3A] transition-colors"
+              aria-label="¿Cómo funciona la aplicación?"
+            >
+              <HelpCircle className="h-4 w-4 text-[#E63D3A]" />
+              <span>Ayuda</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onTabChange('perfil')}
+              className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#F2F2F2] border border-[#DAD9D4] text-[#131313] hover:border-[#E63D3A] transition-colors shrink-0"
+              aria-label="Ver notificaciones y cuenta"
+            >
+              <Bell className="h-5 w-5" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E63D3A] px-1 text-[11px] font-bold text-white">
+                  {unreadCount}
+                </span>
+              )}
+            </button>
+          </div>
         </header>
 
         {/* Main Content */}
         <main className="space-y-4">{children}</main>
       </div>
+
+      <QuickGuideModal
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+        initialRole="cliente"
+      />
 
       {/* Floating Bottom Navigation */}
       <nav
